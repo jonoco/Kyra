@@ -94,6 +94,18 @@ export const moveAction = (index: number, by: number) => changeStep(step => {
 export const removeAction = (index: number) => changeStep(step => { step.actions.splice(index, 1) })
 
 
+/** Make quest steps listen for a renamed block; returns how many steps changed */
+export const renameTriggers = (from: string, to: string) => {
+  let renamed = 0
+  for (const step of state.quests.flatMap(q => q.steps)) {
+    if (step.trigger === from || step.trigger.startsWith(`${from}-`)) {
+      step.trigger = to + step.trigger.slice(from.length)
+      renamed++
+    }
+  }
+  return renamed
+}
+
 /** Things a step's trigger may be: where the game raises them is in Game.ts */
 export const triggerSuggestions = () => {
   const blocks = Object.values(state.lists.blocks).flat().map(b => b.name)

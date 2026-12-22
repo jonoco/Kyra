@@ -58,18 +58,30 @@ export const removeAction = (trigger: string, index: number) => {
   change(() => { eventFor(trigger).actions.splice(index, 1) })
 }
 
-/** Move a block's events to its new name, without overwriting any */
+/** Rename a block's own events, without overwriting any; returns how many moved */
 export const renameEvents = (from: string, to: string) => {
+  let moved = 0
   for (const event of blockEvents(from)) {
     const trigger = to + event.trigger.slice(from.length)
     if (eventFor(trigger)) continue
 
     event.trigger = trigger
-    // a block often removes itself
-    for (const { type, value } of event.actions) {
-      if (type === 'killBlock' && value.block === from) value.block = to
+    moved++
+  }
+  return moved
+}
+
+/** Point every action that removes the block, in events and quests, at its new name */
+export const renameBlockActions = (from: string, to: string) => {
+  let renamed = 0
+  const lists = [...state.events, ...state.quests.flatMap(q => q.steps)]
+  for (const { type, value } of lists.flatMap(l => l.actions)) {
+    if (type === 'killBlock' && value.block === from) {
+      value.block = to
+      renamed++
     }
   }
+  return renamed
 }
 
 /** Why the game could not play an action's animation to the end */

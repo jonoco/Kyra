@@ -24,6 +24,10 @@ npm run typecheck
 npm run lint
 ```
 
+#### Path editor
+
+With the dev server running, open http://localhost:3000/editor.html to paint the walkable areas of each room. Red cells are blocked. Left-drag paints with the selected tool and right-drag paints the opposite. Saving writes the room's grid file in `public/assets/json/`; reload the game to try it.
+
 Game assets are in `public/assets/`. In game, `1` toggles music and `~` cycles the debug views.
 
 ### Deployment

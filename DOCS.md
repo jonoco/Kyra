@@ -25,6 +25,7 @@
 ##### The grid holds all pathing information. It is the interface between the player and the walkable locations array.
 - the grid is processed via the Pathfinding.js library
 - the grid has one cell per art pixel (320x200)
+- grids are drawn with the path editor, at /editor.html on the dev server
 - each grid file is run-length encoded: `runs` lists the lengths of alternating walkable and blocked stretches, row by row, starting with walkable (see `src/pathgrid.ts`)
 
 #### 6. Inventory

@@ -2,11 +2,11 @@
  * Path grid and priority map editor, served by the dev server at /editor.html
  */
 import {
-  baselineInput, layersChanged, setBaseline, setMode, setPainting, setSize, setTool, shapeSelect, sizeNumber, sizeSlider
+  baselineInput, layersChanged, regionsDirty, setBaseline, setMode, setPainting, setSize, setTool, shapeSelect, sizeNumber, sizeSlider
 } from './controls'
 import { deleteSelectedBlock } from './blockPanel'
 import { deleteSelectedDoor } from './doorPanel'
-import { element, report } from './dom'
+import { element, message, report } from './dom'
 import { save, saveAs } from './files'
 import { edit, endStroke, isPainting, moveStroke, redo as redoPaint, startStroke, undo as undoPaint } from './painting'
 import { endRegionDrag, isDraggingRegion, moveRegionDrag, startRegionDrag } from './regionTool'
@@ -14,7 +14,7 @@ import { drawCursor, drawOverlay } from './render'
 import './newRoom'
 import { listRooms, openRoom, roomSelect, switchRoom } from './roomList'
 import { HEIGHT, isBlocked, kind, layersDirty, state, WIDTH } from './state'
-import { redoList, regionsDirty, undoList } from './store'
+import { redoList, undoList } from './store'
 import { cellAt, cursor, fitZoom, main, view, zoomStep } from './view'
 
 const opacitySlider = element<HTMLInputElement>('opacity')
@@ -45,7 +45,14 @@ cursor.addEventListener('pointerdown', event => {
   }
   if (event.button !== 0 && event.button !== 2) return
 
-  if (!kind()) startStroke(cellAt(event), event)
+  if (state.picking && event.button === 0) {
+    const pick = state.picking
+    state.picking = null
+    message('')
+    const { x, y } = cellAt(event)
+    pick({ x: Math.min(Math.max(x, 0), WIDTH - 1), y: Math.min(Math.max(y, 0), HEIGHT - 1) })
+  }
+  else if (!kind()) startStroke(cellAt(event), event)
   else if (event.button === 0) startRegionDrag(cellAt(event))
 })
 
@@ -94,14 +101,21 @@ document.addEventListener('keydown', event => {
   if (document.querySelector('dialog[open]')) return
   // switching layers or undoing part way through a stroke would mix them up
   if (isPainting() || isDraggingRegion()) return
+  // text fields keep their own undo and letters, but can still be saved
+  const typing = event.target instanceof HTMLTextAreaElement ||
+    (event.target instanceof HTMLInputElement && ['number', 'text'].includes(event.target.type))
+  if (typing && !((event.metaKey || event.ctrlKey) && key === 's')) return
 
   if (event.metaKey || event.ctrlKey) {
     if (key === 'z') event.shiftKey ? redo() : undo()
     else if (key === 'y') redo()
-    else if (key === 's') report(save())
+    else if (key === 's') {
+      // commits whatever is still being typed
+      ;(document.activeElement as HTMLElement)?.blur()
+      report(save())
+    }
     else return
   } else {
-    if (event.target instanceof HTMLInputElement && ['number', 'text'].includes(event.target.type)) return
     // the painting keys do nothing to doors
     if (kind() && ['b', 'e', 'p', 'f', '[', ']'].includes(key)) return
 

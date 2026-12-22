@@ -6,12 +6,13 @@ import { listBlocks } from './blockPanel'
 import { blockWarnings } from './blocks'
 import { listDoors } from './doorPanel'
 import { doorWarnings, MARGIN } from './doors'
+import { dirtyEvents } from './events'
 import { element } from './dom'
 import { brushCells, BrushShape } from './paint'
 import { drawCursor, drawOverlay, regionColor } from './render'
 import { filePath, isDirty, kind, Kind, layerName, LayerName, layersDirty, Mode, state, Tool } from './state'
-import { dirtyKeys, regionsDirty } from './store'
-import { setMargin } from './view'
+import { dirtyKeys } from './store'
+import { fitZoom, setMargin } from './view'
 
 export const sizeSlider = element<HTMLInputElement>('size')
 export const sizeNumber = element<HTMLInputElement>('sizeNumber')
@@ -45,14 +46,21 @@ const describeFiles = () => {
     text = `${filePath()}${isDirty(layer) ? ' (unsaved)' : ''}`
   }
 
+  if (editing === 'blocks' && dirtyEvents().length) text += `, events.json (unsaved: ${dirtyEvents().join(', ')})`
+
   for (const name of layers) {
     if ((editing || name !== layer) && isDirty(name)) text += `, ${name} layer also unsaved`
   }
   for (const name of kinds) {
     if (name !== editing && dirtyKeys(name).length) text += `, ${name} also unsaved`
   }
+  if (editing !== 'blocks' && dirtyEvents().length) text += ', events also unsaved'
   return text
 }
+
+/** Whether leaving or reloading would lose door, block or event edits */
+export const regionsDirty = () =>
+  dirtyKeys('doors').length > 0 || dirtyKeys('blocks').length > 0 || dirtyEvents().length > 0
 
 /** Refresh everything that depends on what has been edited */
 export const layersChanged = () => {
@@ -108,7 +116,10 @@ export const setBaseline = (next: number) => {
 }
 
 export const setMode = (next: Mode) => {
+  // the events panel takes room from the view
+  const resized = (state.mode === 'blocks') !== (next === 'blocks')
   state.mode = next
+  state.picking = null
   const isPath = next === 'path'
   element('pathMode').setAttribute('aria-pressed', String(isPath))
   const isDoors = next === 'doors'
@@ -126,6 +137,7 @@ export const setMode = (next: Mode) => {
   state.drawing = null
   // doors have points outside the room
   setMargin(isDoors ? MARGIN : 0)
+  if (resized) fitZoom()
 
   const label = (id: string, text: string, title: string) => {
     element(id).textContent = text

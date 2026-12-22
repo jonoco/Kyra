@@ -1,9 +1,11 @@
 /**
  * The side panel's controls for blocks
  */
-import { addBlock, connections, nameProblem, removeBlock, renameBlock, roomBlocks, selectedBlock } from './blocks'
+import { addBlock, nameProblem, removeBlock, renameBlock, roomBlocks, selectedBlock } from './blocks'
 import { layersChanged, selectRegion } from './controls'
 import { element, message } from './dom'
+import { showEvents } from './eventPanel'
+import { blockEvents, renameEvents } from './events'
 import { state } from './state'
 import { Rect, startChange, tidyRect } from './store'
 
@@ -22,6 +24,7 @@ export const listBlocks = () => {
     return button
   }))
   element('blockAdd').setAttribute('aria-pressed', String(state.drawing !== null))
+  showEvents()
 
   const block = selectedBlock()
   element('blockDetails').hidden = !block
@@ -29,20 +32,6 @@ export const listBlocks = () => {
 
   nameInput.value = block.name
   for (const [id, field] of Object.entries(FIELDS)) element<HTMLInputElement>(id).value = String(block[field])
-
-  const found = connections(block.name)
-  element('blockEvents').replaceChildren(...found.map(({ item, source, actions }) => {
-    const entry = document.createElement('div')
-    const title = document.createElement('strong')
-    title.textContent = item ? `Dropping ${item} on it` : 'Clicking it'
-    const origin = document.createElement('small')
-    origin.textContent = source
-    const list = document.createElement('ol')
-    list.append(...actions.map(text => Object.assign(document.createElement('li'), { textContent: text })))
-    entry.append(title, origin, list)
-    return entry
-  }))
-  if (!found.length) element('blockEvents').textContent = `No event or quest step listens for "${block.name}".`
 }
 
 export const deleteSelectedBlock = () => {
@@ -84,9 +73,18 @@ nameInput.addEventListener('change', () => {
   }
 
   const old = block.name
-  const lost = connections(old).length
+  // events are found by name, so another block of the old name still needs them
+  const others = Object.values(state.lists.blocks).flat().some(b => b !== block && b.name === old)
+  const move = !others && blockEvents(old).length > 0 &&
+    confirm(`Move the events of "${old}" to "${name}" too?`)
+
+  const done = startChange('blocks')
   renameBlock(block, name)
-  message(lost ? `Renamed. What listened for "${old}" still does, and no longer reaches this block.` : '')
+  if (move) renameEvents(old, name)
+  done()
+
+  const quests = state.quests.some(q => q.steps.some(s => s.trigger === old || s.trigger.startsWith(`${old}-`)))
+  message(quests ? `Renamed. Quest steps still listen for "${old}": edit quests.json to match.` : '')
   layersChanged()
 })
 

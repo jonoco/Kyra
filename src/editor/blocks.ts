@@ -3,6 +3,7 @@
  * the whole connection: clicking it raises "name", and dropping an item on it
  * raises "name-item".
  */
+import { eventWarnings } from './events'
 import { state } from './state'
 import { Rect, regions, startChange, tidyRect } from './store'
 
@@ -38,10 +39,8 @@ export const removeBlock = (name: string) => {
 }
 
 export const renameBlock = (block: BlockData, name: string) => {
-  const done = startChange('blocks')
   block.name = name
   state.selected = name
-  done()
 }
 
 
@@ -87,5 +86,5 @@ export const blockWarnings = () => roomBlocks().flatMap(({ name }) => {
   // entering a room raises its name
   if (state.rooms.some(r => r.name === name))
     found.push(`Block ${name}: it shares a room's name, so it also sets off that room's entry events.`)
-  return found
+  return [...found, ...eventWarnings(name, roomBlocks().map(b => b.name))]
 })

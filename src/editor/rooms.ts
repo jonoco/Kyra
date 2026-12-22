@@ -21,7 +21,8 @@ export interface Room {
 export const readRooms = async () => {
   const read = async (name: string) =>
     (await fetch(`assets/json/${name}.json`, { cache: 'no-store' })).json()
-  const [data, events, quests] = await Promise.all([read('rooms'), read('events'), read('quests')])
+  const [data, events, quests, sprites] =
+    await Promise.all(['rooms', 'events', 'quests', 'sprites'].map(read))
 
   const lists: Record<Kind, Record<string, any[]>> = { doors: {}, blocks: {} }
 
@@ -67,5 +68,5 @@ export const readRooms = async () => {
     }]
   })
 
-  return { rooms, lists, events: events.events, quests: quests.quests }
+  return { rooms, lists, events: events.events, quests: quests.quests, sprites: sprites.sprites }
 }

@@ -2,9 +2,10 @@ import { access, readdir, readFile, writeFile } from 'node:fs/promises'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { join } from 'node:path'
 import type { Plugin } from 'vite'
+import { actionProblem, RawAction } from '../src/actionSchema'
 import { createGrid, decodeGrid, encodeGrid } from '../src/pathgrid'
 import { decodePriorityMap } from '../src/prioritymap'
-import { addRoom, Block, Door, setBlocks, setDoors, setPriority } from './rooms-json.mts'
+import { addRoom, Block, Door, setBlocks, setDoors, setEvent, setPriority } from './rooms-json.mts'
 
 /** An error to send back, rather than a fault in the server */
 class Refusal extends Error {
@@ -24,6 +25,7 @@ class Refusal extends Error {
  * POST /__editor/room         {text, music, path}: add a room
  * POST /__editor/doors        {changes: [{room, alternate, doors}]}
  * POST /__editor/blocks       {changes: [{room, alternate, blocks}]}
+ * POST /__editor/events       {changes: [{trigger, actions}]}, no actions to remove
  * POST /__save-grid?file=room01.json  with an encoded layer as the body. Files
  *   named *-priority.json are priority maps, the rest path grids. Add
  *   &room=room01 (and &alternate=1) to point that room at a priority map.
@@ -160,6 +162,24 @@ export default function editorApi (): Plugin {
         await writeFile(roomsFile, text)
       }
 
+      const saveEvents = async (req: IncomingMessage) => {
+        const { changes } = await readJson(req)
+        const file = join(json, 'events.json')
+        let text = await readFile(file, 'utf8')
+
+        for (const { trigger, actions } of changes) {
+          if (typeof trigger !== 'string' || !/^\w[\w ]*(-\w+)?$/.test(trigger))
+            throw new Refusal(`unusable trigger "${trigger}"`)
+          actions?.forEach((action: RawAction, i: number) => {
+            const problem = actionProblem(action)
+            if (problem) throw new Refusal(`${trigger}, action ${i + 1}: ${problem}`)
+          })
+          text = setEvent(text, trigger, actions)
+        }
+
+        await writeFile(file, text)
+      }
+
       const saveLayer = async (req: IncomingMessage) => {
         const data = await readJson(req)
         const query = new URL(req.url, 'http://localhost').searchParams
@@ -227,6 +247,7 @@ export default function editorApi (): Plugin {
       route('/__editor/room', createRoom)
       route('/__editor/doors', saveDoors)
       route('/__editor/blocks', saveBlocks)
+      route('/__editor/events', saveEvents)
       route('/__save-grid', saveLayer)
     }
   }

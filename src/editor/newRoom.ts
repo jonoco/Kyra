@@ -4,7 +4,7 @@
 import { element, message, report } from './dom'
 import { listRooms, openRoom } from './roomList'
 import { layersDirty, state } from './state'
-import { regionsDirty } from './store'
+import { regionsDirty } from './controls'
 
 const dialog = element<HTMLDialogElement>('newRoom')
 const form = dialog.querySelector('form')

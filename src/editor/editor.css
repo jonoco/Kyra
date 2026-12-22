@@ -140,9 +140,43 @@ legend { padding: 0 0 6px; }
 .buttons { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 #newRoomError { margin-right: auto; color: #ff8a80; }
 
-/* what a block is connected to */
 #blockName { flex: 1; min-width: 0; }
-#blockEvents { display: flex; flex-direction: column; gap: 10px; color: #bbb; }
-#blockEvents strong { display: block; color: #ddd; }
-#blockEvents small { color: #888; }
-#blockEvents ol { margin: 4px 0 0; padding-left: 20px; }
+
+/* the selected block's events */
+#inspector {
+    flex: none;
+    width: 320px;
+    overflow-y: auto;
+    background: #26262c;
+    border-left: 1px solid #111;
+}
+#inspector h1 { margin: 0; padding: 10px 12px; font-size: 15px; border-bottom: 1px solid #38383f; }
+#inspector p { margin: 0; padding: 10px 12px; color: #aaa; }
+#inspector select { flex: 1; width: auto; }
+#inspector small { color: #888; }
+#inspector ol { margin: 0; padding-left: 20px; color: #bbb; }
+.action {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    background: #1f1f24;
+    border: 1px solid #38383f;
+    border-radius: 6px;
+}
+.action header { display: flex; align-items: center; gap: 4px; }
+.action header strong { flex: 1; }
+.action header button { padding: 0 7px; }
+.action .row { align-items: center; }
+.action .row > button { flex: none; }
+textarea {
+    width: 100%;
+    resize: vertical;
+    background: #34343c;
+    color: inherit;
+    border: 1px solid #4a4a55;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font: inherit;
+}
+textarea.raw { font: 12px ui-monospace, monospace; }

@@ -5,6 +5,7 @@ import { createGrid, decodeGrid } from '../pathgrid'
 import { createPriorityMap, decodePriorityMap } from '../prioritymap'
 import { layersChanged } from './controls'
 import { message } from './dom'
+import { dirtyEvents, eventFor, markEventsSaved } from './events'
 import type { Layer } from './paint'
 import type { Room } from './rooms'
 import { createDocument, encode, filePath, HEIGHT, kind, Kind, layerName, LayerName, state, WIDTH } from './state'
@@ -62,26 +63,50 @@ export const loadRoom = async (next: Room) => {
 const useHint = (which: LayerName, path: string) =>
   `To use it, set this room's "${which === 'path' ? 'grid' : 'priority'}" to "${path}" in rooms.json.`
 
-/** Write every room whose doors or blocks have changed, together, as doors come in pairs */
-const saveLists = async (which: Kind) => {
-  const keys = dirtyKeys(which)
-  if (!keys.length) return message(`No ${which.slice(0, -1)} changes to save.`)
-
-  const sent = keys.map(key => JSON.stringify(state.lists[which][key]))
-  const changes = keys.map((key, i) => {
-    const [room, alt] = key.split('/')
-    return { room, alternate: Boolean(alt), [which]: JSON.parse(sent[i]) }
-  })
-  const response = await fetch(`__editor/${which}`, {
+const post = async (url: string, body: object) => {
+  const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ changes })
+    body: JSON.stringify(body)
   })
   if (!response.ok) throw new Error(`could not save: ${await response.text()}`)
+}
 
+/** Write the changed events, and say which they were */
+const saveEvents = async () => {
+  const triggers = dirtyEvents()
+  if (!triggers.length) return []
+
+  await post('__editor/events', {
+    changes: triggers.map(trigger => ({ trigger, actions: eventFor(trigger)?.actions ?? null }))
+  })
+  markEventsSaved()
+  return [`events ${triggers.join(', ')} to events.json`]
+}
+
+/** Write every room whose list has changed, together, as doors come in pairs */
+const saveRooms = async (which: Kind) => {
+  const keys = dirtyKeys(which)
+  if (!keys.length) return []
+
+  const sent = keys.map(key => JSON.stringify(state.lists[which][key]))
+  await post(`__editor/${which}`, {
+    changes: keys.map((key, i) => {
+      const [room, alt] = key.split('/')
+      return { room, alternate: Boolean(alt), [which]: JSON.parse(sent[i]) }
+    })
+  })
   keys.forEach((key, i) => { state.saved[which][key] = sent[i] })
+  return [`${which} of ${keys.join(', ')} to rooms.json`]
+}
+
+const saveLists = async (which: Kind) => {
+  // events first: they are the likelier to be refused, and then nothing is written
+  const written = which === 'blocks' ? await saveEvents() : []
+  written.push(...await saveRooms(which))
+
   layersChanged()
-  message(`Saved ${which} of ${keys.join(', ')} to rooms.json.`)
+  message(written.length ? `Saved ${written.join(' and ')}.` : 'Nothing to save.')
 }
 
 export const save = async (path?: string) => {

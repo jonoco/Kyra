@@ -234,3 +234,64 @@ export const setBlocks = (text: string, name: string, alternate: boolean, blocks
       `"x": ${b.x}, "y": ${b.y}, "height": ${b.height}, "width": ${b.width} }`)
     return `[${newline}${lines.join(`,${newline}`)}${newline}${indent}]`
   })
+
+/** JSON on one line, spaced the way events.json is written */
+const inline = (value: unknown): string => {
+  if (Array.isArray(value)) return `[${value.map(inline).join(', ')}]`
+  if (typeof value !== 'object' || value === null) return JSON.stringify(value)
+
+  const properties = Object.entries(value).map(([key, item]) => `${JSON.stringify(key)}: ${inline(item)}`)
+  return properties.length ? `{ ${properties.join(', ')} }` : '{}'
+}
+
+/** One action to a line */
+const formatAction = ({ type, value }: { type: string, value?: unknown }) => {
+  const start = `{ "type": ${JSON.stringify(type)}`
+  if (value === undefined) return `${start} }`
+
+  const written = inline(value)
+  return `${start}, "value": ${written}${written.endsWith('}') ? '}' : ' }'}`
+}
+
+/**
+ * Replace, add or remove the event for a trigger
+ *
+ * @param text contents of events.json
+ * @param actions the event's actions, or none to remove it
+ * @returns the new contents
+ */
+export function setEvent (text: string, trigger: string, actions: { type: string, value?: unknown }[]): string {
+  const data = JSON.parse(text)
+  const index = data.events.findIndex((event: { trigger: string }) => event.trigger === trigger)
+  const list = properties(text, skipSpace(text, 0)).get('events')
+  const starts = elements(text, list.valueStart)
+  const newline = text.includes('\r\n') ? '\r\n' : '\n'
+
+  if (!actions?.length) {
+    if (index < 0) return text
+    // take the comma on whichever side there is another event
+    const end = endOfValue(text, starts[index])
+    if (starts.length === 1) return text.slice(0, list.valueStart) + '[]' + text.slice(list.valueEnd)
+    return index
+      ? text.slice(0, endOfValue(text, starts[index - 1])) + text.slice(end)
+      : text.slice(0, starts[0]) + text.slice(starts[1])
+  }
+
+  const at = index < 0 ? starts[starts.length - 1] : starts[index]
+  const indent = at === undefined ? '    ' : text.slice(text.lastIndexOf('\n', at) + 1, at)
+  const event = [
+    '{',
+    `  "trigger": ${JSON.stringify(trigger)},`,
+    '  "actions": [',
+    actions.map(action => `    ${formatAction(action)}`).join(`,${newline}${indent}`),
+    '  ]',
+    '}'
+  ].join(newline + indent)
+
+  if (index >= 0) return text.slice(0, at) + event + text.slice(endOfValue(text, at))
+  if (at === undefined)
+    return text.slice(0, list.valueStart) + `[${newline}${indent}${event}${newline}  ]` + text.slice(list.valueEnd)
+
+  const end = endOfValue(text, at)
+  return text.slice(0, end) + `,${newline}${indent}${event}` + text.slice(end)
+}

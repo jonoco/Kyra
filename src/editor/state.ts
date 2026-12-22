@@ -49,6 +49,12 @@ export const state = {
   dragBox: null as { from: Cell, to: Cell },
   /** what listens for block names */
   events: [] as { trigger: string, actions: { type: string, value?: any }[] }[],
+  /** each event's actions as they are in events.json */
+  savedEvents: {} as Record<string, string>,
+  /** the game's sprite definitions, for checking the animations events use */
+  sprites: [] as { name: string, animations?: Record<string, { loop?: boolean }> }[],
+  /** set while the next click on the room is to give a position */
+  picking: null as (cell: Cell) => void,
   quests: [] as { name: string, steps: { step: string, trigger: string, actions: { type: string, value?: any }[] }[] }[],
   mode: 'path' as Mode,
   tool: 'brush' as Tool,

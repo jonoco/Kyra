@@ -1,7 +1,6 @@
 import 'phaser';
 
 import BootState from './Boot';
-import SplashState from './Splash';
 import GameState from './Game';
 import Preloader from './Preloader';
 
@@ -25,7 +24,6 @@ export default class App extends Phaser.Game {
     super(width, height, Phaser.CANVAS, 'content', null, true, false);
 
     this.state.add('Boot', BootState, false);
-    this.state.add('Splash', SplashState, false);
     this.state.add('Game', GameState, false);
     this.state.add('Preloader', Preloader, false);
 
@@ -33,9 +31,6 @@ export default class App extends Phaser.Game {
 
     console.log(`Running Phaser at h: ${height} w: ${width} scale: ${this.scaleFactor}`)
 
-    // with Cordova with need to wait that the device is ready so we will call the Boot state in another file
-    if (!window.cordova) {
-      this.state.start('Boot');
-    }
+    this.state.start('Boot');
   }
 }

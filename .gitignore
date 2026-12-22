@@ -4,3 +4,4 @@ build
 .publish
 
 .DS_Store
+.tmp/

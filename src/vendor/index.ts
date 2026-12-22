@@ -3,3 +3,6 @@
 import './pixi'
 import './p2'
 import './phaser'
+
+// workaround for an undeclared variable in a dependency
+import './pathfinding'

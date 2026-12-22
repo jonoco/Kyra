@@ -12,7 +12,7 @@
 - scenes implemented are the ascent and descent to the treehouse, and meeting Brynn at the temple
 
 #### 3. Events
-##### Events refer to the behaviors that occur when clicking on (or dragging items onto) certain objects, e.g., clicking the branch next to brandon home, dragging a rose onto Brynn.
+##### Events refer to the behaviors that occur when clicking on (or dropping items onto) certain objects, e.g., clicking the branch next to brandon home, dropping a rose onto Brynn.
 - blocks, the invisible areas that raise these events, are drawn with the room editor's Blocks mode
 - events are handled by the event chain system: evalEvent(), eventTriggers, questQueue
 - interesting events (animations finishing, room changes, quest status change) call evalEvent to report the event
@@ -33,7 +33,10 @@
 ##### The inventory refers to the inventory group and slotsGroup
 - the inventory group holds a reference to each item sprite stored in the inventory
 - the slotsGroup represents the interactive region of the inventory
-- when items are dragged onto the inventory, the item is checked against the slotsGroup to find which slot of the inventory they hit
+- items are not dragged: clicking one picks it up and it sticks to the cursor (`held`), staying there when changing rooms, until it is clicked into an inventory slot or the room
+- clicking another item, in the room or the inventory, swaps it with the held one; if the swapped-in item's spot is not walkable or visible, it is placed beside the player
+- when the held item is put in the inventory, it is checked against the slotsGroup to find which slot it hit, and swaps with any item there
+- clicking a door travels through it without dropping the item; clicking a block or sprite drops the item, raising `name-item`
 - the item is then transferred from the room's midground group, and the inventory's inventory group
 - if an item already exists at the slot hit, it is placed on the ground, and the new item takes its slot; both items have their groups swapped
 

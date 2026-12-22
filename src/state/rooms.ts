@@ -30,7 +30,7 @@ export interface RoomState {
 export const SCALED_ATTRS = ['x', 'y']
 
 /** A room's state, made if it has none yet; only for making changes */
-const stateOf = (state: GameState, room: string): RoomState => {
+export const stateOf = (state: GameState, room: string): RoomState => {
   state.rooms[room] ??= { ops: [] }
   return state.rooms[room]
 }
@@ -108,11 +108,6 @@ export const alterRoom = (state: GameState, definition: RoomData) => {
   here.ops.push({ op: 'alt' })
   // the alternate's items replace those on the floor
   if (definition.alt.items) delete here.items
-}
-
-/** Record where the items on the floor are */
-export const setFloorItems = (state: GameState, room: string, items: ItemData[]) => {
-  stateOf(state, room).items = structuredClone(items)
 }
 
 export const changeRoom = (state: GameState, room: string, attr: string, value: unknown, door?: string) => {

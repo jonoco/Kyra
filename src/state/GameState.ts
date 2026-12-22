@@ -8,6 +8,7 @@
  * what can happen to the state.
  */
 
+import { INVENTORY_SIZE } from './items'
 import type { RoomState } from './rooms'
 
 export interface GameState {
@@ -17,16 +18,32 @@ export interface GameState {
   completedSteps: string[]
   /** what has happened to each room, by name; a room that has had nothing happen has none */
   rooms: Record<string, RoomState>
+  player: PlayerState
+  /** the item in each slot of the inventory, by name, or null if the slot is empty */
+  inventory: (string | null)[]
+  /** the item stuck to the cursor, by name; it stays there between rooms */
+  held: string | null
   /** modMeta changes to sprite definitions: sprite, then property */
   spriteMeta: Record<string, Record<string, unknown>>
   /** togAnim changes to whether an animation starts by itself, by "sprite/animation" */
   animationStart: Record<string, boolean>
 }
 
-export const createGameState = (): GameState => ({
+/** Where the player is, and which way they face; the position is in art pixels */
+export interface PlayerState {
+  room: string
+  x: number
+  y: number
+  direction: string
+}
+
+export const createGameState = (player: PlayerState): GameState => ({
   events: {},
   completedSteps: [],
   rooms: {},
+  player,
+  inventory: new Array(INVENTORY_SIZE).fill(null),
+  held: null,
   spriteMeta: {},
   animationStart: {}
 })

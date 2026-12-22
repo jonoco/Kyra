@@ -96,5 +96,8 @@
 - `GameState` holds the count of each event raised, the completed quest steps, what has happened to each room, and changes to sprite definitions
 - a room's state is its floor items and a log of changes (the alternate version, killed blocks, sprites put, killed, moved or changed, modRoomMeta changes); `resolveRoom` replays the log over the definition to give the room as it is now, and `Game.currentRoom` is that result, read only
 - positions in the state are in art pixels, not screen pixels
+- the player's room, position (in art pixels) and facing are in the state, as are the inventory (the item name in each of 10 slots), the item held on the cursor, and the items on each room's floor
+- items are only names in the state; `Game.syncItems()` makes the item sprites show it, reusing sprites rather than making them again, and runs after every change to items
+- picking up, swapping and dropping are transitions in `src/state/items.ts`; the game works out where a dropped item may go (it must be in sight and reachable, or it is placed beside the player) and the transition records it
 - sprites put, killed, moved or changed by actions stay that way when the room is left and entered again; the frame an animation ended on is not kept
 - a step that puts a sprite does nothing if the room already has a sprite of that name

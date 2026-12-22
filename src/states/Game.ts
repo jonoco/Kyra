@@ -5,7 +5,7 @@ import { decodePriorityMap, PriorityMap } from '../prioritymap';
 import Inventory from '../Inventory'
 import Debugger from '../Debug'
 import Door from '../Door';
-import { log, dlog, inBounds, LOG_LEVEL } from '../utils'
+import { log, dlog, inBounds, moveToCenter, LOG_LEVEL } from '../utils'
 import PoolDrop from '../entities/PoolDrop'
 import Block from '../Block'
 import Room from '../Room';
@@ -22,9 +22,11 @@ import { Event, parseEvents } from '../Event'
 import { parseQuests, Quest } from '../Quest'
 import { completeStep, createGameState, GameState, recordEvent } from '../state/GameState'
 import {
-  alterRoom, changeRoom, moveSprite, putSprite, removeBlock, removeSprite, resolveRoom, SCALED_ATTRS, setFloorItems,
-  setSpriteAttr
+  alterRoom, changeRoom, moveSprite, putSprite, removeBlock, removeSprite, resolveRoom, SCALED_ATTRS, setSpriteAttr
 } from '../state/rooms'
+import {
+  dropHeldItem, floorItems, putFloorItem, removeFloorItem, swapWithSlot, takeFloorItem
+} from '../state/items'
 import { resolveSprite, setAnimationStart, setSpriteMeta } from '../state/sprites'
 import ActionQueue from '../ActionQueue'
 import { onDebug, enterRoom } from '../signals'
@@ -54,7 +56,6 @@ export default class Game extends Phaser.State {
   previousRoom: RoomData;
   debugGroup: Phaser.Group;
   debugOn: boolean;
-  direction: string;
 
   /** door being traversed */
   door: Door; 
@@ -73,7 +74,6 @@ export default class Game extends Phaser.State {
   /** the item stuck to the cursor, which stays there between rooms */
   held: Item = null;
   inventory: Inventory;
-  items: Array<any>;
   mgSprites: Phaser.Group;
   music: Phaser.Sound;
     
@@ -98,6 +98,16 @@ export default class Game extends Phaser.State {
   tween: Phaser.Tween;
 
   debugger: Debugger;
+
+
+  /** which way the player faces, which is kept in the game state */
+  get direction () {
+    return this.gameState.player.direction
+  }
+
+  set direction (direction: string) {
+    this.gameState.player.direction = direction
+  }
 
 
   init() {
@@ -126,7 +136,6 @@ export default class Game extends Phaser.State {
     this.tween;
     this.between;
     this.speed = 15; // ms to travel one art pixel; lower is faster
-    this.direction;
     this.speech;
     this.animation;
     this.talkingSprite;
@@ -155,10 +164,14 @@ export default class Game extends Phaser.State {
   create() {
     this.events = parseEvents(this.cache.getJSON('events').events)
     this.quests = parseQuests(this.cache.getJSON('quests').quests)
-    this.gameState = createGameState()
 
     this.roomDefs = this.cache.getJSON('rooms')['rooms'];
     this.spriteDefs = this.cache.getJSON('sprites')['sprites'];
+
+    // the player starts at the first door of the start room
+    const start = this.roomDefs.find(r => r.name == this.startRoom)
+    const entry = Object.values(start.doors)[0].entry
+    this.gameState = createGameState({ room: start.name, x: entry.x, y: entry.y, direction: 'right' })
     this.stage.backgroundColor = '#2d2d2d';
     this.physics.startSystem(Phaser.Physics.ARCADE);
 
@@ -202,6 +215,7 @@ export default class Game extends Phaser.State {
 
   update () {
     if (this.held) this.moveHeldToPointer()
+    this.savePlayer()
 
     this.physics.arcade.overlap(this.player, this.doorGroup, this.peekInDoor, null, this);
 
@@ -635,6 +649,14 @@ export default class Game extends Phaser.State {
   }
 
 
+  /** Note in the state where the player is, in art pixels */
+  savePlayer () {
+    const scale = window.app.scaleFactor
+    this.gameState.player.x = this.player.x / scale
+    this.gameState.player.y = this.player.y / scale
+  }
+
+
   /** A room as it is now: its definition with what has happened to it laid over */
   resolveRoom (name: string): RoomData {
     return resolveRoom(this.roomDefs.find(r => r.name == name), this.gameState)
@@ -719,18 +741,7 @@ export default class Game extends Phaser.State {
    * Create room items
    */
   createItems () {
-    /*
-    iter each item in room.items
-    check item sprite sheet frame from itemAtlas
-    make each item draggable
-    save inventory items in separate inventory object
-    */
-
-    this.items = this.currentRoom.items;
-
-    for (var i = 0 ; i < this.items.length ;i++) {
-      this.spawnItem(this.items[i]);
-    }
+    this.syncItems()
   }
 
 
@@ -738,11 +749,10 @@ export default class Game extends Phaser.State {
    * Create player and animations
    */
   createPlayer () {
-    // Use the first door's entry as the starting position when spawning player
-    const startPosition = this.doors[Object.keys(this.doors)[0]].entry
+    const { x, y } = this.gameState.player
     const spriteData = this.spriteDef('player')
-    
-    this.player = this.createSprite(spriteData, startPosition.x, startPosition.y, 'midground')
+
+    this.player = this.createSprite(spriteData, x, y, 'midground')
     this.player.anchor.x = 0.5;
     this.player.anchor.y = 0.9;
     this.physics.arcade.enableBody(this.player);
@@ -1074,10 +1084,9 @@ export default class Game extends Phaser.State {
 
   // Add an item to the room
   addItem (action: AddItemAction, done: Done) {
-    // todo; create item class
-    var item = { name: action.item, x: action.x, y: action.y };
-    this.changeCurrentRoom(room => setFloorItems(this.gameState, room, [...this.floorItems(), item]))
-    this.spawnItem(item);
+    this.floor()
+    putFloorItem(this.gameState, this.currentRoom.name, action.item, action.x, action.y)
+    this.syncItems()
 
     done(action.item);
   }
@@ -1086,21 +1095,11 @@ export default class Game extends Phaser.State {
   // Remove an item from the room
   removeItem (action: RemoveItemAction, done: Done) {
     dlog(`removing item ${action.item}`)
-    
-    let itemName = action.item
-    let removeItem = null
 
-    this.roomItems().forEach(function (item) {
-      if (itemName == item.name) {
-        removeItem = item
-      }
-    }, this)
+    removeFloorItem(this.gameState, this.currentRoom.name, action.item)
+    this.syncItems()
 
-
-    this.mgSprites.remove(removeItem)
-    this.changeCurrentRoom(room => setFloorItems(this.gameState, room, this.floorItems()))
-
-    done('remove-' + itemName)
+    done('remove-' + action.item)
   }
 
 
@@ -1110,7 +1109,6 @@ export default class Game extends Phaser.State {
 
     log(`altering ${roomName}`);
 
-    // the floor is saved first, as the alternate may replace its items
     this.closeRoom()
     alterRoom(this.gameState, this.roomDefs.find(r => r.name == roomName))
     this.currentRoom = this.resolveRoom(this.currentRoom.name)
@@ -1473,8 +1471,6 @@ export default class Game extends Phaser.State {
   // Prepare to leave current room
   closeRoom () {
     log(`closing room ${this.currentRoom.name}`, LOG_LEVEL.DEBUG);
-    this.saveItems(); // save room state
-
     // save player sprite
     this.mgSprites.remove(this.player);
     this.world.addAt(this.player, 1);
@@ -1494,6 +1490,7 @@ export default class Game extends Phaser.State {
     log('opening room ' + this.currentRoom.name, LOG_LEVEL.DEBUG);
 
     this.changingRoom = false;
+    this.gameState.player.room = this.currentRoom.name;
     this.evalEvent(this.currentRoom.name);
   }
 
@@ -1509,25 +1506,6 @@ export default class Game extends Phaser.State {
   }
 
 
-  /** Stick an item to the cursor, until it is put somewhere */
-  hold (item: Item) {
-    this.held = item
-    // or it would take the click meant for what is under it
-    item.inputEnabled = false
-    this.heldItem.addChild(item)
-    this.moveHeldToPointer()
-
-    this.changeRoomText(`${item.name} picked up`)
-  }
-
-
-  /** The item is no longer on the cursor, and is ready to go where it is put */
-  release (item: Item) {
-    if (this.held === item) this.held = null
-    this.enableItemInput(item)
-  }
-
-
   /** Let an item be clicked; it is picked up even when a block or sprite lies over it */
   enableItemInput (item: Item) {
     item.inputEnabled = true
@@ -1536,26 +1514,104 @@ export default class Game extends Phaser.State {
   }
 
 
+  /** The items on the floor of the room: the state's own entries */
+  floor () {
+    return floorItems(this.gameState, this.currentRoom.name, this.currentRoom.items)
+  }
+
+
+  /** A new item sprite, for the game state to put where it says */
+  createItem (name: string) {
+    const item = new Item(this.game, name, 0, 0)
+    item.scale.setTo(0.5 * window.app.scaleFactor)
+    item.events.onInputDown.add(this.clickItem, this)
+    this.enableItemInput(item)
+
+    return item
+  }
+
+
+  /**
+   * Show the items as the game state has them: on the floor, in the inventory
+   * slots, and on the cursor. Items of a name look alike, so any shown are used
+   * again where they are wanted, rather than made afresh.
+   */
+  syncItems () {
+    const scale = window.app.scaleFactor
+    const { inventory, held } = this.gameState
+    const spare = [...this.roomItems(), ...this.inventory.itemSprites(), ...this.heldItem.children as Item[]]
+    const use = (name: string) => {
+      const found = spare.findIndex(item => item.name == name)
+      return found >= 0 ? spare.splice(found, 1)[0] : this.createItem(name)
+    }
+
+    for (const data of this.floor()) {
+      const item = use(data.name)
+      item.ref = data
+      item.slot = null
+      item.x = data.x * scale
+      item.y = data.y * scale
+      this.mgSprites.addChild(item)
+      this.enableItemInput(item)
+    }
+
+    inventory.forEach((name, slot) => {
+      if (!name) return
+
+      const item = use(name)
+      item.ref = null
+      item.slot = slot
+      moveToCenter(item, this.inventory.slots[slot])
+      this.inventory.add(item)
+      this.enableItemInput(item)
+    })
+
+    this.held = null
+    if (held) {
+      const item = use(held)
+      item.ref = null
+      item.slot = null
+      // or it would take the click meant for what is under it
+      item.inputEnabled = false
+      this.heldItem.addChild(item)
+      this.held = item
+      this.moveHeldToPointer()
+    }
+
+    // what is left is no longer in the game; not destroyed while an event of its own may be running
+    for (const item of spare) {
+      item.parent?.removeChild(item)
+      this.time.events.add(0, () => item.destroy())
+    }
+  }
+
+
   /** Click on an item: pick it up, or swap it with the one held */
   clickItem (item: Item) {
     if (this.skipSpeech() || item === this.held) return
 
-    // where the clicked item was, for the held one to go in its place
-    const slot = this.inventory.slotOf(item)
-    const { x, y } = item
-    if (slot) this.inventory.removeItemFromInventory(item)
+    const room = this.currentRoom.name
 
-    const swapped = this.held
-    if (swapped) this.release(swapped)
-    this.hold(item)
-
-    if (swapped) {
-      if (slot) this.inventory.putInSlot(swapped, slot)
-      else this.placeInRoom(swapped, x, y)
+    // in the inventory: it and what is held change places
+    if (item.slot !== null) {
+      swapWithSlot(this.gameState, item.slot)
+      const { held } = this.gameState
+      this.changeRoomText(held ? `${held} picked up` : `${item.name} placed`)
+      this.syncItems()
+      return
     }
 
+    // on the floor: what is held goes where this was, or beside the player if it cannot
+    const { name, x, y } = item.ref
+    const scale = window.app.scaleFactor
+    const spot = this.held ? this.placement(this.held, x * scale, y * scale) : null
+    const previous = takeFloorItem(this.gameState, room, item.ref)
+    if (previous) putFloorItem(this.gameState, room, previous, spot.x, spot.y)
+
+    this.changeRoomText(`${name} picked up`)
+    this.syncItems()
     // only taking an item from the room is a pickup; the inventory is where it has been kept
-    if (!slot) this.evalEvent(`pickup-${item.name}`)
+    this.evalEvent(`pickup-${name}`)
   }
 
 
@@ -1567,17 +1623,22 @@ export default class Game extends Phaser.State {
   }
 
 
-  /** Put an item in the room, or if it cannot go there, on a walkable spot beside the player */
-  placeInRoom (item: Item, x = item.x, y = item.y) {
+  /**
+   * Where an item would go if put at a spot in the room: there if it can be, or
+   * else on a walkable spot beside the player
+   * @returns the place, in art pixels
+   */
+  placement (item: Item, x = item.x, y = item.y) {
     item.x = x
     item.y = y
 
-    if (this.canPlace(item)) {
-      log(`placing ${item.name} into room at { ${x}, ${y} }`, LOG_LEVEL.INFO)
-      this.mgSprites.addChild(item)
-    } else {
-      this.tossItem(item)
+    if (!this.canPlace(item)) {
+      item.x = this.player.x
+      item.y = this.player.y - 25
+      log(`${item.name} cannot go there, tossing it to { ${item.x}, ${item.y} }`, LOG_LEVEL.INFO)
     }
+
+    return { x: item.x / window.app.scaleFactor, y: item.y / window.app.scaleFactor }
   }
 
 
@@ -1587,17 +1648,17 @@ export default class Game extends Phaser.State {
     if (!item) return
 
     this.moveHeldToPointer()
+    const { name } = item
 
     // check if inventory hit
-    const slot = this.inventory.getSlotOverlappingItem(item);
-    if (slot) {
-      log(`item dropped onto inventory slot ${slot.name}`)
+    const slot = this.inventory.slotAt(item)
+    if (slot >= 0) {
+      log(`item dropped onto inventory slot ${slot}`)
 
-      this.release(item)
-      const swapped = this.inventory.putInSlot(item, slot);
-      this.changeRoomText(`${item.name} placed`);
       // the item that was there is now the one held
-      if (swapped) this.hold(swapped)
+      swapWithSlot(this.gameState, slot)
+      this.changeRoomText(`${name} placed`)
+      this.syncItems()
     } else if (inBounds(item, this.room)) {
       log('item hit room', LOG_LEVEL.DEBUG)
 
@@ -1605,76 +1666,31 @@ export default class Game extends Phaser.State {
       const triggers: string[] = []
 
       this.bgSprites.forEach(function (sprite) {
-        if (inBounds(item, sprite) && sprite.inputEnabled) { triggers.push(sprite.key + '-' + item.name) }
+        if (inBounds(item, sprite) && sprite.inputEnabled) { triggers.push(sprite.key + '-' + name) }
       }, this)
 
       this.mgSprites.forEach(function (sprite) {
         if (sprite instanceof Item) return
-        if (inBounds(item, sprite) && sprite.inputEnabled) { triggers.push(sprite.key + '-' + item.name) }
+        if (inBounds(item, sprite) && sprite.inputEnabled) { triggers.push(sprite.key + '-' + name) }
       }, this)
 
       this.fgSprites.forEach(function (sprite) {
         if (sprite.overlap(item) && sprite.inputEnabled)
-          triggers.push(sprite.key + '-' + item.name)
+          triggers.push(sprite.key + '-' + name)
       }, this)
 
       this.blockGroup.forEach(function (block) {
-        if (inBounds(item, block) && block.inputEnabled) { triggers.push(block.name + '-' + item.name) }
+        if (inBounds(item, block) && block.inputEnabled) { triggers.push(block.name + '-' + name) }
       }, this)
 
-      this.release(item)
-      this.changeRoomText(`${item.name} placed`);
-      this.placeInRoom(item)
+      const spot = this.placement(item)
+      dropHeldItem(this.gameState, this.currentRoom.name, spot.x, spot.y)
+      this.changeRoomText(`${name} placed`)
+      this.syncItems()
 
       // fire events only once the item is in the room, so that they can remove it
       triggers.forEach(trigger => this.evalEvent(trigger))
     }
-  }
-
-  // Toss item into the room
-  tossItem (item) {
-    item.x = this.player.x
-    item.y = this.player.y - 25
-
-    log(`tossing ${item.name} into room at { ${item.position.x}, ${item.position.y} }`, LOG_LEVEL.INFO)
-    this.mgSprites.addChild(item)
-  }
-
-
-  // Spawn item into room
-  spawnItem (itemData: ItemData) {
-    let { name, x, y } = itemData;
-
-    let item = new Item(
-      this.game, 
-      name, 
-      x * window.app.scaleFactor, 
-      y * window.app.scaleFactor);
-
-    item.scale.setTo(0.5 * window.app.scaleFactor);
-    this.enableItemInput(item);
-    log(`spawn ${item.name} at x: ${item.position.x} y: ${item.position.y}`)
-
-    item.events.onInputDown.add(this.clickItem, this)
-
-    this.mgSprites.add(item);
-  }
-
-
-  /** The items on the floor of the room, as they are now */
-  floorItems (): ItemData[] {
-    return this.roomItems().map((item: Item) => ({
-      name: item.name,
-      x: item.x / window.app.scaleFactor,
-      y: item.y / window.app.scaleFactor
-    }))
-  }
-
-
-  // Save room's item information
-  saveItems () {
-    // rebuilt from the floor, so picked up items stay gone and dropped items stay put
-    setFloorItems(this.gameState, this.currentRoom.name, this.floorItems())
   }
 
 

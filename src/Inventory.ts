@@ -1,11 +1,11 @@
-import { inBounds, moveToCenter, log, LOG_LEVEL } from './utils'
+import { inBounds } from './utils'
 import Debugger, { DebugLevel } from './Debug'
+import { INVENTORY_SIZE } from './state/items'
 import Item from './Item';
 import KSprite from './KSprite';
 import { onDebug } from './signals';
 
 class Slot extends KSprite {
-  item: Item
   inventory: Inventory
 
   static of(game: Phaser.Game, inventory: Inventory, x: number, y: number) {
@@ -19,19 +19,8 @@ class Slot extends KSprite {
     newSlot.name = `slot`;
     newSlot.height = 16 * window.app.scaleFactor;
     newSlot.width = 16 * window.app.scaleFactor;
-    newSlot.item = null;
-    
+
     return newSlot;
-  }
-
-  addItem(item: Item) {
-    this.item = item;
-    this.inventory.add(item);
-  }
-
-  removeItem() {
-    this.inventory.removeChild(this.item);
-    this.item = null;
   }
 }
 
@@ -59,6 +48,8 @@ export default class Inventory extends Phaser.Group {
       Slot.of(game, this, 175, 182)
     ];
 
+    if (this.slots.length !== INVENTORY_SIZE) throw new Error(`the game state has ${INVENTORY_SIZE} inventory slots, but there are ${this.slots.length} to show`)
+
     onDebug.add(this.displayDebugSlots, this);
   }
 
@@ -82,62 +73,19 @@ export default class Inventory extends Phaser.Group {
 
 
   /**
-   * The slot an item is in, if it is in the inventory
+   * The item sprites shown in the inventory. What is in each slot is in the
+   * game state; this is only how it looks.
    */
-  slotOf (item: Item) {
-    return this.slots.find(s => s.item === item) ?? null
+  itemSprites () {
+    return this.children.filter(child => child instanceof Item) as Item[]
   }
 
 
   /**
-   * Take an item out of its slot
+   * The slot an item is over, by its center
+   * @returns the slot's number, else -1
    */
-  removeItemFromInventory (item: Item) {
-    const slot = this.slotOf(item)
-    if (!slot) {
-      log(`item ${item.name} cannot be removed, is not in inventory`, LOG_LEVEL.ERROR);
-      return;
-    }
-
-    log(`removing ${item.name} from inventory`);
-    slot.removeItem();
-
-    return item;
-  }
-
-
-  /**
-   * Put an item in a slot
-   * @returns the item that was in the slot, now in no group, else null
-   */
-  putInSlot (item: Item, slot: Slot) {
-    const swappedItem = slot.item
-
-    if (swappedItem) this.removeItemFromInventory(swappedItem)
-
-    moveToCenter(item, slot)
-    slot.addItem(item);
-
-    return swappedItem
-  }
-
-
-  /**
-   * Returns inventory slot that item was dropped onto
-   * @param item Item being dropped on inventory
-   * @returns Slot item was dropped on, else null
-   */
-  getSlotOverlappingItem(item: Item) {
-    for (const s of this.slots) {
-      if (inBounds(item, s)) {
-        log(`item ${item.name} dropped on slot`, LOG_LEVEL.DEBUG);
-
-        return s
-      }
-    }
-
-    log(`item ${item.name} not dropped on inventory`, LOG_LEVEL.DEBUG);
-
-    return null;
+  slotAt (item: Item) {
+    return this.slots.findIndex(s => inBounds(item, s))
   }
 }

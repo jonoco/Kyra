@@ -658,7 +658,7 @@ export default class Game extends Phaser.State {
    * Create input events
    */
   createInputs () {
-    this.room.events.onInputUp.add((obj: any, pointer: Phaser.Pointer, isOver: Boolean) => {
+    this.room.events.onInputUp.add((obj: any, pointer: Phaser.Pointer, isOver: boolean) => {
       if (this.speech.alive) {
         this.speech.kill();
         return null;

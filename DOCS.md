@@ -36,6 +36,7 @@
 - items are not dragged: clicking one picks it up and it sticks to the cursor (`held`), staying there when changing rooms, until it is clicked into an inventory slot or the room
 - clicking another item, in the room or the inventory, swaps it with the held one; if the swapped-in item's spot is not walkable or visible, it is placed beside the player
 - when the held item is put in the inventory, it is checked against the slotsGroup to find which slot it hit, and swaps with any item there
+- taking an item from the floor of a room raises `pickup-<item>` (not an item taken from the inventory); events and quest steps listen for it like any other trigger
 - clicking a door travels through it without dropping the item; clicking a block or sprite drops the item, raising `name-item`
 - the item is then transferred from the room's midground group, and the inventory's inventory group
 - if an item already exists at the slot hit, it is placed on the ground, and the new item takes its slot; both items have their groups swapped

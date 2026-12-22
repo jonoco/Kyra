@@ -89,6 +89,12 @@
         { "type": "say", "value": { "text": "Ow!" }},
         { "type": "say", "value": { "text": "Why did I touch that?" }}
       ]
+    },
+    {
+      "trigger": "pickup-garnet",
+      "actions": [
+        { "type": "say", "value": { "text": "That's heavier than I expected." }}
+      ]
     }
   ]
 }

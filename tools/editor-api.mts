@@ -143,7 +143,8 @@ export default function editorApi (): Plugin {
       const checkBlocks = (blocks: Block[], room: string) => {
         for (const block of blocks) {
           // a hyphen would be read as a block and an item dropped on it
-          if (typeof block.name !== 'string' || !/^\w[\w ]{0,39}$/.test(block.name))
+          // pickup-item is how an event for picking up an item is named
+          if (typeof block.name !== 'string' || !/^\w[\w ]{0,39}$/.test(block.name) || block.name === 'pickup')
             throw new Refusal(`${room} has a block with an unusable name, "${block.name}"`)
           if (![block.x, block.y].every(Number.isInteger) || ![block.width, block.height].every(n => Number.isInteger(n) && n > 0))
             throw new Refusal(`block ${block.name} of ${room} needs a whole-number area`)

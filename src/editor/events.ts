@@ -8,6 +8,12 @@ import { startChange } from './store'
 
 export const eventFor = (trigger: string) => state.events.find(e => e.trigger === trigger)
 
+/** Triggers of this form are raised when an item is picked up from the room: "pickup-item" */
+export const PICKUP = 'pickup'
+
+/** The events set off by picking up items */
+export const pickupEvents = () => blockEvents(PICKUP)
+
 /** The events a block's name sets off */
 export const blockEvents = (name: string) =>
   state.events.filter(e => e.trigger === name || e.trigger.startsWith(`${name}-`))

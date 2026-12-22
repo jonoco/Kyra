@@ -90,7 +90,7 @@ const buildStep = () => {
       create('label', { className: 'field' }, 'Name', nameInput),
       create('label', { className: 'field' }, 'Trigger', triggerInput(create('input', {
         type: 'text', value: step.trigger, spellcheck: false,
-        title: 'What starts the step: a room, a block, "block-item" for dropping an item on it, or "step-name" when a step completes',
+        title: 'What starts the step: a room, a block, "block-item" for dropping an item on it, "pickup-item" for taking it from the floor, or "step-name" when a step completes',
         onchange: event => keep(() => setTrigger((event.target as HTMLInputElement).value.trim()))
       })))),
     create('section', {},

@@ -6,14 +6,14 @@ import items from '../items'
 import { actionCards } from './actionCards'
 import { connections, roomBlocks, selectedBlock } from './blocks'
 import { layersChanged } from './controls'
-import { addAction, addEvent, blockEvents, eventFor, moveAction, removeAction, removeEvent, setAction } from './events'
+import { addAction, addEvent, blockEvents, eventFor, PICKUP, pickupEvents, moveAction, removeAction, removeEvent, setAction } from './events'
 import { keepInspector, showInspector } from './inspector'
 import { state } from './state'
 import { button, create, options } from './widgets'
 
 const signature = () => {
   const name = selectedBlock()?.name
-  return JSON.stringify(['blocks', name, name && blockEvents(name), roomBlocks().map(b => b.name)])
+  return JSON.stringify(['blocks', name, name ? blockEvents(name) : pickupEvents(), roomBlocks().map(b => b.name)])
 }
 
 /** Change the events, then redraw */
@@ -33,7 +33,9 @@ const hooks = { restructure, keep, blocks: () => roomBlocks().map(b => b.name) }
 
 const title = (item: string) => item ? `Dropping ${item} on it` : 'Clicking it'
 
-const eventSection = (name: string, { trigger }: { trigger: string }) => {
+const pickupTitle = (item: string) => `Picking up ${item}`
+
+const eventSection = (name: string, { trigger }: { trigger: string }, heading = title) => {
   const list = {
     actions: () => eventFor(trigger).actions,
     add: (action: RawAction) => addAction(trigger, action),
@@ -43,14 +45,32 @@ const eventSection = (name: string, { trigger }: { trigger: string }) => {
   }
 
   return create('section', {},
-    create('h2', {}, title(trigger.slice(name.length + 1))),
+    create('h2', {}, heading(trigger.slice(name.length + 1))),
     ...actionCards(list, hooks),
     button('Remove event', 'Remove all of these actions', () => restructure(() => removeEvent(trigger))))
 }
 
+/** Events that belong to no block: those set off by picking up an item */
+const buildPickups = () => {
+  const events = pickupEvents()
+  const item = create('select', { title: 'Item' },
+    ...options(Object.keys(items).filter(i => !events.some(e => e.trigger === `${PICKUP}-${i}`))))
+
+  return [
+    create('p', {}, 'Select a block to see and edit what it does.'),
+    create('h1', {}, 'Picking up items'),
+    create('p', {}, 'These happen when the player takes an item from the floor of a room, wherever it is. Quest steps can listen too, with the trigger pickup-item.'),
+    ...events.map(event => eventSection(PICKUP, event, pickupTitle)),
+    create('section', {},
+      create('div', { className: 'row' }, item,
+        button('Add pickup event', 'Do something when the item is picked up',
+          () => restructure(() => addEvent(`${PICKUP}-${item.value}`)))))
+  ]
+}
+
 const build = () => {
   const block = selectedBlock()
-  if (!block) return [create('p', {}, 'Select a block to see and edit what it does.')]
+  if (!block) return buildPickups()
 
   const { name } = block
   const events = blockEvents(name)
@@ -61,7 +81,7 @@ const build = () => {
   const item = create('select', { title: 'Item' },
     ...options(Object.keys(items).filter(i => !events.some(e => e.trigger === `${name}-${i}`))))
 
-  // quests are shown, but not yet edited here
+  // quests are shown here, and edited in Quests mode
   const quests = connections(name).filter(c => c.source !== 'events.json')
 
   return [
@@ -76,7 +96,7 @@ const build = () => {
           () => restructure(() => addEvent(`${name}-${item.value}`))))),
     ...quests.map(({ item, source, actions }) => create('section', { className: 'quest' },
       create('h2', {}, title(item)),
-      create('small', {}, `${source}. Edit in quests.json.`),
+      create('small', {}, `${source}. Edit in Quests mode.`),
       create('ol', {}, ...actions.map(text => create('li', {}, text)))))
   ]
 }

@@ -1513,9 +1513,13 @@ export default class Game extends Phaser.State {
     if (swapped) this.release(swapped)
     this.hold(item)
 
-    if (!swapped) return
-    if (slot) this.inventory.putInSlot(swapped, slot)
-    else this.placeInRoom(swapped, x, y)
+    if (swapped) {
+      if (slot) this.inventory.putInSlot(swapped, slot)
+      else this.placeInRoom(swapped, x, y)
+    }
+
+    // only taking an item from the room is a pickup; the inventory is where it has been kept
+    if (!slot) this.evalEvent(`pickup-${item.name}`)
   }
 
 

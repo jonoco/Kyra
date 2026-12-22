@@ -5,7 +5,8 @@
  */
 import { RawAction } from '../actionSchema'
 import { RawStep, stepProblems } from '../questSchema'
-import { animationProblem } from './events'
+import items from '../items'
+import { animationProblem, PICKUP } from './events'
 import { state } from './state'
 import { startChange } from './store'
 
@@ -175,9 +176,10 @@ export const renameTriggers = (from: string, to: string) => {
 export const triggerSuggestions = () => {
   const blocks = Object.values(state.lists.blocks).flat().map(b => b.name)
   const steps = state.quests.flatMap(q => q.steps.map(s => `step-${s.step}`))
+  const pickups = Object.keys(items).map(item => `${PICKUP}-${item}`)
   const used = [...state.events, ...state.quests.flatMap(q => q.steps)].map(e => e.trigger)
 
-  return [...new Set([...state.rooms.map(r => r.name), ...blocks, ...steps, ...used])]
+  return [...new Set([...state.rooms.map(r => r.name), ...blocks, ...steps, ...pickups, ...used])]
     .filter(Boolean).sort()
 }
 

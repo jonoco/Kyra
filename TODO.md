@@ -64,7 +64,7 @@
 - [ ] improve debugging features
   - [ ] create in-game command interface to debug in-memory state, e.g., inspect current quest states
   - [ ] fix debug text distortion
-- [ ] update moveSprite to use standard coordinates rather than tile coords
+- [x] update moveSprite to use standard coordinates rather than tile coords
 - [ ] update *click* handling on sprites
 
 ### Bugs

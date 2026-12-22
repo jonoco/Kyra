@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kyra path editor</title>
+    <link rel="shortcut icon" href="assets/favicon.ico">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #1b1b1f;
+            color: #ddd;
+            font: 13px system-ui, sans-serif;
+        }
+        header, footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 14px;
+            padding: 8px 12px;
+            background: #26262c;
+        }
+        button, select, input[type="number"] {
+            background: #34343c;
+            color: inherit;
+            border: 1px solid #4a4a55;
+            border-radius: 4px;
+            padding: 3px 8px;
+            font: inherit;
+        }
+        button { cursor: pointer; }
+        button[aria-pressed="true"] { background: #2f6fdb; border-color: #5b92ee; }
+        button:disabled { opacity: .4; cursor: default; }
+        input[type="number"] { width: 56px; }
+        label { display: flex; align-items: center; gap: 5px; }
+        main { flex: 1; overflow: auto; padding: 16px; }
+        #stage { position: relative; margin: 0 auto; }
+        #stage canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
+        }
+        #cursor { cursor: crosshair; touch-action: none; }
+        #message { color: #ffcf66; }
+        #warnings { color: #ff8a80; }
+    </style>
+</head>
+
+<body>
+    <header>
+        <label>Room <select id="room"></select></label>
+        <span>
+            <button id="brushTool" title="Paint with the brush (P)">Brush</button>
+            <button id="fillTool" title="Fill the connected area (F)">Flood fill</button>
+        </span>
+        <span>
+            <button id="block" title="Paint blocked (B)">Block</button>
+            <button id="walk" title="Paint walkable (E). Right-drag paints the opposite of the selected tool">Walkable</button>
+        </span>
+        <label title="[ and ] change the size">Brush <input id="size" type="range" min="1" max="40" value="4"><input id="sizeNumber" type="number" min="1" max="40" value="4"></label>
+        <label>Shape <select id="shape"><option value="round">Round</option><option value="square">Square</option></select></label>
+        <span>
+            <button id="undo" title="Undo (Cmd/Ctrl+Z)">Undo</button>
+            <button id="redo" title="Redo (Shift+Cmd/Ctrl+Z)">Redo</button>
+        </span>
+        <span>
+            <button id="zoomOut" title="Zoom out (-)">−</button>
+            <span id="zoom"></span>
+            <button id="zoomIn" title="Zoom in (=)">+</button>
+            <button id="fit" title="Fit the room to the window (0)">Fit</button>
+        </span>
+        <label>Overlay <input id="opacity" type="range" min="0" max="100" value="50"></label>
+        <label><input id="guides" type="checkbox" checked> Doors and click areas</label>
+        <span>
+            <button id="clear" title="Make the whole room walkable">All walkable</button>
+            <button id="fill" title="Block the whole room">All blocked</button>
+        </span>
+        <span>
+            <button id="save" title="Save (Cmd/Ctrl+S)">Save</button>
+            <button id="saveAs" title="Write the grid to a new file">Save as…</button>
+        </span>
+    </header>
+    <main>
+        <div id="stage">
+            <canvas id="art" width="320" height="200"></canvas>
+            <canvas id="overlay" width="320" height="200"></canvas>
+            <canvas id="cursor"></canvas>
+        </div>
+    </main>
+    <footer>
+        <span id="file"></span>
+        <span id="position"></span>
+        <span id="message"></span>
+        <span id="warnings"></span>
+        <span>Scroll to move, Cmd/Ctrl+scroll to zoom, space-drag or middle-drag to pan.</span>
+    </footer>
+    <script type="module" src="/src/editor/main.ts"></script>
+</body>
+
+</html>

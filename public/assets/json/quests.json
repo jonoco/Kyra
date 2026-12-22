@@ -16,7 +16,7 @@
         {
           "step": "gotTear",
           "trigger": "pool",
-          "conditions": [{ "step": "active", "complete": true }],
+          "conditions": [{ "step": "active", "complete": true }, { "step": "gotTear", "complete": false }],
           "actions": [
             { "type": "say", "value": { "text": "I bet I could catch a tear drop" }},
             { "type": "wait", "value": 1300 },
@@ -352,7 +352,7 @@
                 "sprite": "herman", 
                 "path": [[95, 26], [120, 26]], 
                 "animName": "walk" } },
-            { "type": "turn", "value": "right" },
+            { "type": "turn", "value": { "direction": "right" }},
             { "type": "wait", "value": 400 },
             { "type": "say", "value": { "text": "I hope he doesn't cut his leg off" }},
             { "type": "togAnim", "value": { 

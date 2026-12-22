@@ -608,7 +608,7 @@
 			},
 			"text": "A perilous bridge",
 			"music": "cave",
-			"items": [{"name": "saw", "x": 50, "y": 50}],
+			"items": [],
 			"sprites": [
 				{ "name": "cave_rock", "x": 193, "y": 25, "layer": "background" },
 				{ "name": "cave_rope_1", "x": 129, "y": 89, "layer": "background" },

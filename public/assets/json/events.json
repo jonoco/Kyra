@@ -43,9 +43,9 @@
     {
       "trigger": "cauldron",
       "actions": [
-        { "type": "addItem", "value": { "item": "apple", "x": 110, "y": 260}},
+        { "type": "addItem", "value": { "item": "apple", "x": 90, "y": 110}},
         { "type": "say", "value": { "text": "My apple!" }},
-        { "type": "killBlock", "value": "cauldron" }
+        { "type": "killBlock", "value": { "block": "cauldron" }}
       ]
     },
     {

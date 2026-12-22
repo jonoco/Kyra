@@ -82,6 +82,13 @@
       "actions": [
         { "type": "say", "value": { "text": "This willow is withering" }}
       ]
+    },
+    {
+      "trigger": "lantern",
+      "actions": [
+        { "type": "say", "value": { "text": "Ow!" }},
+        { "type": "say", "value": { "text": "Why did I touch that?" }}
+      ]
     }
   ]
 }

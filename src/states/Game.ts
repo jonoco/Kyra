@@ -1,5 +1,6 @@
 import Pathing from '../pathing'
 import Item from '../Item';
+import itemAtlas from '../items'
 import Cutout from '../Cutout';
 import { decodePriorityMap, PriorityMap } from '../prioritymap';
 import Inventory from '../Inventory'
@@ -22,13 +23,16 @@ import { Event, parseEvents } from '../Event'
 import { parseQuests, Quest } from '../Quest'
 import { completeStep, createGameState, GameState, recordEvent } from '../state/GameState'
 import {
-  alterRoom, changeRoom, moveSprite, putSprite, removeBlock, removeSprite, resolveRoom, SCALED_ATTRS, setSpriteAttr
+  alterRoom, changeRoom, moveSprite, OP_WARNING, opCount, putSprite, removeBlock, removeSprite, resolveRoom, SCALED_ATTRS, setSpriteAttr
 } from '../state/rooms'
 import {
   dropHeldItem, floorItems, putFloorItem, removeFloorItem, swapWithSlot, takeFloorItem
 } from '../state/items'
 import { resolveSprite, setAnimationStart, setSpriteMeta } from '../state/sprites'
 import Runtime from './Runtime'
+import { checkAgainst, SaveError } from '../state/save'
+import { readSave, writeSave, slotLabel } from '../state/storage'
+import type { Slot } from '../state/storage'
 import { onDebug, enterRoom } from '../signals'
 import Sprite from '../Sprite';
 
@@ -197,9 +201,12 @@ export default class Game extends Phaser.State {
     let key_1 = this.input.keyboard.addKey(Phaser.KeyCode.ONE)
     key_1.onDown.add(this.toggleMusic, this)
 
+    this.createSaveKeys()
+
     this.debugger = new Debugger(this.game, this);
 
-    this.openRoom();
+    // the start of the game is not worth saving, and would replace the last autosave
+    this.openRoom(false);
   }
 
 
@@ -212,6 +219,12 @@ export default class Game extends Phaser.State {
     // while a sequence runs, input is only on so that its last line can be skipped
     const skippable = this.speech.alive && !this.runtime.queue.length
     this.enableInput(!this.runtime.changingRoom && (!this.runtime.queue.busy || skippable))
+
+    // once what entering the room set off is done
+    if (this.runtime.autosave && this.canSave()) {
+      this.runtime.autosave = false
+      this.saveGame('auto', false)
+    }
   }
 
 
@@ -250,9 +263,9 @@ export default class Game extends Phaser.State {
     message.to({ alpha: 1 }, 2000);
     message.start();
 
-    endMessage.events.onInputDown.add(function () {
-      // reload for a clean title screen, as quests and rooms were modified while playing
-      window.location.reload();
+    endMessage.events.onInputDown.add(() => {
+      // a new game: the definitions are never changed in play, so starting over needs no reload
+      this.state.start('Game')
     }, this);
   }
 
@@ -639,6 +652,82 @@ export default class Game extends Phaser.State {
   }
 
 
+  /**
+   * Whether the game can be saved now: not while a sequence is running, a line
+   * is being said or a room is being changed, as none of that is in a save
+   */
+  canSave () {
+    const run = this.runtime
+    return !run.queue.busy && !run.queue.length && !run.changingRoom && !this.speech.alive
+  }
+
+
+  /** Keys to save and load: F1 to F3 save to a slot, F6 to F8 load one, F9 loads the autosave */
+  createSaveKeys () {
+    const bind = (code: number, action: () => void) => {
+      this.input.keyboard.addKeyCapture(code)
+      this.input.keyboard.addKey(code).onDown.add(action, this)
+    }
+    const { F1, F2, F3, F6, F7, F8, F9 } = Phaser.KeyCode
+
+    bind(F1, () => this.saveGame('slot1'))
+    bind(F2, () => this.saveGame('slot2'))
+    bind(F3, () => this.saveGame('slot3'))
+    bind(F6, () => this.loadGame('slot1'))
+    bind(F7, () => this.loadGame('slot2'))
+    bind(F8, () => this.loadGame('slot3'))
+    bind(F9, () => this.loadGame('auto'))
+  }
+
+
+  /** Save the game to a slot, telling the player how it went unless it is quiet */
+  saveGame (slot: Slot, tell = true) {
+    if (!this.canSave()) {
+      if (tell) this.changeRoomText('Cannot save right now')
+      return false
+    }
+
+    try {
+      this.savePlayer()
+      writeSave(localStorage, slot, this.gameState)
+    } catch (error) {
+      log(`saving failed: ${error}`, LOG_LEVEL.ERROR)
+      if (tell) this.changeRoomText(error instanceof SaveError ? `Cannot save: ${error.message}` : 'Cannot save')
+      return false
+    }
+
+    if (tell) this.changeRoomText(`Saved to ${slotLabel(slot)}`)
+    return true
+  }
+
+
+  /**
+   * Load a saved game: rebuild the scene from it. Entering the room is not done
+   * again, as what it set off is already in the save.
+   */
+  loadGame (slot: Slot) {
+    let state: GameState
+    try {
+      const save = readSave(localStorage, slot)
+      if (!save) return this.changeRoomText(`Nothing saved in ${slotLabel(slot)}`)
+
+      checkAgainst(save.state, {
+        rooms: this.roomDefs.map(r => r.name),
+        hasItem: name => Object.hasOwn(itemAtlas, name)
+      })
+      state = save.state
+    } catch (error) {
+      log(`loading failed: ${error}`, LOG_LEVEL.ERROR)
+      return this.changeRoomText(error instanceof SaveError ? `Cannot load: ${error.message}` : 'Cannot load')
+    }
+
+    this.closeRoom()
+    this.gameState = state
+    this.enterWorld()
+    this.changeRoomText(`Loaded ${slotLabel(slot)}`)
+  }
+
+
   /** Note in the state where the player is, in art pixels */
   savePlayer () {
     const scale = window.app.scaleFactor
@@ -665,8 +754,21 @@ export default class Game extends Phaser.State {
    * again as it is now
    */
   changeCurrentRoom (change: (room: string) => void) {
+    const before = opCount(this.gameState, this.currentRoom.name)
     change(this.currentRoom.name)
     this.currentRoom = this.resolveRoom(this.currentRoom.name)
+
+    // once, as the log passes the limit
+    if (before < OP_WARNING) this.warnOfOps()
+  }
+
+
+  /** Warn if the room's log of changes is long, as it makes saves and loading rooms slower */
+  warnOfOps () {
+    const count = opCount(this.gameState, this.currentRoom.name)
+    if (count >= OP_WARNING) {
+      log(`room ${this.currentRoom.name} has ${count} logged changes (warning at ${OP_WARNING}); its log needs compacting`, LOG_LEVEL.WARN)
+    }
   }
 
 
@@ -700,6 +802,7 @@ export default class Game extends Phaser.State {
     const { x, y } = this.gameState.player
     this.player.x = x * window.app.scaleFactor
     this.player.y = y * window.app.scaleFactor
+    this.player.alpha = 1
   }
 
 
@@ -711,12 +814,14 @@ export default class Game extends Phaser.State {
     const run = this.runtime
 
     run.queue.clear()
-    if (run.speechEvent) this.time.events.remove(run.speechEvent)
+    // timers are only for speech, waits and tidying up items, none of which outlive a load
+    this.time.events.removeAll()
     run.speechDone = null
     run.speechEvent = null
     run.talkingSprite = null
     this.speech.kill()
 
+    run.autosave = false
     run.changingRoom = false
     run.door = null
     run.previousRoom = null
@@ -1476,6 +1581,7 @@ export default class Game extends Phaser.State {
 
   /** Make everything of a room: its art, doors, blocks, items, sprites and so on */
   buildRoom(room: RoomData) {
+    this.warnOfOps()
     this.room.loadTexture(room.path);
     this.changeRoomText(room.text);
     this.checkMusic();
@@ -1509,10 +1615,11 @@ export default class Game extends Phaser.State {
 
 
   // Enable input on room after entering
-  openRoom () {
+  openRoom (autosave = true) {
     log('opening room ' + this.currentRoom.name, LOG_LEVEL.DEBUG);
 
     this.runtime.changingRoom = false;
+    this.runtime.autosave = autosave;
     this.gameState.player.room = this.currentRoom.name;
     this.evalEvent(this.currentRoom.name);
   }

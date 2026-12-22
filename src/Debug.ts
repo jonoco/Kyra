@@ -1,6 +1,7 @@
 import { onDebug } from './signals';
 import Game from './states/Game';
 import { log } from './utils';
+import { OP_WARNING, opCount } from './state/rooms';
 
 
 export enum DebugLevel {
@@ -59,6 +60,8 @@ export default class Debugger {
     this.debugPos = 1
 
     this.addDebugText(`Room: ${this.state.currentRoom.name}`);
+    const ops = opCount(this.state.gameState, this.state.currentRoom.name)
+    this.addDebugText(`Room changes logged: ${ops} (warning at ${OP_WARNING})${ops >= OP_WARNING ? ' TOO MANY' : ''}`)
     this.addDebugText(`Input enabled: ${this.state.input.enabled ? 'input on' : 'input off'}`)
     this.addDebugText(`Events queue length : ${this.state.runtime.queue.length}`);
     const { events, completedSteps } = this.state.gameState

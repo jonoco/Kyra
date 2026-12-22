@@ -103,3 +103,9 @@
 - there is one way to build a room, `buildRoom()`; `enterWorld()` makes the scene from the game state (room, player, items) without raising the room's entry event, and `openRoom()` raises it, which is for entering a room in play
 - sprites put, killed, moved or changed by actions stay that way when the room is left and entered again; the frame an animation ended on is not kept
 - a step that puts a sprite does nothing if the room already has a sprite of that name
+- saves are `SaveData { version, savedAt, state }` (`src/state/save.ts`), kept as JSON in `localStorage` under `kyra.save.<slot>` (`src/state/storage.ts`); slots are `auto`, `slot1`, `slot2` and `slot3`
+- a save is checked on reading (shape, then that its rooms and items still exist); a damaged or newer one is refused with a reason and the game continues. To change what a save holds in a way old saves cannot be read, raise `SAVE_VERSION` and add a migration from the previous version to `MIGRATIONS`
+- `Game.saveGame(slot)` only saves when `canSave()`: no sequence running or queued, no line being said, no room change
+- the game autosaves after entering a room in play, once what the entry set off has finished (so the save holds its effects); a new game and a load do not autosave
+- `Game.loadGame(slot)` replaces the state, then rebuilds the scene with `enterWorld()` and does not raise the room entry event
+- finishing the game starts the game state afresh (`state.start('Game')`) rather than reloading the page

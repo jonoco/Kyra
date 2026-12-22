@@ -21,6 +21,8 @@ export default class Runtime {
   speechDone: () => void = null
   speechEvent: Phaser.TimerEvent = null
   talkingSprite: Phaser.Sprite = null
+  /** set on entering a room in play, until the game is saved once what the entry set off is done */
+  autosave = false
 
   constructor (execute: (action: Action, finish: () => void) => void) {
     this.queue = new ActionQueue<Action>(execute)

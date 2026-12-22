@@ -35,6 +35,12 @@ export const stateOf = (state: GameState, room: string): RoomState => {
   return state.rooms[room]
 }
 
+/** How many changes a room may have logged before it is worth compacting the log */
+export const OP_WARNING = 200
+
+/** The number of changes logged for a room */
+export const opCount = (state: GameState, room: string) => state.rooms[room]?.ops.length ?? 0
+
 /** The last sprite of a name, which is the one the game finds */
 const lastNamed = (sprites: RoomSpriteData[], name: string) => {
   for (let i = sprites.length - 1; i >= 0; i--) if (sprites[i].name === name) return i

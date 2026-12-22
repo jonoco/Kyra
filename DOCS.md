@@ -99,5 +99,7 @@
 - the player's room, position (in art pixels) and facing are in the state, as are the inventory (the item name in each of 10 slots), the item held on the cursor, and the items on each room's floor
 - items are only names in the state; `Game.syncItems()` makes the item sprites show it, reusing sprites rather than making them again, and runs after every change to items
 - picking up, swapping and dropping are transitions in `src/state/items.ts`; the game works out where a dropped item may go (it must be in sight and reachable, or it is placed beside the player) and the transition records it
+- what is going on right now is not part of the state, and is in `Game.runtime` (`src/states/Runtime.ts`): the action queue, the door being gone through, the room being left, a speech being said, and whether the room is changing; `resetRuntime()` forgets all of it
+- there is one way to build a room, `buildRoom()`; `enterWorld()` makes the scene from the game state (room, player, items) without raising the room's entry event, and `openRoom()` raises it, which is for entering a room in play
 - sprites put, killed, moved or changed by actions stay that way when the room is left and entered again; the frame an animation ended on is not kept
 - a step that puts a sprite does nothing if the room already has a sprite of that name

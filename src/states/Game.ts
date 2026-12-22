@@ -28,7 +28,7 @@ import {
   dropHeldItem, floorItems, putFloorItem, removeFloorItem, swapWithSlot, takeFloorItem
 } from '../state/items'
 import { resolveSprite, setAnimationStart, setSpriteMeta } from '../state/sprites'
-import ActionQueue from '../ActionQueue'
+import Runtime from './Runtime'
 import { onDebug, enterRoom } from '../signals'
 import Sprite from '../Sprite';
 
@@ -53,20 +53,14 @@ export default class Game extends Phaser.State {
   
   /** todo: refactor to use Room object instead of pulling in from JSON */
   currentRoom: RoomData;
-  previousRoom: RoomData;
   debugGroup: Phaser.Group;
   debugOn: boolean;
 
-  /** door being traversed */
-  door: Door; 
   doorDebug: Phaser.Group;
   doorGroup: Phaser.Group;
   doors: DoorData[];
-  queue: ActionQueue<Action>;
-  /** true from leaving one room until the next one is open */
-  changingRoom: boolean;
-  speechDone: () => void;
-  speechEvent: Phaser.TimerEvent;
+  /** what is going on right now, which is not saved; see Runtime */
+  runtime: Runtime;
   events: Event[];
   fgSprites: Phaser.Group;
   gui: Phaser.Image;
@@ -94,7 +88,6 @@ export default class Game extends Phaser.State {
   /** the sprites as sprites.json defines them, never changed */
   spriteDefs: SpriteData[];
   startRoom: string;
-  talkingSprite: Phaser.Sprite;
   tween: Phaser.Tween;
 
   debugger: Debugger;
@@ -117,15 +110,13 @@ export default class Game extends Phaser.State {
     this.startRoom = 'room01';
     this.playMusic = true;
 
-    // event variables
-    this.queue = new ActionQueue<Action>((action, finish) => {
+    // what is going on right now; what the game has got to is made in create()
+    this.runtime = new Runtime((action, finish) => {
       this.executeAction(action, trigger => {
         if (trigger !== undefined) this.queueTriggered(trigger)
         finish()
       })
     })
-    this.changingRoom = false;
-    this.speechDone = null;
 
     // sprite variables
     this.bgSprites;
@@ -138,7 +129,6 @@ export default class Game extends Phaser.State {
     this.speed = 15; // ms to travel one art pixel; lower is faster
     this.speech;
     this.animation;
-    this.talkingSprite;
 
     this.inventory;
 
@@ -201,8 +191,8 @@ export default class Game extends Phaser.State {
     this.doorDebug = this.game.add.group();
     this.blockGroup = this.game.add.group();
     this.debugGroup = this.add.group();
-    this.createStartRoom();
     this.createPlayer();
+    this.enterWorld();
 
     let key_1 = this.input.keyboard.addKey(Phaser.KeyCode.ONE)
     key_1.onDown.add(this.toggleMusic, this)
@@ -220,8 +210,8 @@ export default class Game extends Phaser.State {
     this.physics.arcade.overlap(this.player, this.doorGroup, this.peekInDoor, null, this);
 
     // while a sequence runs, input is only on so that its last line can be skipped
-    const skippable = this.speech.alive && !this.queue.length
-    this.enableInput(!this.changingRoom && (!this.queue.busy || skippable))
+    const skippable = this.speech.alive && !this.runtime.queue.length
+    this.enableInput(!this.runtime.changingRoom && (!this.runtime.queue.busy || skippable))
   }
 
 
@@ -237,7 +227,7 @@ export default class Game extends Phaser.State {
    */
   quitGame () {
     // the game is over: drop anything still queued so input is enabled for the end screen
-    this.queue.clear()
+    this.runtime.queue.clear()
 
     const blockBg = this.make.graphics();
     blockBg.beginFill(0x000000, 1);
@@ -286,11 +276,11 @@ export default class Game extends Phaser.State {
     recordEvent(this.gameState, trigger)
 
     for (let event of this.events.filter(e => e.trigger == trigger)) {
-      this.queue.add(event.actions)
+      this.runtime.queue.add(event.actions)
     }
 
     for (let quest of this.quests) {
-      this.queue.add(quest.updateQuest(trigger, this.gameState))
+      this.runtime.queue.add(quest.updateQuest(trigger, this.gameState))
     }
   }
 
@@ -300,12 +290,12 @@ export default class Game extends Phaser.State {
    */
   startQueue () {
     // a new sequence interrupts the player's own walking
-    if (!this.queue.busy && this.queue.length) {
+    if (!this.runtime.queue.busy && this.runtime.queue.length) {
       this.stopMoving()
       this.closeDoor()
     }
 
-    this.queue.next()
+    this.runtime.queue.next()
   }
 
 
@@ -614,7 +604,7 @@ export default class Game extends Phaser.State {
           this.queueTriggered(sprite.key);
 
           if (action.click.text) {
-            this.queue.add([new SayAction('say', { text: action.click.text, sprite: 'player', color: 'player' })]);
+            this.runtime.queue.add([new SayAction('say', { text: action.click.text, sprite: 'player', color: 'player' })]);
           }// if has text on click
 
           this.startQueue();
@@ -693,20 +683,46 @@ export default class Game extends Phaser.State {
 
 
   /**
-   * Create initial room
+   * Make the scene as the game state has it: the room the player is in, with
+   * them standing where they are. This does not raise the room's entry event,
+   * which is for entering a room in play and not for loading one; see openRoom.
    */
-  createStartRoom () {
-      this.currentRoom = this.resolveRoom(this.startRoom);
-      this.room.loadTexture(this.currentRoom.path);
-      this.createDoors();
-      this.createBlocks();
-      this.createItems();
-      this.createSprites();
-      this.createEntities();
-      this.createCutouts();
-      this.pathing.importGrid(this.currentRoom.grid);
-      this.checkMusic();
-      this.changeRoomText(this.currentRoom.text);
+  enterWorld () {
+    this.resetRuntime()
+    this.currentRoom = this.resolveRoom(this.gameState.player.room)
+    this.buildRoom(this.currentRoom)
+    this.placePlayer()
+  }
+
+
+  /** Put the player where the game state says */
+  placePlayer () {
+    const { x, y } = this.gameState.player
+    this.player.x = x * window.app.scaleFactor
+    this.player.y = y * window.app.scaleFactor
+  }
+
+
+  /**
+   * Forget what was going on: actions waiting, a speech, a walk, a door being
+   * gone through. It is not part of a save, so loading one starts from here.
+   */
+  resetRuntime () {
+    const run = this.runtime
+
+    run.queue.clear()
+    if (run.speechEvent) this.time.events.remove(run.speechEvent)
+    run.speechDone = null
+    run.speechEvent = null
+    run.talkingSprite = null
+    this.speech.kill()
+
+    run.changingRoom = false
+    run.door = null
+    run.previousRoom = null
+    this.tweens.removeAll()
+    this.tween = null
+    this.between = null
   }
 
 
@@ -756,6 +772,14 @@ export default class Game extends Phaser.State {
     this.player.anchor.x = 0.5;
     this.player.anchor.y = 0.9;
     this.physics.arcade.enableBody(this.player);
+    this.parkPlayer()
+  }
+
+
+  /** Keep the player out of the room's groups, which are emptied when the room is closed */
+  parkPlayer () {
+    this.mgSprites.remove(this.player);
+    this.world.addAt(this.player, 1);
   }
 
 
@@ -865,14 +889,14 @@ export default class Game extends Phaser.State {
       if (this.speech.name == 'player') {
         this.player.animations.play('talk');
       } else {
-        // this.talkingSprite = this.getSprite(this.speech.name);
-        // this.talkingSprite.animations.play('talk');
+        // this.runtime.talkingSprite = this.getSprite(this.speech.name);
+        // this.runtime.talkingSprite.animations.play('talk');
         this.player.animations.stop();
       }
 
     } else {
       //stop
-      this.talkingSprite ? this.talkingSprite.animations.stop():null;
+      this.runtime.talkingSprite ? this.runtime.talkingSprite.animations.stop():null;
 
       if (this.direction == 'left' || this.direction == 'up') {
         this.player.animations.stop();
@@ -915,18 +939,18 @@ export default class Game extends Phaser.State {
       this.speech.y = 40
     }
 
-    this.speechDone = () => done(sprite.key as string)
-    this.speechEvent = this.time.events.add(text.split(' ').length * 400, this.endSpeech, this)
+    this.runtime.speechDone = () => done(sprite.key as string)
+    this.runtime.speechEvent = this.time.events.add(text.split(' ').length * 400, this.endSpeech, this)
   }
 
 
   /** Remove the current line, whether it timed out or was skipped */
   endSpeech () {
-    const speechDone = this.speechDone
+    const speechDone = this.runtime.speechDone
     if (!speechDone) return
 
-    this.speechDone = null
-    this.time.events.remove(this.speechEvent)
+    this.runtime.speechDone = null
+    this.time.events.remove(this.runtime.speechEvent)
     this.speech.kill()
     speechDone()
   }
@@ -1112,7 +1136,7 @@ export default class Game extends Phaser.State {
     this.closeRoom()
     alterRoom(this.gameState, this.roomDefs.find(r => r.name == roomName))
     this.currentRoom = this.resolveRoom(this.currentRoom.name)
-    this.loadRoomAssets(this.currentRoom)
+    this.buildRoom(this.currentRoom)
 
     done(`alt-${roomName}`);
   }
@@ -1188,7 +1212,7 @@ export default class Game extends Phaser.State {
     if (door.open) {
       this.closeDoor()
       
-      this.door = door;
+      this.runtime.door = door;
 
       this.exitRoom();
     }
@@ -1203,15 +1227,15 @@ export default class Game extends Phaser.State {
 
   /** Transfer out of current rooms via current selected door */
   exitRoom () {
-    // let myDoor = this.currentRoom.doors[this.door.name];
-    this.previousRoom = this.currentRoom;
+    // let myDoor = this.currentRoom.doors[this.runtime.door.name];
+    this.runtime.previousRoom = this.currentRoom;
 
-    this.changingRoom = true;
+    this.runtime.changingRoom = true;
 
     // use exit animation if present
-    if (this.door.animation && this.door.animation.exit) {
+    if (this.runtime.door.animation && this.runtime.door.animation.exit) {
       this.exitRoomAnimation();
-    } else if (this.door.offPoint) {
+    } else if (this.runtime.door.offPoint) {
       this.tweenOut();
     }
   }
@@ -1221,7 +1245,7 @@ export default class Game extends Phaser.State {
   enterRoom () {
     enterRoom.dispatch();
 
-    let myDoor = this.currentRoom.doors.find(d => d.name == this.previousRoom.name);
+    let myDoor = this.currentRoom.doors.find(d => d.name == this.runtime.previousRoom.name);
 
     // check for enter animation
     if (myDoor.animation) {
@@ -1247,7 +1271,7 @@ export default class Game extends Phaser.State {
 
   // Run exiting animation
   exitRoomAnimation () {
-    var myDoor = this.currentRoom.doors.find(d => d.name == this.door.name);
+    var myDoor = this.currentRoom.doors.find(d => d.name == this.runtime.door.name);
     var anim;
 
     this.player.alpha = 0;
@@ -1283,7 +1307,7 @@ export default class Game extends Phaser.State {
 
   // Run entering animation
   enterRoomAnimation () {
-    var myDoor = this.currentRoom.doors.find(d => d.name == this.previousRoom.name);
+    var myDoor = this.currentRoom.doors.find(d => d.name == this.runtime.previousRoom.name);
     var anim;
 
     let startPoint = {...myDoor.entry}
@@ -1341,9 +1365,9 @@ export default class Game extends Phaser.State {
   // Move player out of room
   tweenOut () {
 
-    let offPoint = this.door.offPoint;
+    let offPoint = this.runtime.door.offPoint;
 
-    // let offPoint = {...this.currentRoom.doors[this.door.name].offPoint}
+    // let offPoint = {...this.currentRoom.doors[this.runtime.door.name].offPoint}
 
     // scale off point coord
     offPoint.x *= window.app.scaleFactor
@@ -1437,20 +1461,21 @@ export default class Game extends Phaser.State {
 
   // Prepare a room for entrance
   loadRoom() {
-    let nextRoom = this.resolveRoom(this.door.name);
+    let nextRoom = this.resolveRoom(this.runtime.door.name);
     log(`loading room ${nextRoom.name}`, LOG_LEVEL.DEBUG);
 
     this.closeRoom();
 
     this.currentRoom = nextRoom;
     
-    this.loadRoomAssets(this.currentRoom);
+    this.buildRoom(this.currentRoom);
 
     this.enterRoom();
   }
 
 
-  loadRoomAssets(room: RoomData) {
+  /** Make everything of a room: its art, doors, blocks, items, sprites and so on */
+  buildRoom(room: RoomData) {
     this.room.loadTexture(room.path);
     this.changeRoomText(room.text);
     this.checkMusic();
@@ -1471,9 +1496,7 @@ export default class Game extends Phaser.State {
   // Prepare to leave current room
   closeRoom () {
     log(`closing room ${this.currentRoom.name}`, LOG_LEVEL.DEBUG);
-    // save player sprite
-    this.mgSprites.remove(this.player);
-    this.world.addAt(this.player, 1);
+    this.parkPlayer()
 
     this.blockGroup.removeAll(true)
     this.debugGroup.removeAll(true)
@@ -1489,7 +1512,7 @@ export default class Game extends Phaser.State {
   openRoom () {
     log('opening room ' + this.currentRoom.name, LOG_LEVEL.DEBUG);
 
-    this.changingRoom = false;
+    this.runtime.changingRoom = false;
     this.gameState.player.room = this.currentRoom.name;
     this.evalEvent(this.currentRoom.name);
   }

@@ -60,7 +60,7 @@ export default class Debugger {
 
     this.addDebugText(`Room: ${this.state.currentRoom.name}`);
     this.addDebugText(`Input enabled: ${this.state.input.enabled ? 'input on' : 'input off'}`)
-    this.addDebugText(`Events queue length : ${this.state.queue.length}`);
+    this.addDebugText(`Events queue length : ${this.state.runtime.queue.length}`);
     const { events, completedSteps } = this.state.gameState
     this.addDebugText(`Events raised: ${Object.entries(events).map(([trigger, n]) => `${trigger} x${n}`).join(', ') || 'none'}`);
     this.addDebugText(`Holding: ${this.state.gameState.held ?? 'nothing'}`);

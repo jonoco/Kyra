@@ -1,6 +1,7 @@
 import { onDebug } from './signals';
 import Game from './states/Game';
 import { log } from './utils';
+import { OP_WARNING, opCount } from './state/rooms';
 
 
 export enum DebugLevel {
@@ -59,8 +60,14 @@ export default class Debugger {
     this.debugPos = 1
 
     this.addDebugText(`Room: ${this.state.currentRoom.name}`);
+    const ops = opCount(this.state.gameState, this.state.currentRoom.name)
+    this.addDebugText(`Room changes logged: ${ops} (warning at ${OP_WARNING})${ops >= OP_WARNING ? ' TOO MANY' : ''}`)
     this.addDebugText(`Input enabled: ${this.state.input.enabled ? 'input on' : 'input off'}`)
-    this.addDebugText(`Events queue length : ${this.state.queue.length}`);
+    this.addDebugText(`Events queue length : ${this.state.runtime.queue.length}`);
+    const { events, completedSteps } = this.state.gameState
+    this.addDebugText(`Events raised: ${Object.entries(events).map(([trigger, n]) => `${trigger} x${n}`).join(', ') || 'none'}`);
+    this.addDebugText(`Holding: ${this.state.gameState.held ?? 'nothing'}`);
+    this.addDebugText(`Quest steps complete: ${completedSteps.join(', ') || 'none'}`);
     this.addDebugText(`Player position: ${this.state.player.x}, ${this.state.player.y}\
     [${Math.floor(this.state.player.x/window.app.scaleFactor)}, ${Math.floor(this.state.player.y/window.app.scaleFactor)}]`);
     
@@ -88,8 +95,8 @@ export default class Debugger {
     this.state.heldItem.forEach(spr => this.addDebugSprite(spr), this)
 
     this.addDebugText(`inventory items:`);
-    this.state.inventory.slots.forEach(spr =>
-      this.addDebugText(`    item: ${spr.item ? spr.item.name : 'empty'}`), this)
+    this.state.gameState.inventory.forEach(name =>
+      this.addDebugText(`    item: ${name ?? 'empty'}`), this)
   }
 
 

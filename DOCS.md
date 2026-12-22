@@ -89,3 +89,23 @@
 - named by the room's `priority` entry in rooms.json; an alternate room shares it unless it sets its own, or `null` for none
 - each file is run-length encoded: `runs` holds pairs of a cell value and how many cells in a row have it (see `src/prioritymap.ts`)
 - maps are drawn with the room editor
+
+#### Game state
+##### What has happened in a game is kept in `GameState` (`src/state/`), as plain data that can be saved; the game's definitions are never changed.
+- the definitions are rooms.json, sprites.json, events.json and quests.json, as loaded; `Game.roomDefs` and `Game.spriteDefs` are read only
+- `GameState` holds the count of each event raised, the completed quest steps, what has happened to each room, and changes to sprite definitions
+- a room's state is its floor items and a log of changes (the alternate version, killed blocks, sprites put, killed, moved or changed, modRoomMeta changes); `resolveRoom` replays the log over the definition to give the room as it is now, and `Game.currentRoom` is that result, read only
+- positions in the state are in art pixels, not screen pixels
+- the player's room, position (in art pixels) and facing are in the state, as are the inventory (the item name in each of 10 slots), the item held on the cursor, and the items on each room's floor
+- items are only names in the state; `Game.syncItems()` makes the item sprites show it, reusing sprites rather than making them again, and runs after every change to items
+- picking up, swapping and dropping are transitions in `src/state/items.ts`; the game works out where a dropped item may go (it must be in sight and reachable, or it is placed beside the player) and the transition records it
+- what is going on right now is not part of the state, and is in `Game.runtime` (`src/states/Runtime.ts`): the action queue, the door being gone through, the room being left, a speech being said, and whether the room is changing; `resetRuntime()` forgets all of it
+- there is one way to build a room, `buildRoom()`; `enterWorld()` makes the scene from the game state (room, player, items) without raising the room's entry event, and `openRoom()` raises it, which is for entering a room in play
+- sprites put, killed, moved or changed by actions stay that way when the room is left and entered again; the frame an animation ended on is not kept
+- a step that puts a sprite does nothing if the room already has a sprite of that name
+- saves are `SaveData { version, savedAt, state }` (`src/state/save.ts`), kept as JSON in `localStorage` under `kyra.save.<slot>` (`src/state/storage.ts`); slots are `auto`, `slot1`, `slot2` and `slot3`
+- a save is checked on reading (shape, then that its rooms and items still exist); a damaged or newer one is refused with a reason and the game continues. To change what a save holds in a way old saves cannot be read, raise `SAVE_VERSION` and add a migration from the previous version to `MIGRATIONS`
+- `Game.saveGame(slot)` only saves when `canSave()`: no sequence running or queued, no line being said, no room change
+- the game autosaves after entering a room in play, once what the entry set off has finished (so the save holds its effects); a new game and a load do not autosave
+- `Game.loadGame(slot)` replaces the state, then rebuilds the scene with `enterWorld()` and does not raise the room entry event
+- finishing the game starts the game state afresh (`state.start('Game')`) rather than reloading the page

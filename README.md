@@ -10,6 +10,10 @@ This project also uses the original Roland MT-32 soundtrack, rather than the com
 
 [Hosted here on github page](http://jonoco.github.io/Kyra/)
 
+### Saving
+
+`F1`, `F2` and `F3` save to a slot, and `F6`, `F7` and `F8` load it. The game also saves by itself after each room is entered, and `F9` loads that. Saves are kept in the browser's local storage. A game can't be saved while something is happening, such as a conversation.
+
 ### Development
 
 Requires Node 22.12 or newer (the version in `.nvmrc` is recommended).

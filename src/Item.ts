@@ -3,6 +3,10 @@ import itemAtlas from './items'
 
 export default class Item extends Phaser.Image {
     name: string;
+    /** while on the floor: the entry in the game state that stands for it */
+    ref: ItemData = null;
+    /** while in the inventory: its slot */
+    slot: number = null;
 
     constructor(
         game: Phaser.Game,

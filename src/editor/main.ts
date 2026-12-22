@@ -2,15 +2,18 @@
  * Path grid and priority map editor, served by the dev server at /editor.html
  */
 import {
-  baselineInput, setBaseline, setMode, setPainting, setSize, setTool, shapeSelect, sizeNumber, sizeSlider
+  baselineInput, layersChanged, setBaseline, setMode, setPainting, setSize, setTool, shapeSelect, sizeNumber, sizeSlider
 } from './controls'
+import { deleteSelectedDoor } from './doorPanel'
+import { endDoorDrag, isDraggingDoor, moveDoorDrag, startDoorDrag } from './doorTool'
+import { dirtyDoorKeys, redoDoors, undoDoors } from './doors'
 import { element, report } from './dom'
 import { save, saveAs } from './files'
-import { edit, endStroke, isPainting, moveStroke, redo, startStroke, undo } from './painting'
+import { edit, endStroke, isPainting, moveStroke, redo as redoPaint, startStroke, undo as undoPaint } from './painting'
 import { drawCursor, drawOverlay } from './render'
 import './newRoom'
-import { listRooms, openRoom, roomSelect } from './roomList'
-import { anyDirty, HEIGHT, isBlocked, state, WIDTH } from './state'
+import { listRooms, openRoom, roomSelect, switchRoom } from './roomList'
+import { HEIGHT, isBlocked, layersDirty, state, WIDTH } from './state'
 import { cellAt, cursor, fitZoom, main, view, zoomStep } from './view'
 
 const opacitySlider = element<HTMLInputElement>('opacity')
@@ -18,6 +21,16 @@ const guidesBox = element<HTMLInputElement>('guides')
 
 let pan: { x: number, y: number } = null
 let spaceHeld = false
+
+// doors have a history of their own
+const undo = () => {
+  if (state.mode !== 'doors') undoPaint()
+  else if (undoDoors()) layersChanged()
+}
+const redo = () => {
+  if (state.mode !== 'doors') redoPaint()
+  else if (redoDoors()) layersChanged()
+}
 
 cursor.addEventListener('pointerdown', event => {
   cursor.setPointerCapture(event.pointerId)
@@ -31,7 +44,8 @@ cursor.addEventListener('pointerdown', event => {
   }
   if (event.button !== 0 && event.button !== 2) return
 
-  startStroke(cellAt(event), event)
+  if (state.mode !== 'doors') startStroke(cellAt(event), event)
+  else if (event.button === 0) startDoorDrag(cellAt(event))
 })
 
 cursor.addEventListener('pointermove', event => {
@@ -43,12 +57,13 @@ cursor.addEventListener('pointermove', event => {
   }
 
   const hover = state.hover = cellAt(event)
-  moveStroke(hover)
+  if (state.mode === 'doors') moveDoorDrag(hover)
+  else moveStroke(hover)
   drawCursor()
 
-  const inside = hover.x >= 0 && hover.y >= 0 && hover.x < WIDTH && hover.y < HEIGHT
+  const inside = state.mode === 'doors' || hover.x >= 0 && hover.y >= 0 && hover.x < WIDTH && hover.y < HEIGHT
   const under = inside ? state.documents.priority.cells[hover.y * WIDTH + hover.x] : 0
-  const described = state.mode === 'path'
+  const described = state.mode !== 'priority'
     ? isBlocked(hover) ? 'blocked' : 'walkable'
     : under ? `baseline ${under}` : 'no region'
   element('position').textContent = inside ? `x ${hover.x}, y ${hover.y}: ${described}` : ''
@@ -57,6 +72,7 @@ cursor.addEventListener('pointermove', event => {
 const release = () => {
   pan = null
   endStroke()
+  endDoorDrag()
 }
 
 cursor.addEventListener('pointerup', release)
@@ -76,7 +92,7 @@ document.addEventListener('keydown', event => {
   // the shortcuts are not for typing in a dialog
   if (document.querySelector('dialog[open]')) return
   // switching layers or undoing part way through a stroke would mix them up
-  if (isPainting()) return
+  if (isPainting() || isDraggingDoor()) return
 
   if (event.metaKey || event.ctrlKey) {
     if (key === 'z') event.shiftKey ? redo() : undo()
@@ -85,11 +101,15 @@ document.addEventListener('keydown', event => {
     else return
   } else {
     if (event.target instanceof HTMLInputElement && event.target.type === 'number') return
+    // the painting keys do nothing to doors
+    if (state.mode === 'doors' && ['b', 'e', 'p', 'f', '[', ']'].includes(key)) return
 
     if (key === 'b') setPainting(true)
     else if (key === 'e') setPainting(false)
     else if (key === '1') setMode('path')
     else if (key === '2') setMode('priority')
+    else if (key === '3') setMode('doors')
+    else if ((key === 'delete' || key === 'backspace') && state.mode === 'doors') deleteSelectedDoor()
     else if (key === 'l' && state.mode === 'priority') setTool('baseline')
     else if (key === '[') setSize(state.size - 1)
     else if (key === ']') setSize(state.size + 1)
@@ -108,7 +128,7 @@ document.addEventListener('keydown', event => {
 document.addEventListener('keyup', event => { if (event.key === ' ') spaceHeld = false })
 
 window.addEventListener('beforeunload', event => {
-  if (state.room && anyDirty()) event.preventDefault()
+  if (state.room && (layersDirty() || dirtyDoorKeys().length)) event.preventDefault()
 })
 
 sizeSlider.addEventListener('input', () => setSize(Number(sizeSlider.value)))
@@ -120,6 +140,7 @@ element('block').addEventListener('click', () => setPainting(true))
 element('walk').addEventListener('click', () => setPainting(false))
 element('pathMode').addEventListener('click', () => setMode('path'))
 element('priorityMode').addEventListener('click', () => setMode('priority'))
+element('doorsMode').addEventListener('click', () => setMode('doors'))
 element('baselineTool').addEventListener('click', () => setTool('baseline'))
 baselineInput.addEventListener('change', () => setBaseline(Number(baselineInput.value)))
 element('undo').addEventListener('click', undo)
@@ -135,13 +156,9 @@ element('save').addEventListener('click', () => report(save()))
 element('saveAs').addEventListener('click', () => report(saveAs()))
 
 roomSelect.addEventListener('change', () => {
-  if (anyDirty() && !confirm('Discard unsaved changes to this room?')) {
-    roomSelect.selectedIndex = state.rooms.indexOf(state.room)
-    return
-  }
-
+  const index = roomSelect.selectedIndex
   roomSelect.blur()
-  report(openRoom(roomSelect.selectedIndex))
+  switchRoom(index)
 })
 
 

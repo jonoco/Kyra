@@ -286,6 +286,14 @@
 					"entry": {"x": 307, "y": 92},
 					"offPoint": {"x": 340, "y": 92},
 					"animation": null
+				},
+				{
+					"name": "room20",
+					"x": 200, "y": 0,
+					"height": 19, "width": 83,
+					"entry": {"x": 237, "y": 16},
+					"offPoint": {"x": 228, "y": -13},
+					"animation": null
 				}
 			]
 		},
@@ -639,7 +647,16 @@
 			"grid": "assets/json/room20.json",
 			"priority": "assets/json/room20-priority.json",
 			"path": "assets/screens/stump.png",
-			"doors": []
+			"doors": [
+				{
+					"name": "room08",
+					"x": 107, "y": 118,
+					"height": 22, "width": 176,
+					"entry": {"x": 232, "y": 122},
+					"offPoint": {"x": 242, "y": 180},
+					"animation": null
+				}
+			]
 		}
 	]
 }

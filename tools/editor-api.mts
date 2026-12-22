@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import type { Plugin } from 'vite'
 import { createGrid, decodeGrid, encodeGrid } from '../src/pathgrid'
 import { decodePriorityMap } from '../src/prioritymap'
-import { addRoom, setPriority } from './rooms-json.mts'
+import { addRoom, Door, setDoors, setPriority } from './rooms-json.mts'
 
 /** An error to send back, rather than a fault in the server */
 class Refusal extends Error {
@@ -22,6 +22,7 @@ class Refusal extends Error {
  *
  * GET  /__editor/backgrounds  images that can be used as room art
  * POST /__editor/room         {text, music, path}: add a room
+ * POST /__editor/doors        {changes: [{room, alternate, doors}]}
  * POST /__save-grid?file=room01.json  with an encoded layer as the body. Files
  *   named *-priority.json are priority maps, the rest path grids. Add
  *   &room=room01 (and &alternate=1) to point that room at a priority map.
@@ -99,6 +100,39 @@ export default function editorApi (): Plugin {
         return { name }
       }
 
+      /** Reject anything the game could not read as a door */
+      const checkDoors = (doors: Door[], room: string, names: string[]) => {
+        const point = (p: { x: number, y: number }) => Number.isInteger(p?.x) && Number.isInteger(p?.y)
+
+        for (const door of doors) {
+          if (!names.includes(door.name) || door.name === room)
+            throw new Refusal(`${room} cannot have a door to "${door.name}"`)
+          if (![door.x, door.y].every(Number.isInteger) || ![door.width, door.height].every(n => Number.isInteger(n) && n > 0))
+            throw new Refusal(`the door from ${room} to ${door.name} needs a whole-number click area`)
+          if (!point(door.entry) || !point(door.offPoint))
+            throw new Refusal(`the door from ${room} to ${door.name} needs entry and off-screen points`)
+        }
+
+        // the game finds a door by the room it leads to
+        if (new Set(doors.map(d => d.name)).size !== doors.length)
+          throw new Refusal(`${room} has two doors to the same room`)
+      }
+
+      const saveDoors = async (req: IncomingMessage) => {
+        const { changes } = await readJson(req)
+
+        let text = await readFile(roomsFile, 'utf8')
+        const names: string[] = JSON.parse(text).rooms.map((r: { name: string }) => r.name)
+
+        for (const { room, alternate, doors } of changes) {
+          checkDoors(doors, room, names)
+          text = setDoors(text, room, alternate, doors)
+        }
+
+        // every room or none: doors come in pairs
+        await writeFile(roomsFile, text)
+      }
+
       const saveLayer = async (req: IncomingMessage) => {
         const data = await readJson(req)
         const query = new URL(req.url, 'http://localhost').searchParams
@@ -164,6 +198,7 @@ export default function editorApi (): Plugin {
 
       route('/__editor/backgrounds', backgrounds)
       route('/__editor/room', createRoom)
+      route('/__editor/doors', saveDoors)
       route('/__save-grid', saveLayer)
     }
   }

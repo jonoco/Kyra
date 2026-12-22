@@ -4,7 +4,7 @@
 import { layersChanged, setBaseline, setTool } from './controls'
 import { Cell, floodFill, paintLine } from './paint'
 import { drawOverlay } from './render'
-import { state, WIDTH } from './state'
+import { layerName, state, WIDTH } from './state'
 
 let stroke: { last: Cell, value: number, before: Uint8Array, changed: boolean } = null
 
@@ -15,7 +15,7 @@ const paintValue = (opposite: boolean) =>
   state.painting === opposite ? 0 : state.mode === 'path' ? 1 : state.baseline
 
 export const startStroke = (cell: Cell, event: PointerEvent) => {
-  const layer = state.documents[state.mode]
+  const layer = state.documents[layerName()]
 
   if (state.tool === 'baseline') {
     setBaseline(cell.y)
@@ -48,7 +48,7 @@ export const startStroke = (cell: Cell, event: PointerEvent) => {
 export const moveStroke = (cell: Cell) => {
   if (!stroke) return
 
-  if (paintLine(state.documents[state.mode], stroke.last, cell, state.brush, stroke.value)) stroke.changed = true
+  if (paintLine(state.documents[layerName()], stroke.last, cell, state.brush, stroke.value)) stroke.changed = true
   stroke.last = cell
   drawOverlay()
 }
@@ -57,14 +57,14 @@ export const endStroke = () => {
   if (!stroke) return
 
   // one stroke is one undo step
-  if (stroke.changed) state.documents[state.mode].history.push(stroke.before)
+  if (stroke.changed) state.documents[layerName()].history.push(stroke.before)
   stroke = null
   layersChanged()
 }
 
 /** Change the whole layer in one undo step */
 export const edit = (change: (cells: Uint8Array) => void) => {
-  const { cells, history } = state.documents[state.mode]
+  const { cells, history } = state.documents[layerName()]
   const before = cells.slice()
   change(cells)
   history.push(before)
@@ -72,11 +72,11 @@ export const edit = (change: (cells: Uint8Array) => void) => {
 }
 
 export const undo = () => {
-  const { cells, history } = state.documents[state.mode]
+  const { cells, history } = state.documents[layerName()]
   if (history.undo(cells)) layersChanged()
 }
 
 export const redo = () => {
-  const { cells, history } = state.documents[state.mode]
+  const { cells, history } = state.documents[layerName()]
   if (history.redo(cells)) layersChanged()
 }

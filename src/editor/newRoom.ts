@@ -3,7 +3,8 @@
  */
 import { element, message, report } from './dom'
 import { listRooms, openRoom } from './roomList'
-import { anyDirty, state } from './state'
+import { layersDirty, state } from './state'
+import { dirtyDoorKeys } from './doors'
 
 const dialog = element<HTMLDialogElement>('newRoom')
 const form = dialog.querySelector('form')
@@ -51,7 +52,7 @@ const open = async () => {
 }
 
 const create = async () => {
-  if (anyDirty() && !confirm('Discard unsaved changes to this room?')) return
+  if ((layersDirty() || dirtyDoorKeys().length) && !confirm('Discard unsaved changes?')) return
 
   const background = new FormData(form).get('background')
   const response = await fetch('__editor/room', {
@@ -65,7 +66,7 @@ const create = async () => {
   dialog.close()
   await listRooms()
   await openRoom(state.rooms.findIndex(r => r.name === name))
-  message(`Created ${name}. It has no doors yet, so the game has no way into it.`)
+  message(`Created ${name}. The game has no way into it until you add a door.`)
 }
 
 element('newRoomButton').addEventListener('click', () => report(open()))

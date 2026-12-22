@@ -2,10 +2,13 @@
  * The side panel's settings, and the parts of the page that reflect them
  */
 import { baselines } from '../prioritymap'
+import { listDoors } from './doorPanel'
+import { dirtyDoorKeys, doorWarnings, MARGIN } from './doors'
 import { element } from './dom'
 import { brushCells, BrushShape } from './paint'
 import { drawCursor, drawOverlay, regionColor } from './render'
-import { anyDirty, filePath, isBlocked, isDirty, Mode, state, Tool } from './state'
+import { filePath, isDirty, layerName, LayerName, layersDirty, Mode, state, Tool } from './state'
+import { setMargin } from './view'
 
 export const sizeSlider = element<HTMLInputElement>('size')
 export const sizeNumber = element<HTMLInputElement>('sizeNumber')
@@ -24,23 +27,35 @@ const listRegions = () => {
   }))
 }
 
-/** Refresh everything that depends on the contents of either layer */
+/** Which file is being edited, and what has yet to be saved */
+const describeFiles = () => {
+  const doors = dirtyDoorKeys()
+  const layer = layerName()
+
+  if (state.mode === 'doors') {
+    const others: LayerName[] = ['path', 'priority']
+    return `Doors in rooms.json${doors.length ? ` (unsaved: ${doors.join(', ')})` : ''}` +
+      others.filter(isDirty).map(name => `, ${name} layer also unsaved`).join('')
+  }
+
+  const other: LayerName = layer === 'path' ? 'priority' : 'path'
+  return `${filePath()}${isDirty(layer) ? ' (unsaved)' : ''}` +
+    (isDirty(other) ? `, ${other} layer also unsaved` : '') +
+    (doors.length ? ', doors also unsaved' : '')
+}
+
+/** Refresh everything that depends on what has been edited */
 export const layersChanged = () => {
-  const { room, mode } = state
   drawOverlay()
   drawCursor()
 
-  element('warnings').textContent = room.doors
-    .filter(d => isBlocked(d.entry))
-    .map(d => `Door to ${d.name}: its entry point (${d.entry.x}, ${d.entry.y}) is blocked.`)
-    .join(' ')
+  element('warnings').textContent = doorWarnings().join(' ')
 
   listRegions()
+  listDoors()
 
-  const other: Mode = mode === 'path' ? 'priority' : 'path'
-  document.title = `${anyDirty() ? '• ' : ''}Kyra room editor`
-  element('file').textContent = `${filePath()}${isDirty(mode) ? ' (unsaved)' : ''}` +
-    (isDirty(other) ? `, ${other} layer also unsaved` : '')
+  document.title = `${layersDirty() || dirtyDoorKeys().length ? '• ' : ''}Kyra room editor`
+  element('file').textContent = describeFiles()
 }
 
 export const setTool = (next: Tool) => {
@@ -79,8 +94,18 @@ export const setMode = (next: Mode) => {
   state.mode = next
   const isPath = next === 'path'
   element('pathMode').setAttribute('aria-pressed', String(isPath))
-  element('priorityMode').setAttribute('aria-pressed', String(!isPath))
-  document.querySelectorAll<HTMLElement>('.priority').forEach(e => { e.hidden = isPath })
+  const isDoors = next === 'doors'
+  element('doorsMode').setAttribute('aria-pressed', String(isDoors))
+  element('priorityMode').setAttribute('aria-pressed', String(next === 'priority'))
+  const show = (selector: string, visible: boolean) =>
+    document.querySelectorAll<HTMLElement>(selector).forEach(e => { e.hidden = !visible })
+  show('.priority', next === 'priority')
+  show('.painting', !isDoors)
+  show('.doors', isDoors)
+  element('saveAs').hidden = isDoors
+  state.drawingDoor = null
+  // doors have points outside the room
+  setMargin(isDoors ? MARGIN : 0)
 
   const label = (id: string, text: string, title: string) => {
     element(id).textContent = text

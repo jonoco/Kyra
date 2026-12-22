@@ -4,10 +4,11 @@
 import { createGrid, decodeGrid } from '../pathgrid'
 import { createPriorityMap, decodePriorityMap } from '../prioritymap'
 import { layersChanged } from './controls'
+import { dirtyDoorKeys } from './doors'
 import { message } from './dom'
 import type { Layer } from './paint'
 import type { Room } from './rooms'
-import { createDocument, encode, filePath, HEIGHT, Mode, state, WIDTH } from './state'
+import { createDocument, encode, filePath, HEIGHT, layerName, LayerName, state, WIDTH } from './state'
 import { art } from './view'
 
 const loadImage = (src: string) => new Promise<HTMLImageElement>((resolve, reject) => {
@@ -58,12 +59,37 @@ export const loadRoom = async (next: Room) => {
 }
 
 /** The rooms.json line that makes the game use a file */
-const useHint = (which: Mode, path: string) =>
+const useHint = (which: LayerName, path: string) =>
   `To use it, set this room's "${which === 'path' ? 'grid' : 'priority'}" to "${path}" in rooms.json.`
 
-export const save = async (path = filePath()) => {
+/** Write every room whose doors have changed, together, as they come in pairs */
+const saveDoors = async () => {
+  const keys = dirtyDoorKeys()
+  if (!keys.length) return message('No door changes to save.')
+
+  const sent = keys.map(key => JSON.stringify(state.doors[key]))
+  const changes = keys.map(key => {
+    const [room, alt] = key.split('/')
+    return { room, alternate: Boolean(alt), doors: state.doors[key] }
+  })
+  const response = await fetch('__editor/doors', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ changes })
+  })
+  if (!response.ok) throw new Error(`could not save: ${await response.text()}`)
+
+  keys.forEach((key, i) => { state.savedDoors[key] = sent[i] })
+  layersChanged()
+  message(`Saved doors of ${keys.join(', ')} to rooms.json.`)
+}
+
+export const save = async (path?: string) => {
+  if (state.mode === 'doors') return saveDoors()
+
   // the mode may change while the request is in flight
-  const which = state.mode
+  const which = layerName()
+  path = path || filePath(which)
   const target = state.room
   const layer = state.documents[which]
   const body = encode(which)
@@ -97,7 +123,9 @@ export const save = async (path = filePath()) => {
 }
 
 export const saveAs = async () => {
-  const which = state.mode
+  if (state.mode === 'doors') return
+
+  const which = layerName()
   const previous = filePath()
   const registers = which === 'priority' && !state.room.hasPriority
   const name = prompt('File name, in public/assets/json/', previous.replace('assets/json/', ''))

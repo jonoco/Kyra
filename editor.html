@@ -18,14 +18,15 @@
             </section>
 
             <section>
-                <h2>Layer</h2>
+                <h2>Edit</h2>
                 <div class="segmented">
                     <button id="pathMode" title="Edit where the player can walk (1)">Path</button>
                     <button id="priorityMode" title="Edit what can hide the player (2)">Priority</button>
+                    <button id="doorsMode" title="Edit the ways between rooms (3)">Doors</button>
                 </div>
             </section>
 
-            <section>
+            <section class="painting">
                 <h2>Paint</h2>
                 <div class="segmented">
                     <button id="brushTool" title="Paint with the brush (P)">Brush</button>
@@ -46,10 +47,6 @@
                     </select>
                 </label>
                 <div class="row">
-                    <button id="undo" title="Undo (Cmd/Ctrl+Z)">Undo</button>
-                    <button id="redo" title="Redo (Shift+Cmd/Ctrl+Z)">Redo</button>
-                </div>
-                <div class="row">
                     <button id="clear" title="Make the whole room walkable">All walkable</button>
                     <button id="fill" title="Block the whole room">All blocked</button>
                 </div>
@@ -64,6 +61,38 @@
                 <div class="field">Regions <span id="regions"></span></div>
             </section>
 
+            <section class="doors">
+                <h2>Doors</h2>
+                <div id="doorList" class="list"></div>
+                <label class="field">Leads to <select id="doorTarget"></select></label>
+                <button id="doorAdd" title="Then drag on the room to draw its click area">Add door</button>
+                <label class="check"><input id="doorReturn" type="checkbox" checked> Add or delete the way back too</label>
+                <div id="doorDetails" class="group">
+                    <h2 id="doorTitle"></h2>
+                    <div class="field">Corner
+                        <input id="doorX" type="number" aria-label="Area x" title="x">
+                        <input id="doorY" type="number" aria-label="Area y" title="y">
+                    </div>
+                    <div class="field">Size
+                        <input id="doorWidth" type="number" aria-label="Size width" title="width">
+                        <input id="doorHeight" type="number" aria-label="Size height" title="height">
+                    </div>
+                    <div class="field">Entry
+                        <input id="doorEntryX" type="number" aria-label="Entry x" title="x">
+                        <input id="doorEntryY" type="number" aria-label="Entry y" title="y">
+                    </div>
+                    <div class="field">Off screen
+                        <input id="doorOffX" type="number" aria-label="Off screen x" title="x">
+                        <input id="doorOffY" type="number" aria-label="Off screen y" title="y">
+                    </div>
+                    <div id="doorAnimation"></div>
+                    <div class="row">
+                        <button id="doorOpen">Open</button>
+                        <button id="doorDelete" title="Delete">Delete door</button>
+                    </div>
+                </div>
+            </section>
+
             <section>
                 <h2>View</h2>
                 <div class="row">
@@ -73,13 +102,19 @@
                     <button id="fit" title="Fit the room to the window (0)">Fit</button>
                 </div>
                 <label class="field">Overlay <input id="opacity" type="range" min="0" max="100" value="50"></label>
-                <label class="check"><input id="guides" type="checkbox" checked> Doors and click areas</label>
+                <label class="check painting"><input id="guides" type="checkbox" checked> Doors and click areas</label>
             </section>
         </div>
 
-        <div id="actions" class="row">
-            <button id="save" title="Save (Cmd/Ctrl+S)">Save</button>
-            <button id="saveAs" title="Write this layer to a new file">Save as…</button>
+        <div id="actions">
+            <div class="row">
+                <button id="undo" title="Undo (Cmd/Ctrl+Z)">Undo</button>
+                <button id="redo" title="Redo (Shift+Cmd/Ctrl+Z)">Redo</button>
+            </div>
+            <div class="row">
+                <button id="save" title="Save (Cmd/Ctrl+S)">Save</button>
+                <button id="saveAs" title="Write this layer to a new file">Save as…</button>
+            </div>
         </div>
     </aside>
 

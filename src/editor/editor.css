@@ -35,7 +35,7 @@ h2 {
     letter-spacing: .08em;
     color: #999;
 }
-#actions { padding: 10px 12px; border-top: 1px solid #38383f; }
+#actions { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-top: 1px solid #38383f; }
 
 /* controls */
 button, select, input[type="number"], input[type="text"] {
@@ -61,6 +61,11 @@ select { width: 100%; min-width: 0; }
 .segmented > button:first-child { border-radius: 4px 0 0 4px; }
 .segmented > button:last-child { border-radius: 0 4px 4px 0; }
 .field { flex-wrap: wrap; }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.list { display: flex; flex-wrap: wrap; gap: 4px; }
+.group .field > input { width: 62px; }
+.group .field > input:first-of-type { margin-left: auto; }
+#doorAnimation:empty { display: none; }
 .field > select { flex: 1; width: auto; }
 #zoom { min-width: 44px; text-align: center; }
 #zoomIn, #zoomOut { flex: none; width: 30px; }

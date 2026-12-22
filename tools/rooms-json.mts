@@ -138,3 +138,73 @@ export function addRoom (text: string, room: object): string {
 
   return text.slice(0, end) + `,${newline}${indent}${entry}` + text.slice(end)
 }
+
+interface Point {
+  x: number
+  y: number
+}
+
+export interface Door {
+  name: string
+  x: number
+  y: number
+  width: number
+  height: number
+  entry: Point
+  offPoint: Point
+  animation?: { enter: string, exit: string } | null
+}
+
+/** A list of doors laid out the way they are written by hand */
+const formatDoors = (doors: Door[], indent: string, newline: string) => {
+  if (!doors.length) return '[]'
+
+  const point = ({ x, y }: Point) => `{"x": ${x}, "y": ${y}}`
+  const animation = (value: Door['animation']) => !value
+    ? ['"animation": null']
+    : ['"animation": {',
+        ...Object.entries(value).map(([key, name], i, all) =>
+          `\t${JSON.stringify(key)}: ${JSON.stringify(name)}${i < all.length - 1 ? ',' : ''}`),
+        '}']
+
+  const entries = doors.map(door => [
+    '\t{',
+    ...[
+      `"name": ${JSON.stringify(door.name)},`,
+      `"x": ${door.x}, "y": ${door.y},`,
+      `"height": ${door.height}, "width": ${door.width},`,
+      `"entry": ${point(door.entry)},`,
+      `"offPoint": ${point(door.offPoint)},`,
+      ...animation(door.animation)
+    ].map(line => `\t\t${line}`),
+    '\t}'
+  ].join(newline + indent))
+
+  return `[${newline}${indent}${entries.join(`,${newline}${indent}`)}${newline}${indent}]`
+}
+
+/**
+ * Replace a room's doors
+ *
+ * @param text contents of rooms.json
+ * @param name the room to change
+ * @param alternate change the room's alternate version rather than the room
+ * @returns the new contents
+ */
+export function setDoors (text: string, name: string, alternate: boolean, doors: Door[]): string {
+  const data = JSON.parse(text)
+  const index = data.rooms.findIndex((room: { name: string }) => room.name === name)
+  if (index < 0) throw new Error(`rooms.json has no room "${name}"`)
+
+  const rooms = properties(text, skipSpace(text, 0)).get('rooms')
+  let start = elements(text, rooms.valueStart)[index]
+  if (alternate) start = properties(text, start).get('alt')?.valueStart
+
+  const current = start === undefined ? undefined : properties(text, start).get('doors')
+  if (!current) throw new Error(`room "${name}" has no list of doors to replace`)
+
+  const indent = text.slice(text.lastIndexOf('\n', current.keyStart) + 1, current.keyStart)
+  const newline = text.includes('\r\n') ? '\r\n' : '\n'
+
+  return text.slice(0, current.valueStart) + formatDoors(doors, indent, newline) + text.slice(current.valueEnd)
+}

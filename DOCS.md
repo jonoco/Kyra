@@ -46,6 +46,8 @@
 
 #### 8. Doors
 ##### Doors are the interface between rooms, and contain all transition information.
+- doors are placed with the room editor's Doors mode
+- a door is named after the room it leads to, and that room needs a door back: the player arrives through it
 - each door consists of shape parameters, as well as entry and offPoint, and animation information
 - entry refers to the point the player will move to when clicking onto a door, and the point the player will move to on entering a room through that door
 - offPoint is a point off screen that the player is tweened to to create a smoother transition effect

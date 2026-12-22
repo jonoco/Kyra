@@ -14,6 +14,8 @@ export const cursor = element<HTMLCanvasElement>('cursor')
 
 export const view = {
   zoom: 4,
+  /** space around the room, in art pixels */
+  margin: 0,
   /** called after the zoom changes, which clears the top canvas */
   onZoom: () => {}
 }
@@ -21,8 +23,8 @@ export const view = {
 export const cellAt = (event: PointerEvent): Cell => {
   const bounds = cursor.getBoundingClientRect()
   return {
-    x: Math.floor((event.clientX - bounds.left) / view.zoom),
-    y: Math.floor((event.clientY - bounds.top) / view.zoom)
+    x: Math.floor((event.clientX - bounds.left) / view.zoom) - view.margin,
+    y: Math.floor((event.clientY - bounds.top) / view.zoom) - view.margin
   }
 }
 
@@ -34,10 +36,18 @@ const setZoom = (next: number, anchor?: { x: number, y: number }) => {
   const at = anchor && { x: (anchor.x - before.left) / view.zoom, y: (anchor.y - before.top) / view.zoom }
 
   view.zoom = next
-  stage.style.width = `${WIDTH * next}px`
-  stage.style.height = `${HEIGHT * next}px`
-  cursor.width = WIDTH * next
-  cursor.height = HEIGHT * next
+  const width = (WIDTH + view.margin * 2) * next
+  const height = (HEIGHT + view.margin * 2) * next
+  stage.style.width = `${width}px`
+  stage.style.height = `${height}px`
+  cursor.width = width
+  cursor.height = height
+  for (const canvas of [art.canvas, overlay]) {
+    Object.assign(canvas.style, {
+      left: `${view.margin * next}px`, top: `${view.margin * next}px`,
+      width: `${WIDTH * next}px`, height: `${HEIGHT * next}px`
+    })
+  }
   element('zoom').textContent = `${Number(next.toFixed(2))}×`
 
   if (at) {
@@ -58,6 +68,13 @@ export const fitZoom = () => {
   const style = getComputedStyle(main)
   const width = main.offsetWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
   const height = main.offsetHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)
-  setZoom(Math.min(width / WIDTH, height / HEIGHT))
+  setZoom(Math.min(width / (WIDTH + view.margin * 2), height / (HEIGHT + view.margin * 2)))
   main.scrollTo(0, 0)
+}
+
+export const setMargin = (margin: number) => {
+  if (margin === view.margin) return
+
+  view.margin = margin
+  fitZoom()
 }

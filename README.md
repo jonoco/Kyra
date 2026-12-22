@@ -38,6 +38,8 @@ With the dev server running, open http://localhost:3000/editor.html to edit each
 
 **New rooms** are added with the "New room…" button: pick a 320x200 background from `public/assets/screens/`, give the room a name and choose its music. It gets the next free `roomNN` id, a fully walkable grid and no doors.
 
+**Doors** (the third button, or `3`) connect rooms. Choose where a door leads, press "Add door" and drag out its click area; by default a matching door back is added to the other room, mirrored to the opposite side, for you to adjust there. A door has two points to drag: the entry point, where the player stands to leave and arrive, and a point off screen that the player walks to or from. Save writes the doors of every room you have changed.
+
 Saving a room's first priority map also adds its `"priority"` entry to `rooms.json`.
 
 Game assets are in `public/assets/`. In game, `1` toggles music and `~` cycles the debug views.

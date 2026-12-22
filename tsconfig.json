@@ -2,14 +2,13 @@
   "compilerOptions": {
     "module": "commonjs",
     "target": "es6",
+    "lib": ["es2017", "dom"],
     "sourceMap": true,
-    "types": [
-      "node"
-    ]
+    "useDefineForClassFields": false,
+    "types": []
   },
-  "files": [
-    "./src/globals.d.ts",
-    "./src/main.ts",
+  "include": [
+    "./src",
     "./node_modules/phaser-ce/typescript/phaser.comments.d.ts"
   ]
 }

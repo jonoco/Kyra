@@ -2,7 +2,6 @@ import { inBounds, moveToCenter, log, LOG_LEVEL } from './utils'
 import Debugger, { DebugLevel } from './Debug'
 import Item from './Item';
 import KSprite from './KSprite';
-import { Point } from 'phaser-ce';
 import { onDebug } from './signals';
 
 class Slot extends KSprite {
@@ -109,7 +108,7 @@ export default class Inventory extends Phaser.Group {
 
     // swap items in occupied slot if necessary
     if (slot.item) {
-      slot.item.position = new Point(
+      slot.item.position = new Phaser.Point(
         (Math.random()*100 + 50) * window.app.scaleFactor,
         100 * window.app.scaleFactor
       );

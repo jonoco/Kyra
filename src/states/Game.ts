@@ -1,6 +1,3 @@
-import 'phaser'
-import 'pixi'
-
 import Pathing from '../pathing'
 import Item from '../Item';
 import Inventory from '../Inventory'

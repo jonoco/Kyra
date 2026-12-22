@@ -1,5 +1,3 @@
-import 'phaser';
-
 import itemAtlas from './items'
 
 

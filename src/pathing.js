@@ -1,5 +1,3 @@
-import 'phaser';
-
 import PF from 'pathfinding'
 import { dlog, log } from './utils'
 import { enterRoom, onDebug } from './signals';

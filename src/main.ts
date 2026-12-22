@@ -1,5 +1,4 @@
-import 'pixi';
-import 'p2';
+import './vendor';
 import App from './states/App';
 
 declare global {

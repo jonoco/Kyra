@@ -1,5 +1,3 @@
-import 'phaser';
-
 import BootState from './Boot';
 import GameState from './Game';
 import Preloader from './Preloader';

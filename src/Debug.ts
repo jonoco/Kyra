@@ -1,5 +1,3 @@
-import 'phaser'
-
 import { onDebug } from './signals';
 import Game from './states/Game';
 import { log } from './utils';

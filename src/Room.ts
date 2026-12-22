@@ -1,5 +1,3 @@
-import 'phaser';
-
 import Block from './Block';
 import Door from './Door';
 import Item from './Item';

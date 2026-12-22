@@ -1,4 +1,3 @@
-import 'phaser';
 import Debugger, { DebugLevel } from './Debug';
 import { enterRoom, onDebug } from './signals';
 

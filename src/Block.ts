@@ -1,4 +1,3 @@
-import 'phaser';
 import { DebugLevel } from './Debug';
 import KSprite from './KSprite';
 import { onDebug } from './signals';

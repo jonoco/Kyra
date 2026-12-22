@@ -1,5 +1,3 @@
-import 'phaser'
-
 
 export default class extends Phaser.State {
   fontsReady: boolean;

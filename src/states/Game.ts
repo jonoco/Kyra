@@ -1,6 +1,3 @@
-import 'phaser'
-import 'pixi'
-
 import Pathing from '../pathing'
 import Item from '../Item';
 import Inventory from '../Inventory'
@@ -661,7 +658,7 @@ export default class Game extends Phaser.State {
    * Create input events
    */
   createInputs () {
-    this.room.events.onInputUp.add((obj: any, pointer: Phaser.Pointer, isOver: Boolean) => {
+    this.room.events.onInputUp.add((obj: any, pointer: Phaser.Pointer, isOver: boolean) => {
       if (this.speech.alive) {
         this.speech.kill();
         return null;
@@ -1522,11 +1519,11 @@ export default class Game extends Phaser.State {
 
     // check if item was in inventory, if so, remove from slot
     item.events.onDragStart.add((draggedItem: Item) => {
-      log(`${draggedItem.name} picked up | parent ${draggedItem.parent.name}`);
+      log(`${draggedItem.name} picked up | parent ${(draggedItem.parent as Phaser.Group).name}`);
 
       this.changeRoomText(`${draggedItem.name} picked up`);
 
-      if (draggedItem.parent.name == 'inventory') {
+      if ((draggedItem.parent as Phaser.Group).name == 'inventory') {
         log(`${draggedItem.name} is from inventory`, LOG_LEVEL.DEBUG)
         this.inventory.removeItemFromInventory(draggedItem);
       }
@@ -1542,7 +1539,7 @@ export default class Game extends Phaser.State {
 
       this.findItemDestination(draggedItem);
 
-      log(`${draggedItem.name} placed at { ${item.position.x}, ${item.position.y} } in ${item.parent.name}`)
+      log(`${draggedItem.name} placed at { ${item.position.x}, ${item.position.y} } in ${(item.parent as Phaser.Group).name}`)
     }, this);
 
     this.itemGroup.add(item);

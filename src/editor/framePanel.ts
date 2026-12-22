@@ -9,6 +9,8 @@ import {
 } from './frames'
 import { drawSheet } from './sheetView'
 import { artOf } from './spriteArt'
+import { createSprite, loadSheets, spriteNameProblem } from './newSprite'
+import type { Sheet } from './newSprite'
 import { state } from './state'
 import { options } from './widgets'
 
@@ -101,3 +103,61 @@ export const deleteFrame = () => {
 }
 
 element('frameDelete').addEventListener('click', deleteFrame)
+
+
+// New sprites
+
+const newSheet = element<HTMLSelectElement>('newSheet')
+const newName = element<HTMLInputElement>('newName')
+const newWhole = element<HTMLInputElement>('newWhole')
+let sheetsShown: Sheet[] = []
+
+const sheetInfo = () => {
+  const sheet = sheetsShown.find(s => s.png === newSheet.value)
+  element('newSheetInfo').textContent = !sheet ? '' : [
+    `${sheet.w} by ${sheet.h}.`,
+    sheet.users.length ? `Used by ${sheet.users.join(', ')}.` : 'No sprite uses it yet.',
+    sheet.atlas && !newWhole.checked ? 'The new sprite shares its frames.' : ''
+  ].filter(Boolean).join(' ')
+}
+
+/** Offer the sheets once the server has listed them */
+const showSheets = async () => {
+  try {
+    sheetsShown = (await loadSheets()).sheets
+  } catch (error) {
+    return message(String(error.message ?? error))
+  }
+  const group = (label: string, dir: string) => {
+    const g = document.createElement('optgroup')
+    g.label = label
+    g.append(...sheetsShown.filter(s => s.png.startsWith(`assets/${dir}/`)).map(s =>
+      new Option(`${s.png.replace(/^.*\//, '')} (${s.w}×${s.h})${s.users.length ? '' : ' – unused'}`, s.png)))
+    return g
+  }
+  const chosen = newSheet.value
+  newSheet.replaceChildren(group('Sprite sheets', 'sprites'), group('Screens', 'screens'))
+  if (chosen) newSheet.value = chosen
+  sheetInfo()
+}
+
+element('newSprite').addEventListener('toggle', () => { if ((element('newSprite') as HTMLDetailsElement).open) showSheets() })
+newSheet.addEventListener('change', sheetInfo)
+newWhole.addEventListener('change', sheetInfo)
+
+element('newCreate').addEventListener('click', async () => {
+  const name = newName.value.trim()
+  const problem = spriteNameProblem(name)
+  if (problem) return message(`Not created: ${problem}.`)
+
+  try {
+    const { def, newAtlas } = await createSprite(name, newSheet.value, newWhole.checked)
+    newName.value = ''
+    layersChanged()
+    message(def.json
+      ? `Created ${name}${newAtlas ? ` with a new atlas ${def.json}` : ` on ${def.json}`}. ${newAtlas ? 'Drag on the sheet to draw its first frame.' : ''}`
+      : `Created ${name} as the whole image. Save, then place it in Sprites & items mode.`)
+  } catch (error) {
+    message(String(error.message ?? error))
+  }
+})

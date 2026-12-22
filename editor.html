@@ -167,6 +167,14 @@
             </section>
 
             <section class="frames">
+                <details id="newSprite" class="group">
+                    <summary title="Make a new sprite from a sprite sheet, or from a screen that has its art on it">New sprite…</summary>
+                    <label class="field">Sheet <select id="newSheet" aria-label="Sheet to cut the sprite from"></select></label>
+                    <small id="newSheetInfo"></small>
+                    <label class="field">Name <input id="newName" type="text" maxlength="40" spellcheck="false"></label>
+                    <label class="field"><input id="newWhole" type="checkbox"> Whole image, no frames</label>
+                    <button id="newCreate" title="Add the sprite. It is written to sprites.json when saved">Create sprite</button>
+                </details>
                 <h2>Sheet of</h2>
                 <select id="frameSprite" aria-label="Sprite"></select>
                 <small id="frameShared" class="warning"></small>

@@ -1,0 +1,52 @@
+{
+"frames": [
+	{
+		"filename": "fireberry-1",
+		"frame": {"x": 0, "y": 126, "w": 16, "h": 16},
+		"rotated": false,
+		"trimmed": false,
+		"spriteSourceSize": {"x": 0, "y": 0, "w": 16, "h": 16},
+		"sourceSize": {"w": 16, "h": 16}
+	},
+	{
+		"filename": "fireberry-2",
+		"frame": {"x": 16, "y": 126, "w": 16, "h": 16},
+		"rotated": false,
+		"trimmed": false,
+		"spriteSourceSize": {"x": 0, "y": 0, "w": 16, "h": 16},
+		"sourceSize": {"w": 16, "h": 16}
+	},
+	{
+		"filename": "fireberry-3",
+		"frame": {"x": 32, "y": 126, "w": 16, "h": 16},
+		"rotated": false,
+		"trimmed": false,
+		"spriteSourceSize": {"x": 0, "y": 0, "w": 16, "h": 16},
+		"sourceSize": {"w": 16, "h": 16}
+	},
+	{
+		"filename": "fireberry-4",
+		"frame": {"x": 48, "y": 126, "w": 16, "h": 16},
+		"rotated": false,
+		"trimmed": false,
+		"spriteSourceSize": {"x": 0, "y": 0, "w": 16, "h": 16},
+		"sourceSize": {"w": 16, "h": 16}
+	},
+	{
+		"filename": "fireberry-5",
+		"frame": {"x": 64, "y": 126, "w": 16, "h": 16},
+		"rotated": false,
+		"trimmed": false,
+		"spriteSourceSize": {"x": 0, "y": 0, "w": 16, "h": 16},
+		"sourceSize": {"w": 16, "h": 16}
+	},
+	{
+		"filename": "fireberry-6",
+		"frame": {"x": 80, "y": 126, "w": 16, "h": 16},
+		"rotated": false,
+		"trimmed": false,
+		"spriteSourceSize": {"x": 0, "y": 0, "w": 16, "h": 16},
+		"sourceSize": {"w": 16, "h": 16}
+	}
+]
+}

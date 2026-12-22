@@ -1,6 +1,7 @@
 /**
  * Reading a room's files, and writing them back through the dev server
  */
+import { forgetSheets } from './newSprite'
 import { createGrid, decodeGrid } from '../pathgrid'
 import { createPriorityMap, decodePriorityMap } from '../prioritymap'
 import { layersChanged } from './controls'
@@ -130,13 +131,16 @@ const saveSpriteDefs = async () => {
   const { atlases, sprites } = sheetChanges()
   if (atlases.length || sprites.length) {
     // renaming a frame changes the animations that name it, wherever they are
-    if (state.mode === 'frames' && sprites.length &&
-      !confirm(`Saving also changes the sprites ${sprites.map(c => c.name).join(', ')} in sprites.json, which name frames of these sheets. Save?`)) return
+    // new sprites are not a change to ones that name frames
+    const changed = sprites.filter(c => c.name in state.savedSprites)
+    if (state.mode === 'frames' && changed.length &&
+      !confirm(`Saving also changes the sprites ${changed.map(c => c.name).join(', ')} in sprites.json, which name frames of these sheets. Save?`)) return
 
     if (atlases.length) await post('__editor/frames', { atlases, sprites })
     else await post('__editor/spritedefs', { changes: sprites })
     atlasesSaved(atlases)
     spritesSaved(sprites)
+    forgetSheets()
   }
 
   layersChanged()

@@ -1203,6 +1203,25 @@
 					"start": true
 				}
 			}
+		},
+		{
+			"name": "effectz",
+			"png": "assets/sprites/effectz.png",
+			"json": "assets/sprites/effectz.json",
+			"action": null,
+			"animated": true,
+			"animations": {
+				"fireberry-glow": {
+					"name": "fireberry-glow",
+					"frames": [
+						"fireberry-1", "fireberry-2", "fireberry-3", "fireberry-4", "fireberry-5", "fireberry-6",
+						"fireberry-5", "fireberry-4", "fireberry-3", "fireberry-2"
+					],
+					"speed": 10,
+					"loop": true,
+					"start": true
+				}
+			}
 		}
 	]
 }

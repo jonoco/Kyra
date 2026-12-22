@@ -31,12 +31,14 @@ export const sheetSize = () => {
 // What is saved
 
 export const dirtyAtlases = () =>
-  Object.keys(state.atlases).filter(path => JSON.stringify(state.atlases[path]) !== state.savedAtlases[path])
+  Object.keys(state.atlases).filter(path => JSON.stringify(state.atlases[path]) !== state.savedAtlases[path] &&
+    // a new atlas whose sprite was undone is not worth a file
+    !(state.savedAtlases[path] === '' && !usersOf(path).length))
 
-export interface AtlasChange { path: string, frames: AtlasFrame[] }
+export interface AtlasChange { path: string, frames: AtlasFrame[], /** not in a file yet */ create?: boolean }
 
 export const atlasChanges = (): AtlasChange[] =>
-  dirtyAtlases().map(path => ({ path, frames: state.atlases[path].frames }))
+  dirtyAtlases().map(path => ({ path, frames: state.atlases[path].frames, ...state.savedAtlases[path] === '' ? { create: true } : {} }))
 
 export const atlasesSaved = (changes: AtlasChange[]) => {
   for (const { path } of changes) state.savedAtlases[path] = JSON.stringify(state.atlases[path])
@@ -179,6 +181,7 @@ export const frameWarnings = () => {
   if (!doc) return []
 
   const found = atlasProblems(doc.frames, sheetSize() ?? undefined).map(p => `${p}.`)
+  if (!doc.frames.length) found.push('This sheet has no frames yet: drag on it to draw the first. A sprite needs one to be saved.')
   const others = usersOf(atlasPath()).map(s => s.name)
   if (others.length > 1) found.push(`This sheet is shared by ${others.join(', ')}: changes to its frames reach all of them.`)
   return found

@@ -36,6 +36,9 @@ export const spriteProblems = (sprite: RawSprite, frames?: string[]): string[] =
   if (!isName(sprite.png)) found.push(`${where} needs a png`)
   if (sprite.json !== undefined && sprite.json !== null && !isName(sprite.json)) found.push(`${where}: json must be a path or null`)
 
+  // the game cannot show a sprite from an atlas with nothing in it
+  if (sprite.json && frames && !frames.length) found.push(`${where}: its atlas ${sprite.json} has no frames yet`)
+
   const animations = sprite.animations ?? {}
   const entries = Object.entries(animations)
 

@@ -15,6 +15,7 @@ export interface SpriteDef {
   png: string
   json?: string | null
   action?: unknown
+  animated?: boolean
   invisible?: boolean
   reverse?: boolean
   startFrame?: string

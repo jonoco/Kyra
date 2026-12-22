@@ -1519,11 +1519,11 @@ export default class Game extends Phaser.State {
 
     // check if item was in inventory, if so, remove from slot
     item.events.onDragStart.add((draggedItem: Item) => {
-      log(`${draggedItem.name} picked up | parent ${draggedItem.parent.name}`);
+      log(`${draggedItem.name} picked up | parent ${(draggedItem.parent as Phaser.Group).name}`);
 
       this.changeRoomText(`${draggedItem.name} picked up`);
 
-      if (draggedItem.parent.name == 'inventory') {
+      if ((draggedItem.parent as Phaser.Group).name == 'inventory') {
         log(`${draggedItem.name} is from inventory`, LOG_LEVEL.DEBUG)
         this.inventory.removeItemFromInventory(draggedItem);
       }
@@ -1539,7 +1539,7 @@ export default class Game extends Phaser.State {
 
       this.findItemDestination(draggedItem);
 
-      log(`${draggedItem.name} placed at { ${item.position.x}, ${item.position.y} } in ${item.parent.name}`)
+      log(`${draggedItem.name} placed at { ${item.position.x}, ${item.position.y} } in ${(item.parent as Phaser.Group).name}`)
     }, this);
 
     this.itemGroup.add(item);

@@ -2,9 +2,8 @@
  * The controls for quests: the side panel lists quests and their steps, and the
  * right hand panel edits the selected step
  */
-import { describe, typeOf } from '../conditions'
-import type { RawCondition, StepCondition } from '../conditions'
 import { actionCards } from './actionCards'
+import { conditionCards } from './conditionCards'
 import { layersChanged } from './controls'
 import { element, message } from './dom'
 import {
@@ -35,29 +34,6 @@ const keep = (change: () => void) => {
 }
 
 const hooks = { restructure, keep, blocks: allBlocks }
-
-const conditionRow = (index: number, raw: RawCondition) => {
-  // the other kinds of condition are not editable here yet
-  if (typeOf(raw) !== 'step') {
-    return create('div', { className: 'row condition' },
-      create('small', {}, describe(raw, selectedQuest().name)),
-      button('×', 'Remove this condition', () => restructure(() => removeCondition(index))))
-  }
-
-  const condition = raw as StepCondition
-  const names = selectedQuest().steps.map(s => s.step)
-
-  return create('div', { className: 'row condition' },
-    create('select', {
-      title: 'The step this depends on',
-      onchange: event => keep(() => setCondition(index, { step: (event.target as HTMLSelectElement).value }))
-    }, ...options(names, condition.step)),
-    create('select', {
-      title: 'Whether that step must be complete or not yet complete',
-      onchange: event => keep(() => setCondition(index, { complete: (event.target as HTMLSelectElement).value === 'true' }))
-    }, new Option('complete', 'true', false, condition.complete), new Option('not complete', 'false', false, !condition.complete)),
-    button('×', 'Remove this condition', () => restructure(() => removeCondition(index))))
-}
 
 /** The trigger field, suggesting names the game raises, and a warning if the name is one it never does */
 const triggerField = (trigger: string) => {
@@ -116,8 +92,12 @@ const buildStep = () => {
       ...triggerField(step.trigger)),
     create('section', {},
       create('h2', {}, 'Only when'),
-      ...step.conditions.length ? step.conditions.map((c, i) => conditionRow(i, c)) : [create('small', {}, 'Always.')],
-      button('Add condition', 'Require another step to be complete, or not yet', () => restructure(addCondition))),
+      ...conditionCards({
+        conditions: () => step.conditions,
+        add: addCondition,
+        set: setCondition,
+        remove: removeCondition
+      }, hooks, quest.name)),
     create('section', {},
       create('h2', {}, 'Then'),
       ...actionCards(list, hooks))

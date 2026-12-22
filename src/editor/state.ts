@@ -2,6 +2,7 @@
  * What the editor is working on and how, shared by its modules
  */
 import { createGrid, encodeGrid } from '../pathgrid'
+import type { RawCondition } from '../conditions'
 import type { RawStep } from '../questSchema'
 import { createPriorityMap, encodePriorityMap } from '../prioritymap'
 import { brushCells, Cell, History, Layer } from './paint'
@@ -49,8 +50,10 @@ export const state = {
   /** that rectangle, while being dragged out */
   dragBox: null as { from: Cell, to: Cell },
   /** what listens for block names */
-  events: [] as { trigger: string, actions: { type: string, value?: any }[] }[],
-  /** each event's actions as they are in events.json */
+  events: [] as { trigger: string, conditions?: RawCondition[], actions: { type: string, value?: any }[] }[],
+  /** in events mode, which of the selected trigger's events is being edited: a trigger may have several, for different conditions */
+  variant: 0,
+  /** each trigger's events as they are in events.json */
   savedEvents: {} as Record<string, string>,
   /** the game's sprite definitions, for checking the animations events use */
   sprites: [] as { name: string, action?: unknown, animations?: Record<string, { loop?: boolean }> }[],

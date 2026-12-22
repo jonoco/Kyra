@@ -143,11 +143,13 @@ export const setMode = (next: Mode) => {
   show('.quests', next === 'quests')
   show('.events', next === 'events')
   show('#inspector', hasPanel(next))
+  show('#inspectorResizer', hasPanel(next))
   show('.doors', isDoors)
   show('.blocks', next === 'blocks')
   element('saveAs').hidden = !isLayerMode()
   state.selected = null
   state.step = null
+  state.variant = 0
   state.drawing = null
   if (next === 'quests') selectQuest(state.quests[0]?.name)
   if (next === 'events') state.selected = state.events[0]?.trigger ?? null

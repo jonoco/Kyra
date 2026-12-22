@@ -253,47 +253,49 @@ const formatAction = ({ type, value }: { type: string, value?: unknown }) => {
   return `${start}, "value": ${written}${written.endsWith('}') ? '}' : ' }'}`
 }
 
+/** An event as written in events.json, less its trigger */
+export interface EventCase {
+  conditions?: unknown[]
+  actions: { type: string, value?: unknown }[]
+}
+
 /**
- * Replace, add or remove the event for a trigger
+ * Replace, add or remove the events for a trigger. A trigger may have several,
+ * each for its own conditions. The events of other triggers are left as they
+ * are, and the trigger's own take the place of its first one, or go last.
  *
  * @param text contents of events.json
- * @param actions the event's actions, or none to remove it
+ * @param events the trigger's events, in order, or none to remove them; those with no actions are dropped
  * @returns the new contents
  */
-export function setEvent (text: string, trigger: string, actions: { type: string, value?: unknown }[]): string {
+export function setEvents (text: string, trigger: string, events: EventCase[]): string {
   const data = JSON.parse(text)
-  const index = data.events.findIndex((event: { trigger: string }) => event.trigger === trigger)
   const list = properties(text, skipSpace(text, 0)).get('events')
   const starts = elements(text, list.valueStart)
   const newline = text.includes('\r\n') ? '\r\n' : '\n'
+  const indent = starts.length ? text.slice(text.lastIndexOf('\n', starts[0]) + 1, starts[0]) : '    '
 
-  if (!actions?.length) {
-    if (index < 0) return text
-    // take the comma on whichever side there is another event
-    const end = endOfValue(text, starts[index])
-    if (starts.length === 1) return text.slice(0, list.valueStart) + '[]' + text.slice(list.valueEnd)
-    return index
-      ? text.slice(0, endOfValue(text, starts[index - 1])) + text.slice(end)
-      : text.slice(0, starts[0]) + text.slice(starts[1])
-  }
-
-  const at = index < 0 ? starts[starts.length - 1] : starts[index]
-  const indent = at === undefined ? '    ' : text.slice(text.lastIndexOf('\n', at) + 1, at)
-  const event = [
+  const written = (events ?? []).filter(e => e.actions?.length).map(({ conditions, actions }) => [
     '{',
     `  "trigger": ${JSON.stringify(trigger)},`,
+    ...conditions?.length ? [`  "conditions": ${inline(conditions)},`] : [],
     '  "actions": [',
     actions.map(action => `    ${formatAction(action)}`).join(`,${newline}${indent}`),
     '  ]',
     '}'
-  ].join(newline + indent)
+  ].join(newline + indent))
 
-  if (index >= 0) return text.slice(0, at) + event + text.slice(endOfValue(text, at))
-  if (at === undefined)
-    return text.slice(0, list.valueStart) + `[${newline}${indent}${event}${newline}  ]` + text.slice(list.valueEnd)
+  const first = data.events.findIndex((event: { trigger: string }) => event.trigger === trigger)
+  const pieces: string[] = []
+  data.events.forEach((event: { trigger: string }, i: number) => {
+    if (event.trigger !== trigger) pieces.push(text.slice(starts[i], endOfValue(text, starts[i])))
+    else if (i === first) pieces.push(...written)
+  })
+  if (first < 0) pieces.push(...written)
 
-  const end = endOfValue(text, at)
-  return text.slice(0, end) + `,${newline}${indent}${event}` + text.slice(end)
+  if (!pieces.length) return text.slice(0, list.valueStart) + '[]' + text.slice(list.valueEnd)
+  const body = `[${newline}${indent}${pieces.join(`,${newline}${indent}`)}${newline}${text.slice(text.lastIndexOf('\n', list.valueEnd - 1) + 1, list.valueEnd - 1)}]`
+  return text.slice(0, list.valueStart) + body + text.slice(list.valueEnd)
 }
 
 interface Step {

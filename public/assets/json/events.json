@@ -92,6 +92,7 @@
     },
     {
       "trigger": "pickup-garnet",
+      "conditions": [{ "type": "event", "event": "pickup-garnet", "op": "==", "count": 1 }],
       "actions": [
         { "type": "say", "value": { "text": "That's heavier than I expected." }},
         { "type": "say", "value": { "text": "Like Rocky Balboa." }}

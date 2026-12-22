@@ -30,6 +30,8 @@ npm run lint
 
 #### Room editor
 
+The bars between the panels and the room can be dragged to resize them (double-click one to reset it); the widths are remembered.
+
 With the dev server running, open http://localhost:3000/editor.html to edit each room's two layers, switching between them with the Edit mode dropdown (or `1` and `2`). Left-drag paints and right-drag does the opposite; the flood fill tool fills a connected area the same way. Saving writes the current layer's file in `public/assets/json/`; reload the game to try it.
 
 **Path** marks where the player can walk. Red cells are blocked.
@@ -47,6 +49,8 @@ With the dev server running, open http://localhost:3000/editor.html to edit each
 **Blocks** (the Edit mode dropdown, or `4`) are invisible areas that raise events. Press "Add block", drag out the area and name it. The name is the connection: clicking the block raises `name`, and dropping an item on it raises `name-item`, which events in `events.json` and quest steps in `quests.json` listen for. The right hand panel edits the selected block's events in `events.json`: add, reorder and remove actions for a click or for a dropped item. `say`, `wait`, `addItem`, `removeItem`, `killBlock` and `move` have their own fields, and other actions are edited as JSON. With no block selected, the panel edits the events for picking up an item from the floor of a room, named `pickup-item` (so a block cannot be named `pickup`); quest steps can use the same trigger. Quest steps are listed there, and edited in Quests mode.
 
 **Events** (the Edit mode dropdown, or `6`) lists every event in `events.json`, wherever it is raised, and edits its actions. Events are added by searching a registry of the names the game can raise (rooms, blocks, clickable sprites, items, quest steps and what actions raise when they finish): type part of a name, or letters in order, such as `hsaw` for `herman-saw`. Any name can still be typed, but one nothing raises is marked with a warning, in the event list and wherever a quest step uses it. Quest steps pick their trigger the same way. An event shows the blocks that raise it and the quest steps that also run on its trigger, as links to those blocks and steps. Blocks and quest steps are edited in their own modes, though a block's events are edited here or with the block.
+
+Events and quest steps can have **conditions** ("Only when"), all of which must hold: how many times an event has been raised (this time included, so `pickup-garnet == 1` is the first pickup), the room the player is in, an item the player has, or a quest step being complete or not. For different actions in different cases, press "Add another event" to give a trigger several events with their own conditions; they are listed as `trigger (1)`, `trigger (2)` and so on, and each whose conditions hold runs.
 
 Saving a room's first priority map also adds its `"priority"` entry to `rooms.json`.
 

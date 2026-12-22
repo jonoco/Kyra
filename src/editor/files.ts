@@ -5,7 +5,7 @@ import { createGrid, decodeGrid } from '../pathgrid'
 import { createPriorityMap, decodePriorityMap } from '../prioritymap'
 import { layersChanged } from './controls'
 import { message } from './dom'
-import { dirtyEvents, eventFor, markEventsSaved } from './events'
+import { dirtyEvents, eventsFor, markEventsSaved } from './events'
 import { questChanges, questsSaved } from './quests'
 import type { Layer } from './paint'
 import type { Room } from './rooms'
@@ -79,7 +79,10 @@ const saveEvents = async () => {
   if (!triggers.length) return []
 
   await post('__editor/events', {
-    changes: triggers.map(trigger => ({ trigger, actions: eventFor(trigger)?.actions ?? null }))
+    changes: triggers.map(trigger => {
+      const events = eventsFor(trigger)
+      return { trigger, events: events.length ? events.map(({ conditions, actions }) => ({ conditions, actions })) : null }
+    })
   })
   markEventsSaved()
   return [`events ${triggers.join(', ')} to events.json`]

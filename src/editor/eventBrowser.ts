@@ -5,12 +5,14 @@
  * edited in their own modes.
  */
 import { RawAction } from '../actionSchema'
+import type { RawCondition } from '../conditions'
 import { actionCards } from './actionCards'
+import { conditionCards } from './conditionCards'
 import { layersChanged, setMode } from './controls'
 import { element, message, report } from './dom'
 import {
-  addAction, addEvent, BlockLink, eventFor, linkedBlocks, linkedQuests, moveAction, QuestLink,
-  removeAction, removeEvent, setAction, triggerProblem
+  addAction, addCondition, addEvent, BlockLink, eventFor, eventsFor, linkedBlocks, linkedQuests, moveAction, QuestLink,
+  removeAction, removeCondition, removeEvent, setAction, setCondition, triggerProblem, whenOf
 } from './events'
 import { keepInspector, showInspector } from './inspector'
 import { NOTHING_RAISES, registry } from './registry'
@@ -22,7 +24,7 @@ import { button, create } from './widgets'
 
 const signature = () => {
   const trigger = state.selected
-  return JSON.stringify(['events', trigger, trigger && eventFor(trigger), trigger && linkedQuests(trigger),
+  return JSON.stringify(['events', trigger, state.variant, trigger && eventsFor(trigger), trigger && linkedQuests(trigger),
     trigger && linkedBlocks(trigger), state.rooms.length])
 }
 
@@ -70,21 +72,32 @@ const links = (heading: string, note: string, buttons: Node[]) => buttons.length
     create('small', {}, note))
 ] : []
 
-const buildEvent = (trigger: string) => {
+const buildEvent = (trigger: string, n: number) => {
   const list = {
-    actions: () => eventFor(trigger).actions,
-    add: (action: RawAction) => addAction(trigger, action),
-    set: (index: number, value: unknown) => setAction(trigger, index, value),
-    move: (index: number, by: number) => moveAction(trigger, index, by),
-    remove: (index: number) => removeAction(trigger, index)
+    actions: () => eventFor(trigger, n).actions,
+    add: (action: RawAction) => addAction(trigger, action, n),
+    set: (index: number, value: unknown) => setAction(trigger, index, value, n),
+    move: (index: number, by: number) => moveAction(trigger, index, by, n),
+    remove: (index: number) => removeAction(trigger, index, n)
+  }
+  const conditions = {
+    conditions: () => eventFor(trigger, n).conditions ?? [],
+    add: (condition: RawCondition) => addCondition(trigger, n, condition),
+    set: (index: number, condition: RawCondition) => setCondition(trigger, n, index, condition),
+    remove: (index: number) => removeCondition(trigger, n, index)
   }
   const reg = registry()
+  const cases = eventsFor(trigger).length
 
   return [
-    create('h1', {}, trigger),
+    create('h1', {}, cases > 1 ? `${trigger} (event ${n + 1} of ${cases})` : trigger),
     ...reg.has(trigger) ? [create('p', {}, reg.get(trigger).sources.map(s => s.text).join('; ') + '.')]
       : [create('p', { className: 'warning' }, NOTHING_RAISES)],
+    ...cases > 1 ? [create('p', {}, 'Every event of this trigger whose conditions hold runs, in the order of the list.')] : [],
+    create('section', {}, create('h2', {}, 'Only when'), ...conditionCards(conditions, hooks)),
     create('section', {}, create('h2', {}, 'Then'), ...actionCards(list, hooks)),
+    create('section', {}, button('Add another event', 'Do something different in other cases, set by conditions',
+      () => restructure(() => { addEvent(trigger); state.variant = eventsFor(trigger).length - 1 }))),
     ...links('Blocks', 'Edit the block in Blocks mode; its events are edited here.',
       linkedBlocks(trigger).map(link => {
         const room = state.rooms[link.room]
@@ -98,8 +111,8 @@ const buildEvent = (trigger: string) => {
 
 const build = () => {
   const trigger = state.selected
-  if (!trigger || !eventFor(trigger)) return [create('p', {}, 'Select an event to edit what it does, or add one in the side panel.')]
-  return buildEvent(trigger)
+  if (!trigger || !eventFor(trigger, state.variant)) return [create('p', {}, 'Select an event to edit what it does, or add one in the side panel.')]
+  return buildEvent(trigger, state.variant)
 }
 
 
@@ -108,13 +121,20 @@ export const listEvents = () => {
   if (state.mode !== 'events') return
 
   // after undo, redo or removal the selection may be gone
-  if (!eventFor(state.selected)) state.selected = state.events[0]?.trigger ?? null
+  if (!eventFor(state.selected, state.variant)) {
+    state.selected = state.events[0]?.trigger ?? null
+    state.variant = 0
+  }
 
   const reg = registry()
-  element('eventList').replaceChildren(...state.events.map(({ trigger }) => {
-    const item = button(reg.has(trigger) ? trigger : `⚠ ${trigger}`, reg.has(trigger) ? '' : NOTHING_RAISES,
-      () => { state.selected = trigger; layersChanged() })
-    item.setAttribute('aria-pressed', String(trigger === state.selected))
+  element('eventList').replaceChildren(...state.events.map(event => {
+    const { trigger } = event
+    const n = eventsFor(trigger).indexOf(event)
+    const label = eventsFor(trigger).length > 1 ? `${trigger} (${n + 1})` : trigger
+    const item = button(reg.has(trigger) ? label : `⚠ ${label}`,
+      [reg.has(trigger) ? '' : NOTHING_RAISES, `When: ${whenOf(event)}`].filter(Boolean).join('. '),
+      () => { state.selected = trigger; state.variant = n; layersChanged() })
+    item.setAttribute('aria-pressed', String(trigger === state.selected && n === state.variant))
     return item
   }))
   element('eventDelete').toggleAttribute('disabled', !state.selected)
@@ -126,15 +146,22 @@ export const listEvents = () => {
 const addFor = (trigger: string) => {
   const problem = triggerProblem(trigger)
   if (problem) {
-    // an event that is there already is better shown than refused
-    if (eventFor(trigger)) state.selected = trigger
     layersChanged()
     return message(`Not added: ${problem}.`)
+  }
+
+  // an event that is there already is shown; "Add another event" makes one for other cases
+  if (eventFor(trigger)) {
+    state.selected = trigger
+    state.variant = 0
+    layersChanged()
+    return message(`There is already an event for "${trigger}": shown. Use "Add another event" to add one for other conditions.`)
   }
 
   restructure(() => {
     addEvent(trigger)
     state.selected = trigger
+    state.variant = 0
   })
 }
 
@@ -145,7 +172,7 @@ element('eventNew').append(triggerPicker({
 }))
 
 element('eventDelete').addEventListener('click', () => {
-  const event = eventFor(state.selected)
+  const event = eventFor(state.selected, state.variant)
   if (event && confirm(`Delete the event "${event.trigger}" and its ${event.actions.length} actions?`))
-    restructure(() => removeEvent(event.trigger))
+    restructure(() => removeEvent(event.trigger, state.variant))
 })

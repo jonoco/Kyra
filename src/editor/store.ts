@@ -40,6 +40,8 @@ export const dirtyKeys = (kind: Kind) =>
 /** Events and quests are edited along with blocks, so they share a history */
 const snapshot = (kind: Kind) => JSON.stringify({
   lists: state.lists[kind],
+  // sprites and items are edited together, in one mode
+  items: kind === 'sprites' ? state.lists.items : undefined,
   events: kind === 'blocks' ? state.events : undefined,
   quests: kind === 'blocks' ? state.quests : undefined
 })
@@ -61,8 +63,9 @@ const step = (kind: Kind, from: string[], to: string[]) => {
   if (!next) return false
 
   to.push(snapshot(kind))
-  const { lists, events, quests } = JSON.parse(next)
+  const { lists, items, events, quests } = JSON.parse(next)
   state.lists[kind] = lists
+  if (items) state.lists.items = items
   if (events) state.events = events
   if (quests) state.quests = quests
   return true

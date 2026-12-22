@@ -244,6 +244,30 @@ const inline = (value: unknown): string => {
   return properties.length ? `{ ${properties.join(', ')} }` : '{}'
 }
 
+/** Something placed in a room: a sprite or an item. Whatever else it has, such as a layer, is kept */
+export interface Placed {
+  name: string
+  x: number
+  y: number
+  [other: string]: unknown
+}
+
+/** A room's sprites or items, one to a line */
+const setPlaced = (text: string, name: string, alternate: boolean, key: 'sprites' | 'items', list: Placed[]) =>
+  setList(text, name, alternate, key, (indent, newline) => {
+    if (!list.length) return '[]'
+
+    // the name and position first, then whatever else there is
+    const lines = list.map(({ name: n, x, y, ...rest }) => `${indent}\t${inline({ name: n, x, y, ...rest })}`)
+    return `[${newline}${lines.join(`,${newline}`)}${newline}${indent}]`
+  })
+
+export const setSprites = (text: string, name: string, alternate: boolean, sprites: Placed[]) =>
+  setPlaced(text, name, alternate, 'sprites', sprites)
+
+export const setItems = (text: string, name: string, alternate: boolean, items: Placed[]) =>
+  setPlaced(text, name, alternate, 'items', items)
+
 /** One action to a line */
 const formatAction = ({ type, value }: { type: string, value?: unknown }) => {
   const start = `{ "type": ${JSON.stringify(type)}`

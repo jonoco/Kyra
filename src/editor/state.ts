@@ -8,16 +8,28 @@ import { createPriorityMap, encodePriorityMap } from '../prioritymap'
 import { brushCells, Cell, History, Layer } from './paint'
 import type { Room } from './rooms'
 
+/** A sprite as sprites.json defines it, as far as the editor needs */
+export interface SpriteDef {
+  name: string
+  png: string
+  json?: string | null
+  action?: unknown
+  invisible?: boolean
+  reverse?: boolean
+  startFrame?: string
+  animations?: Record<string, { name: string, frames: string[], speed: number, loop?: boolean, start?: boolean }> | null
+}
+
 export const WIDTH = 320
 export const HEIGHT = 200
 
 export type LayerName = 'path' | 'priority'
 
 /** The named rectangles a room has */
-export type Kind = 'doors' | 'blocks'
+export type Kind = 'doors' | 'blocks' | 'sprites' | 'items'
 
 /** What is being edited: one of the painted layers, or a kind of rectangle */
-export type Mode = LayerName | Kind | 'quests' | 'events'
+export type Mode = LayerName | 'doors' | 'blocks' | 'sprites' | 'quests' | 'events'
 
 export type Tool = 'brush' | 'fill' | 'baseline'
 
@@ -38,10 +50,10 @@ export const state = {
     priority: createDocument(createPriorityMap(WIDTH, HEIGHT))
   } as Record<LayerName, Document>,
   /** every room's doors and blocks, by the rooms.json entry they belong to */
-  lists: { doors: {}, blocks: {} } as Record<Kind, Record<string, any[]>>,
+  lists: { doors: {}, blocks: {}, sprites: {}, items: {} } as Record<Kind, Record<string, any[]>>,
   /** each list as it is in rooms.json */
-  saved: { doors: {}, blocks: {} } as Record<Kind, Record<string, string>>,
-  history: { doors: { past: [], future: [] }, blocks: { past: [], future: [] } } as
+  saved: { doors: {}, blocks: {}, sprites: {}, items: {} } as Record<Kind, Record<string, string>>,
+  history: { doors: { past: [], future: [] }, blocks: { past: [], future: [] }, sprites: { past: [], future: [] }, items: { past: [], future: [] } } as
     Record<Kind, { past: string[], future: string[] }>,
   /** name of the selected door or block; a door's is the room it leads to */
   selected: null as string,
@@ -55,8 +67,10 @@ export const state = {
   variant: 0,
   /** each trigger's events as they are in events.json */
   savedEvents: {} as Record<string, string>,
-  /** the game's sprite definitions, for checking the animations events use */
-  sprites: [] as { name: string, action?: unknown, animations?: Record<string, { loop?: boolean }> }[],
+  /** in sprites mode, the animation shown for a sprite (by name) instead of the one the game starts with */
+  preview: {} as Record<string, string>,
+  /** the game's sprite definitions, for checking the animations events use, and for placing them */
+  sprites: [] as SpriteDef[],
   /** set while the next click on the room is to give a position */
   picking: null as (cell: Cell) => void,
   /** every quest's steps, which listen for triggers like events do */
@@ -83,7 +97,8 @@ export const kind = (): Kind => state.mode === 'doors' || state.mode === 'blocks
 export const isLayerMode = () => state.mode === 'path' || state.mode === 'priority'
 
 /** Which history undo goes through: quests and events are edited along with blocks */
-export const historyKind = (): Kind => kind() ?? (state.mode === 'quests' || state.mode === 'events' ? 'blocks' : null)
+export const historyKind = (): Kind =>
+  kind() ?? (state.mode === 'quests' || state.mode === 'events' ? 'blocks' : state.mode === 'sprites' ? 'sprites' : null)
 
 /** The layer on show; doors are placed over the path grid */
 export const layerName = (): LayerName => state.mode === 'priority' ? 'priority' : 'path'

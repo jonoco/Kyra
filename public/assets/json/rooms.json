@@ -11,7 +11,7 @@
 			"sprites": [
 				{ "name": "lamp", "x": 220, "y": 50 },
 				{ "name": "bed", "x": 7, "y": 111 },
-				{ "name": "coal_hanger", "x": 68, "y": 8 }
+				{ "name": "coal_hanger", "x": 67, "y": 8 }
 			],
 			"blocks": [
 				{ "name": "coal_hanger", "x": 70, "y": 64, "height": 17, "width": 33 },
@@ -47,7 +47,7 @@
 			],
 			"sprites": [
 				{ "name": "branch up", "x": 233, "y": 9 },
-				{ "name": "branch down", "x": 233, "y": 9 }
+				{ "name": "branch down", "x": 232, "y": 8 }
 			],
 			"blocks": [],
 			"entities": [],
@@ -98,7 +98,7 @@
 			"music": "forest",
 			"items": [],
 			"sprites": [
-				{ "name": "willow", "x": 141, "y": 69 }
+				{ "name": "willow", "x": 142, "y": 69 }
 			],
 			"blocks": [],
 			"entities": [],

@@ -24,12 +24,12 @@ export const readRooms = async () => {
   const [data, events, quests, sprites] =
     await Promise.all(['rooms', 'events', 'quests', 'sprites'].map(read))
 
-  const lists: Record<Kind, Record<string, any[]>> = { doors: {}, blocks: {} }
+  const lists: Record<Kind, Record<string, any[]>> = { doors: {}, blocks: {}, sprites: {}, items: {} }
 
   const rooms = (data.rooms as RoomData[]).flatMap(r => {
-    const kinds: Kind[] = ['doors', 'blocks']
+    const kinds: Kind[] = ['doors', 'blocks', 'sprites', 'items']
     for (const kind of kinds) {
-      lists[kind][r.name] = r[kind]
+      lists[kind][r.name] = r[kind] ?? []
       if (r.alt?.[kind]) lists[kind][`${r.name}/alt`] = r.alt[kind]
     }
 
@@ -43,7 +43,7 @@ export const readRooms = async () => {
       priority,
       hasPriority: Boolean(r.priority),
       priorityOwner: { name: r.name, alternate: false },
-      keys: { doors: r.name, blocks: r.name }
+      keys: { doors: r.name, blocks: r.name, sprites: r.name, items: r.name }
     }
 
     const alt = r.alt
@@ -63,7 +63,9 @@ export const readRooms = async () => {
       priorityOwner: { name: r.name, alternate: alt.priority !== undefined },
       keys: {
         doors: alt.doors ? `${r.name}/alt` : r.name,
-        blocks: alt.blocks ? `${r.name}/alt` : r.name
+        blocks: alt.blocks ? `${r.name}/alt` : r.name,
+        sprites: alt.sprites ? `${r.name}/alt` : r.name,
+        items: alt.items ? `${r.name}/alt` : r.name
       }
     }]
   })

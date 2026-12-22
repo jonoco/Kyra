@@ -17,10 +17,13 @@ export const listRooms = async () => {
     Object.fromEntries(Object.entries(list).map(([key, value]) => [key, JSON.stringify(value)]))
 
   Object.assign(state, { rooms, lists, events, quests, sprites })
-  state.saved = { doors: asSaved(lists.doors), blocks: asSaved(lists.blocks) }
+  state.saved = { doors: asSaved(lists.doors), blocks: asSaved(lists.blocks), sprites: asSaved(lists.sprites), items: asSaved(lists.items) }
   markEventsSaved()
   markQuestsSaved()
-  state.history = { doors: { past: [], future: [] }, blocks: { past: [], future: [] } }
+  state.history = {
+    doors: { past: [], future: [] }, blocks: { past: [], future: [] },
+    sprites: { past: [], future: [] }, items: { past: [], future: [] }
+  }
   roomSelect.replaceChildren(...state.rooms.map(r => new Option(r.label)))
 }
 

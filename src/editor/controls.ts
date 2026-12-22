@@ -9,6 +9,8 @@ import { doorWarnings, MARGIN } from './doors'
 import { allEventWarnings, dirtyEvents } from './events'
 import { dirtyQuests, questWarnings, selectQuest } from './quests'
 import { listEvents } from './eventBrowser'
+import { listPlaced } from './spritePanel'
+import { placedWarnings } from './sprites'
 import { listQuests } from './questPanel'
 import { element } from './dom'
 import { brushCells, BrushShape } from './paint'
@@ -39,12 +41,14 @@ const describeFiles = () => {
   const layer = layerName()
   const editing = kind()
   const layers: LayerName[] = ['path', 'priority']
-  const kinds: Kind[] = ['doors', 'blocks']
+  const kinds: Kind[] = ['doors', 'blocks', 'sprites', 'items']
   const unsaved = (names: string[]) => names.length ? ` (unsaved: ${names.join(', ')})` : ''
 
   let text: string
   if (editing) {
     text = `${editing === 'doors' ? 'Doors' : 'Blocks'} in rooms.json${unsaved(dirtyKeys(editing))}`
+  } else if (state.mode === 'sprites') {
+    text = `Sprites and items in rooms.json${unsaved([...new Set([...dirtyKeys('sprites'), ...dirtyKeys('items')])])}`
   } else if (state.mode === 'quests') {
     text = `Quests in quests.json${unsaved(dirtyQuests())}`
   } else if (state.mode === 'events') {
@@ -63,27 +67,29 @@ const describeFiles = () => {
     if ((!isLayerMode() || name !== layer) && isDirty(name)) text += `, ${name} layer also unsaved`
   }
   for (const name of kinds) {
-    if (name !== editing && dirtyKeys(name).length) text += `, ${name} also unsaved`
+    const shown = name === editing || (state.mode === 'sprites' && (name === 'sprites' || name === 'items'))
+    if (!shown && dirtyKeys(name).length) text += `, ${name} also unsaved`
   }
   return text
 }
 
 /** Whether leaving or reloading would lose door, block or event edits */
 export const regionsDirty = () =>
-  dirtyKeys('doors').length > 0 || dirtyKeys('blocks').length > 0 || dirtyEvents().length > 0 || dirtyQuests().length > 0
+  dirtyKeys('doors').length > 0 || dirtyKeys('blocks').length > 0 || dirtyKeys('sprites').length > 0 || dirtyKeys('items').length > 0 || dirtyEvents().length > 0 || dirtyQuests().length > 0
 
 /** Refresh everything that depends on what has been edited */
 export const layersChanged = () => {
   drawOverlay()
   drawCursor()
 
-  element('warnings').textContent = ({ blocks: blockWarnings, quests: questWarnings, events: allEventWarnings }[state.mode] ?? doorWarnings)().join(' ')
+  element('warnings').textContent = ({ blocks: blockWarnings, quests: questWarnings, events: allEventWarnings, sprites: placedWarnings }[state.mode] ?? doorWarnings)().join(' ')
 
   listRegions()
   listDoors()
   listBlocks()
   listQuests()
   listEvents()
+  listPlaced()
 
   document.title = `${layersDirty() || regionsDirty() ? '• ' : ''}Kyra room editor`
   element('file').textContent = describeFiles()
@@ -146,6 +152,7 @@ export const setMode = (next: Mode) => {
   show('#inspectorResizer', hasPanel(next))
   show('.doors', isDoors)
   show('.blocks', next === 'blocks')
+  show('.sprites', next === 'sprites')
   element('saveAs').hidden = !isLayerMode()
   state.selected = null
   state.step = null

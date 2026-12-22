@@ -5,10 +5,11 @@ import type { Plugin } from 'vite'
 import { actionProblem, RawAction } from '../src/actionSchema'
 import { stepProblems, RawStep } from '../src/questSchema'
 import { conditionsProblem } from '../src/conditions'
+import itemNames from '../src/items'
 import type { RawCondition, StepCondition } from '../src/conditions'
 import { createGrid, decodeGrid, encodeGrid } from '../src/pathgrid'
 import { decodePriorityMap } from '../src/prioritymap'
-import { addQuest, addRoom, Block, Door, setBlocks, setDoors, setEvents, removeQuest, renameQuest, setPriority, setSteps } from './rooms-json.mts'
+import { addQuest, addRoom, Block, Door, Placed, setBlocks, setDoors, setEvents, setItems, setSprites, removeQuest, renameQuest, setPriority, setSteps } from './rooms-json.mts'
 
 /** An error to send back, rather than a fault in the server */
 class Refusal extends Error {
@@ -28,6 +29,8 @@ class Refusal extends Error {
  * POST /__editor/room         {text, music, path}: add a room
  * POST /__editor/doors        {changes: [{room, alternate, doors}]}
  * POST /__editor/blocks       {changes: [{room, alternate, blocks}]}
+ * POST /__editor/sprites      {changes: [{room, alternate, sprites}]}: the sprites placed in a room
+ * POST /__editor/items        {changes: [{room, alternate, items}]}: the items on a room's floor
  * POST /__editor/events       {changes: [{trigger, events: [{conditions?, actions}]}]}, events null to remove
  * POST /__editor/quests       {changes: [{quest, steps, from?}]}: replace a quest's steps, or add the
  *   quest if it is new. No steps removes it. `from` is the name it is renamed from.
@@ -168,6 +171,50 @@ export default function editorApi (): Plugin {
         await writeFile(roomsFile, text)
       }
 
+      /** Reject anything the game could not place: unknown names, positions that are not whole numbers */
+      const checkPlaced = (list: Placed[], room: string, kind: 'sprite' | 'item', known: (name: string) => boolean) => {
+        if (!Array.isArray(list)) throw new Refusal(`${room}: expected a list of ${kind}s`)
+
+        for (const entry of list) {
+          if (typeof entry?.name !== 'string' || !known(entry.name))
+            throw new Refusal(`${room} has a ${kind} the game does not have, "${entry?.name}"`)
+          if (![entry.x, entry.y].every(Number.isInteger))
+            throw new Refusal(`${kind} ${entry.name} of ${room} needs a whole-number position`)
+        }
+      }
+
+      const saveSprites = async (req: IncomingMessage) => {
+        const { changes } = await readJson(req)
+        let text = await readFile(roomsFile, 'utf8')
+        const defined = JSON.parse(await readFile(join(json, 'sprites.json'), 'utf8')).sprites.map((s: { name: string }) => s.name)
+
+        for (const { room, alternate, sprites } of changes) {
+          checkPlaced(sprites, room, 'sprite', name => defined.includes(name))
+          // the game finds a sprite in a room by its name
+          if (new Set(sprites.map((s: Placed) => s.name)).size !== sprites.length)
+            throw new Refusal(`${room} has the same sprite twice`)
+          for (const sprite of sprites) {
+            if (sprite.layer !== undefined && !['background', 'midground', 'foreground'].includes(sprite.layer as string))
+              throw new Refusal(`sprite ${sprite.name} of ${room} has an unknown layer "${sprite.layer}"`)
+          }
+          text = setSprites(text, room, alternate, sprites)
+        }
+
+        await writeFile(roomsFile, text)
+      }
+
+      const saveItems = async (req: IncomingMessage) => {
+        const { changes } = await readJson(req)
+        let text = await readFile(roomsFile, 'utf8')
+
+        for (const { room, alternate, items } of changes) {
+          checkPlaced(items, room, 'item', name => Object.hasOwn(itemNames, name))
+          text = setItems(text, room, alternate, items)
+        }
+
+        await writeFile(roomsFile, text)
+      }
+
       const saveEvents = async (req: IncomingMessage) => {
         const { changes } = await readJson(req)
         const file = join(json, 'events.json')
@@ -295,6 +342,8 @@ export default function editorApi (): Plugin {
       route('/__editor/room', createRoom)
       route('/__editor/doors', saveDoors)
       route('/__editor/blocks', saveBlocks)
+      route('/__editor/sprites', saveSprites)
+      route('/__editor/items', saveItems)
       route('/__editor/events', saveEvents)
       route('/__editor/quests', saveQuests)
       route('/__save-grid', saveLayer)

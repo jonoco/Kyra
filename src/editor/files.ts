@@ -123,6 +123,14 @@ const saveEventsOnly = async () => {
   message(written.length ? `Saved ${written.join(' and ')}.` : 'Nothing to save.')
 }
 
+/** Sprites and items are saved together */
+const savePlaced = async () => {
+  const written = [...await saveRooms('sprites'), ...await saveRooms('items')]
+
+  layersChanged()
+  message(written.length ? `Saved ${written.join(' and ')}.` : 'Nothing to save.')
+}
+
 const saveLists = async (which: Kind) => {
   // events first: they are the likelier to be refused, and then nothing is written
   const written = which === 'blocks' ? await saveEvents() : []
@@ -134,6 +142,7 @@ const saveLists = async (which: Kind) => {
 
 export const save = async (path?: string) => {
   if (kind()) return saveLists(kind())
+  if (state.mode === 'sprites') return savePlaced()
   if (state.mode === 'quests') return saveQuests()
   if (state.mode === 'events') return saveEventsOnly()
 

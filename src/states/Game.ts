@@ -171,11 +171,9 @@ export default class Game extends Phaser.State {
     this.physics.startSystem(Phaser.Physics.ARCADE);
 
     // display groups layered for correct z depths
-    this.room = Room.of(
-      this.game, 
-      window.app.scaleFactor, 
-      window.app.scaleFactor,
-      this.resolveRoom(this.startRoom))
+    // at the origin, where everything placed in a room (sprites, blocks, doors, the
+    // priority cutouts) is measured from, and where the editor draws it
+    this.room = Room.of(this.game, 0, 0, this.resolveRoom(this.startRoom))
     
     this.doorGroup = this.game.add.group();
 

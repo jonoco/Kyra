@@ -6,7 +6,7 @@ import { createPriorityMap, decodePriorityMap } from '../prioritymap'
 import { layersChanged } from './controls'
 import { message } from './dom'
 import { dirtyEvents, eventFor, markEventsSaved } from './events'
-import { dirtyQuests } from './quests'
+import { questChanges, questsSaved } from './quests'
 import type { Layer } from './paint'
 import type { Room } from './rooms'
 import { createDocument, encode, filePath, HEIGHT, kind, Kind, layerName, LayerName, state, WIDTH } from './state'
@@ -101,17 +101,16 @@ const saveRooms = async (which: Kind) => {
   return [`${which} of ${keys.join(', ')} to rooms.json`]
 }
 
-/** Write the steps of every quest that has changed */
+/** Write every quest that has changed, been added or been removed */
 const saveQuests = async () => {
-  const names = dirtyQuests()
-  const sent = names.map(name => JSON.stringify(state.quests.find(q => q.name === name).steps))
-  if (names.length) {
-    await post('__editor/quests', { changes: names.map((quest, i) => ({ quest, steps: JSON.parse(sent[i]) })) })
-    names.forEach((name, i) => { state.savedQuests[name] = sent[i] })
+  const changes = questChanges()
+  if (changes.length) {
+    await post('__editor/quests', { changes })
+    questsSaved(changes)
   }
 
   layersChanged()
-  message(names.length ? `Saved ${names.join(', ')} to quests.json.` : 'Nothing to save.')
+  message(changes.length ? `Saved ${changes.map(c => c.quest).join(', ')} to quests.json.` : 'Nothing to save.')
 }
 
 const saveLists = async (which: Kind) => {

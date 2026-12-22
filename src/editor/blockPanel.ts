@@ -5,7 +5,8 @@ import { addBlock, nameProblem, removeBlock, renameBlock, roomBlocks, selectedBl
 import { layersChanged, selectRegion } from './controls'
 import { element, message } from './dom'
 import { showEvents } from './eventPanel'
-import { blockEvents, renameEvents } from './events'
+import { renameBlockActions, renameEvents } from './events'
+import { renameTriggers } from './quests'
 import { state } from './state'
 import { Rect, startChange, tidyRect } from './store'
 
@@ -73,18 +74,18 @@ nameInput.addEventListener('change', () => {
   }
 
   const old = block.name
-  // events are found by name, so another block of the old name still needs them
+  // things refer to a block by name, so another block of the old name keeps them
   const others = Object.values(state.lists.blocks).flat().some(b => b !== block && b.name === old)
-  const move = !others && blockEvents(old).length > 0 &&
-    confirm(`Move the events of "${old}" to "${name}" too?`)
 
   const done = startChange('blocks')
   renameBlock(block, name)
-  if (move) renameEvents(old, name)
+  const moved = others ? [0, 0, 0] : [renameEvents(old, name), renameTriggers(old, name), renameBlockActions(old, name)]
   done()
 
-  const quests = state.quests.some(q => q.steps.some(s => s.trigger === old || s.trigger.startsWith(`${old}-`)))
-  message(quests ? `Renamed. Quest steps still listen for "${old}": edit quests.json to match.` : '')
+  const [events, steps, actions] = moved
+  const plural = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`
+  message(others ? `Renamed. Another block is still called "${old}", so what refers to it was left alone.`
+    : events + steps + actions ? `Renamed, and updated ${plural(events, 'event')}, ${plural(steps, 'quest step')} and ${plural(actions, 'block removal')}.` : '')
   layersChanged()
 })
 

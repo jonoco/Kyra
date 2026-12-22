@@ -385,6 +385,19 @@
           ]
         } 
       ]
+    },
+    {
+      "name": "garnet_grabber",
+      "steps": [
+        {
+          "step": "step1",
+          "trigger": "garnet",
+          "conditions": [{ "step": "step1", "complete": false }],
+          "actions": [
+            { "type": "say", "value": { "text": "My lucky garnet!" }}
+          ]
+        }
+      ]
     }
   ]
 }

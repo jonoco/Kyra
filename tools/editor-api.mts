@@ -6,7 +6,7 @@ import { actionProblem, RawAction } from '../src/actionSchema'
 import { stepProblems, RawStep } from '../src/questSchema'
 import { createGrid, decodeGrid, encodeGrid } from '../src/pathgrid'
 import { decodePriorityMap } from '../src/prioritymap'
-import { addRoom, Block, Door, setBlocks, setDoors, setEvent, setPriority, setSteps } from './rooms-json.mts'
+import { addQuest, addRoom, Block, Door, setBlocks, setDoors, setEvent, removeQuest, renameQuest, setPriority, setSteps } from './rooms-json.mts'
 
 /** An error to send back, rather than a fault in the server */
 class Refusal extends Error {
@@ -27,7 +27,8 @@ class Refusal extends Error {
  * POST /__editor/doors        {changes: [{room, alternate, doors}]}
  * POST /__editor/blocks       {changes: [{room, alternate, blocks}]}
  * POST /__editor/events       {changes: [{trigger, actions}]}, no actions to remove
- * POST /__editor/quests       {changes: [{quest, steps}]}: replace a quest's steps
+ * POST /__editor/quests       {changes: [{quest, steps, from?}]}: replace a quest's steps, or add the
+ *   quest if it is new. No steps removes it. `from` is the name it is renamed from.
  * POST /__save-grid?file=room01.json  with an encoded layer as the body. Files
  *   named *-priority.json are priority maps, the rest path grids. Add
  *   &room=room01 (and &alternate=1) to point that room at a priority map.
@@ -186,13 +187,26 @@ export default function editorApi (): Plugin {
         const { changes } = await readJson(req)
         const file = join(json, 'quests.json')
         let text = await readFile(file, 'utf8')
+        const has = (name: string) => JSON.parse(text).quests.some((q: { name: string }) => q.name === name)
 
-        for (const { quest, steps } of changes) {
-          if (typeof quest !== 'string' || !Array.isArray(steps)) throw new Refusal('expected a quest name and its steps')
-          const [problem] = stepProblems(steps as RawStep[])
-          if (problem) throw new Refusal(`${quest}: ${problem}`)
+        // removals first, so a name can be taken over
+        const ordered = [...changes].sort((a, b) => Number(b.steps === null) - Number(a.steps === null))
+
+        for (const { quest, steps, from } of ordered) {
+          if (typeof quest !== 'string' || !/^\w[\w ]{0,39}$/.test(quest)) throw new Refusal(`unusable quest name "${quest}"`)
+          if (steps !== null) {
+            if (!Array.isArray(steps)) throw new Refusal('expected a quest name and its steps')
+            const [problem] = stepProblems(steps as RawStep[])
+            if (problem) throw new Refusal(`${quest}: ${problem}`)
+          }
+
           try {
-            text = setSteps(text, quest, steps)
+            if (steps === null) text = removeQuest(text, quest)
+            else if (from !== undefined && from !== quest) {
+              text = renameQuest(text, from, quest)
+              text = setSteps(text, quest, steps)
+            }
+            else text = has(quest) ? setSteps(text, quest, steps) : addQuest(text, quest, steps)
           } catch (error) {
             throw new Refusal(String(error instanceof Error ? error.message : error))
           }

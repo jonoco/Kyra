@@ -116,7 +116,12 @@
 
             <section class="quests">
                 <h2>Quests</h2>
-                <div id="questList" class="list"></div>
+                <select id="questSelect" aria-label="Quest"></select>
+                <div class="row">
+                    <button id="questAdd" title="Add a quest">New…</button>
+                    <button id="questRename" title="Rename the quest">Rename…</button>
+                    <button id="questDelete" title="Delete the quest and its steps">Delete</button>
+                </div>
                 <div id="questSteps" class="group">
                     <h2>Steps</h2>
                     <div id="stepList" class="list"></div>

@@ -53,7 +53,7 @@ export const state = {
   /** each event's actions as they are in events.json */
   savedEvents: {} as Record<string, string>,
   /** the game's sprite definitions, for checking the animations events use */
-  sprites: [] as { name: string, animations?: Record<string, { loop?: boolean }> }[],
+  sprites: [] as { name: string, action?: unknown, animations?: Record<string, { loop?: boolean }> }[],
   /** set while the next click on the room is to give a position */
   picking: null as (cell: Cell) => void,
   /** every quest's steps, which listen for triggers like events do */

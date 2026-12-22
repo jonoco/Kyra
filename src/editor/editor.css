@@ -196,3 +196,30 @@ textarea.raw { font: 12px ui-monospace, monospace; }
 #inspector .links { flex-direction: row; flex-wrap: wrap; }
 #inspector .links h2 { width: 100%; }
 #inspector .links small { width: 100%; }
+
+/* the trigger picker and its suggestions */
+.picker { position: relative; flex: 1; min-width: 0; }
+.picker > input { width: 100%; }
+.picker-list {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    margin: 2px 0 0;
+    padding: 0;
+    max-height: 260px;
+    overflow-y: auto;
+    list-style: none;
+    background: #34343c;
+    border: 1px solid #5b92ee;
+    border-radius: 4px;
+}
+.picker-list li { display: flex; flex-direction: column; padding: 4px 8px; cursor: pointer; }
+.picker-list li[aria-selected="true"] { background: #2f6fdb; }
+.picker-list li.none { color: #aaa; cursor: default; }
+.picker-list .name { font-weight: 600; }
+.picker-list mark { background: none; color: #ffd23f; }
+.picker-list small { color: #bbb; }
+.picker-list li[aria-selected="true"] small { color: #dde; }
+.warning { color: #ff8a80; }
+#inspector small.warning, aside small.warning { color: #ff8a80; }

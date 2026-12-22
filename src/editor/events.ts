@@ -4,6 +4,7 @@
  */
 import { actionProblem, RawAction } from '../actionSchema'
 import items from '../items'
+import { registry } from './registry'
 import { state } from './state'
 import { startChange } from './store'
 
@@ -124,7 +125,13 @@ export const eventWarnings = (name: string, blocks: string[]) =>
   blockEvents(name).flatMap(event => warningsOf(event, blocks))
 
 /** Problems with every event, wherever it is raised */
-export const allEventWarnings = () => state.events.flatMap(event => warningsOf(event, null))
+export const allEventWarnings = () => {
+  const reg = registry()
+  return state.events.flatMap(event => [
+    ...reg.has(event.trigger) ? [] : [`${event.trigger}: nothing raises it, so it never runs.`],
+    ...warningsOf(event, null)
+  ])
+}
 
 
 // What an event is connected to
@@ -168,12 +175,4 @@ export const linkedBlocks = (trigger: string): BlockLink[] => {
     if (state.lists.blocks[room.keys.blocks].some(b => b.name === name)) found.push({ block: name, room: index })
   })
   return found
-}
-
-/** What sets off a trigger, when it is not a block or quest step that says so */
-export const describeTrigger = (trigger: string) => {
-  const room = state.rooms.find(r => r.name === trigger)
-  if (room) return `Raised on entering ${room.label}.`
-  if (trigger.startsWith(`${PICKUP}-`)) return `Raised on picking up ${trigger.slice(PICKUP.length + 1)} from the floor.`
-  if (trigger.startsWith('step-')) return `Raised when the quest step ${trigger.slice(5)} completes.`
 }

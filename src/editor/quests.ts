@@ -5,8 +5,8 @@
  */
 import { RawAction } from '../actionSchema'
 import { RawStep, stepProblems } from '../questSchema'
-import items from '../items'
-import { animationProblem, PICKUP } from './events'
+import { animationProblem } from './events'
+import { registry } from './registry'
 import { state } from './state'
 import { startChange } from './store'
 
@@ -172,17 +172,6 @@ export const renameTriggers = (from: string, to: string) => {
   return renamed
 }
 
-/** Things a step's trigger may be: where the game raises them is in Game.ts */
-export const triggerSuggestions = () => {
-  const blocks = Object.values(state.lists.blocks).flat().map(b => b.name)
-  const steps = state.quests.flatMap(q => q.steps.map(s => `step-${s.step}`))
-  const pickups = Object.keys(items).map(item => `${PICKUP}-${item}`)
-  const used = [...state.events, ...state.quests.flatMap(q => q.steps)].map(e => e.trigger)
-
-  return [...new Set([...state.rooms.map(r => r.name), ...blocks, ...steps, ...pickups, ...used])]
-    .filter(Boolean).sort()
-}
-
 /** Every block name in every room, for actions that name a block */
 export const allBlocks = () => [...new Set(Object.values(state.lists.blocks).flat().map(b => b.name))].sort()
 
@@ -191,14 +180,13 @@ export const questWarnings = () => {
   if (!quest) return []
 
   const found = stepProblems(quest.steps).map(p => `${quest.name}: ${p}.`)
-  const names = new Set(state.quests.flatMap(q => q.steps.map(s => s.step)))
+
+  const reg = registry()
 
   quest.steps.forEach((step, i) => {
     const where = `${quest.name}, step ${step.step || i + 1}`
     if (!step.trigger) found.push(`${where}: with no trigger it never runs.`)
-    // raised when a step completes
-    else if (step.trigger.startsWith('step-') && !names.has(step.trigger.slice(5)))
-      found.push(`${where}: no step is named "${step.trigger.slice(5)}", so this trigger never comes.`)
+    else if (!reg.has(step.trigger)) found.push(`${where}: nothing raises "${step.trigger}", so it never runs.`)
 
     step.actions.forEach((action, n) => {
       const problem = animationProblem(action)

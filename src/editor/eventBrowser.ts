@@ -9,10 +9,12 @@ import { actionCards } from './actionCards'
 import { layersChanged, setMode } from './controls'
 import { element, message, report } from './dom'
 import {
-  addAction, addEvent, BlockLink, describeTrigger, eventFor, linkedBlocks, linkedQuests, moveAction, QuestLink,
+  addAction, addEvent, BlockLink, eventFor, linkedBlocks, linkedQuests, moveAction, QuestLink,
   removeAction, removeEvent, setAction, triggerProblem
 } from './events'
 import { keepInspector, showInspector } from './inspector'
+import { NOTHING_RAISES, registry } from './registry'
+import { triggerPicker } from './triggerPicker'
 import { allBlocks, selectQuest } from './quests'
 import { openRoom } from './roomList'
 import { layersDirty, state } from './state'
@@ -76,11 +78,12 @@ const buildEvent = (trigger: string) => {
     move: (index: number, by: number) => moveAction(trigger, index, by),
     remove: (index: number) => removeAction(trigger, index)
   }
-  const description = describeTrigger(trigger)
+  const reg = registry()
 
   return [
     create('h1', {}, trigger),
-    ...description ? [create('p', {}, description)] : [],
+    ...reg.has(trigger) ? [create('p', {}, reg.get(trigger).sources.map(s => s.text).join('; ') + '.')]
+      : [create('p', { className: 'warning' }, NOTHING_RAISES)],
     create('section', {}, create('h2', {}, 'Then'), ...actionCards(list, hooks)),
     ...links('Blocks', 'Edit the block in Blocks mode; its events are edited here.',
       linkedBlocks(trigger).map(link => {
@@ -107,8 +110,10 @@ export const listEvents = () => {
   // after undo, redo or removal the selection may be gone
   if (!eventFor(state.selected)) state.selected = state.events[0]?.trigger ?? null
 
+  const reg = registry()
   element('eventList').replaceChildren(...state.events.map(({ trigger }) => {
-    const item = button(trigger, '', () => { state.selected = trigger; layersChanged() })
+    const item = button(reg.has(trigger) ? trigger : `⚠ ${trigger}`, reg.has(trigger) ? '' : NOTHING_RAISES,
+      () => { state.selected = trigger; layersChanged() })
     item.setAttribute('aria-pressed', String(trigger === state.selected))
     return item
   }))
@@ -117,10 +122,8 @@ export const listEvents = () => {
   showInspector(signature(), build)
 }
 
-element('eventAdd').addEventListener('click', () => {
-  const trigger = prompt('What sets off the event? A block name, "block-item", "pickup-item", a room name...')?.trim()
-  if (!trigger) return
-
+/** Add an event for the name chosen, or show the one already there */
+const addFor = (trigger: string) => {
   const problem = triggerProblem(trigger)
   if (problem) {
     // an event that is there already is better shown than refused
@@ -133,7 +136,13 @@ element('eventAdd').addEventListener('click', () => {
     addEvent(trigger)
     state.selected = trigger
   })
-})
+}
+
+element('eventNew').append(triggerPicker({
+  value: '', clear: true, placeholder: 'Add event for… (search names)',
+  title: 'Search the names the game raises: rooms, blocks, sprites, items and more',
+  onChoose: addFor
+}))
 
 element('eventDelete').addEventListener('click', () => {
   const event = eventFor(state.selected)

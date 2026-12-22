@@ -1,5 +1,6 @@
 node_modules
 *.log
-dist
 build
 .publish
+
+.DS_Store

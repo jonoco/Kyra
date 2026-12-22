@@ -23,6 +23,7 @@
 			],
 			"entities": [],
 			"grid": "assets/json/room01.json",
+			"priority": "assets/json/room01-priority.json",
 			"path": "assets/screens/home.png",
 			"doors": [
 				{
@@ -87,6 +88,7 @@
 				"active": false,
 				"text": "A lovely tree",
 				"path": "assets/screens/willow_healed.png",
+				"priority": null,
 				"sprites": [
 					{ "name": "brandon wow", "x": 98, "y": 69, "layer": "foreground" }
 				]
@@ -95,12 +97,12 @@
 			"music": "forest",
 			"items": [],
 			"sprites": [
-				{ "name": "willow", "x": 141, "y": 69 },
-				{ "name": "willow_branchs", "x": 27, "y": 9, "layer": "foreground" }
+				{ "name": "willow", "x": 141, "y": 69 }
 			],
 			"blocks": [],
 			"entities": [],
 			"grid": "assets/json/room03.json",
+			"priority": "assets/json/room03-priority.json",
 			"path": "assets/screens/willow_sick.png",
 			"doors": [
 				{
@@ -128,12 +130,12 @@
 			"music": "forest",
 			"items": [ {"name": "prismarine", "x": 150, "y": 67 }],
 			"sprites": [
-				{ "name": "river", "x": 8, "y": 73 },
-				{ "name": "oak1", "x": 141, "y": 9, "layer": "foreground" }
+				{ "name": "river", "x": 8, "y": 73 }
 			],
 			"blocks": [],
 			"entities": [],
 			"grid": "assets/json/room04.json",
+			"priority": "assets/json/room04-priority.json",
 			"path": "assets/screens/zrock.png",
 			"doors": [
 				{
@@ -160,10 +162,11 @@
 			"text": "The Temple of Kyrandia",
 			"music": "forest",
 			"items": [],
-			"sprites": [{ "name": "temple entrance", "x": 137, "y": 40, "layer": "foreground" }],
+			"sprites": [],
 			"blocks": [],
 			"entities": [],
 			"grid": "assets/json/room05.json",
+			"priority": "assets/json/room05-priority.json",
 			"path": "assets/screens/healer_ext.png",
 			"doors": [
 				{
@@ -231,6 +234,7 @@
 			],
 			"entities": [],
 			"grid": "assets/json/room07.json",
+			"priority": "assets/json/room07-priority.json",
 			"path": "assets/screens/home_ext.png",
 			"doors": [
 				{
@@ -260,13 +264,11 @@
 			"text": "Dark forest",
 			"music": "forest",
 			"items": [{ "name": "peridot", "x": 107, "y": 103}],
-			"sprites": [
-				{ "name": "birch2", "x": 99, "y": 9, "layer": "foreground"},
-				{ "name": "redwood1", "x": 167, "y": 15, "layer": "foreground" }
-			],
+			"sprites": [],
 			"blocks": [],
 			"entities": [],
 			"grid": "assets/json/room08.json",
+			"priority": "assets/json/room08-priority.json",
 			"path": "assets/screens/forest_north.png",
 			"doors": [
 				{
@@ -294,7 +296,6 @@
 			"music": "pool",
 			"items": [],
 			"sprites": [
-				{ "name": "stone1", "x": 186, "y": 94, "layer": "foreground" },
 				{ "name": "catch", "x": 169, "y": 9, "layer": "foreground" },
 				{ "name": "sorrow_rock_glyph", "x": 9, "y": 40 }
 			],
@@ -344,6 +345,7 @@
 				}
 			],
 			"grid": "assets/json/room09.json",
+			"priority": "assets/json/room09-priority.json",
 			"path": "assets/screens/sorrow.png",
 			"doors": [
 				{
@@ -370,13 +372,11 @@
 			"text": "Dark forest",
 			"music": "forest",
 			"items": [],
-			"sprites": [
-				{ "name": "oak2", "x": 7, "y": 8, "layer": "foreground" },
-				{ "name": "birch3", "x": 212, "y": 9, "layer": "foreground" }
-			],
+			"sprites": [],
 			"blocks": [],
 			"entities": [],
 			"grid": "assets/json/room11.json",
+			"priority": "assets/json/room11-priority.json",
 			"path": "assets/screens/forest_a.png",
 			"doors": [
 				{
@@ -411,13 +411,11 @@
 			"text": "Dark forest",
 			"music": "forest",
 			"items": [],
-			"sprites": [
-				{ "name": "birch3-r", "x": 218, "y": 9, "layer": "foreground" },
-				{ "name": "oak3", "x": 17, "y": 9, "layer": "foreground" }
-			],
+			"sprites": [],
 			"blocks": [],
 			"entities": [],
 			"grid": "assets/json/room12.json",
+			"priority": "assets/json/room12-priority.json",
 			"path": "assets/screens/forest_east.png",
 			"doors": [
 				{
@@ -475,13 +473,12 @@
 			"music": "forest",
 			"items": [],
 			"sprites": [
-				{ "name": "birch1", "x": 231, "y": 8, "layer": "foreground" },
-				{ "name": "stone2", "x": 7, "y": 30, "layer": "foreground" },
 				{ "name": "altar", "x": 128, "y": 33 }
 			],
 			"blocks": [],
 			"entities": [],
 			"grid": "assets/json/room14.json",
+			"priority": "assets/json/room14-priority.json",
 			"path": "assets/screens/altar.png",
 			"doors": [
 				{
@@ -528,20 +525,18 @@
 			"name": "room17",
 			"alt": {
 				"path": "assets/screens/xedge_cut.png",
-				"sprites": [
-					{ "name": "oak4", "x": 139, "y": 9, "layer": "foreground" }
-				]
+				"sprites": []
 			},
 			"text": "A rocky outcropping",
 			"music": "forest",
 			"items": [],
 			"sprites": [
-				{ "name": "herman sawing", "x": 57, "y": 67 },
-				{ "name": "oak4", "x": 139, "y": 9, "layer": "foreground" }
+				{ "name": "herman sawing", "x": 57, "y": 67 }
 			],
 			"blocks": [],
 			"entities": [],
 			"grid": "assets/json/room17.json",
+			"priority": "assets/json/room17-priority.json",
 			"path": "assets/screens/xedge.png",
 			"doors": [
 				{
@@ -568,13 +563,11 @@
 			"text": "A cavernous entrance",
 			"music": "forest",
 			"items": [],
-			"sprites": [
-				{ "name": "cave_entrance", "x": 9, "y": 9, "layer": "foreground" },
-				{ "name": "oak5", "x": 160, "y": 9, "layer": "foreground" }
-			],
+			"sprites": [],
 			"blocks": [],
 			"entities": [],
 			"grid": "assets/json/room18.json",
+			"priority": "assets/json/room18-priority.json",
 			"path": "assets/screens/cave.png",
 			"doors": [
 				{

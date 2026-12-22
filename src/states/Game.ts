@@ -1,5 +1,7 @@
 import Pathing from '../pathing'
 import Item from '../Item';
+import Cutout from '../Cutout';
+import { decodePriorityMap, PriorityMap } from '../prioritymap';
 import Inventory from '../Inventory'
 import Debugger from '../Debug'
 import Door from '../Door';
@@ -63,12 +65,12 @@ export default class Game extends Phaser.State {
   gui: Phaser.Image;
   heldItem: Phaser.Group;
   inventory: Inventory;
-  itemGroup: Phaser.Group;
   items: Array<any>;
   mgSprites: Phaser.Group;
   music: Phaser.Sound;
     
   pathing: Pathing;
+  priorityMap: PriorityMap | null;
   player: Phaser.Sprite;
   playMusic: boolean;
   quests: Quest[];
@@ -118,7 +120,6 @@ export default class Game extends Phaser.State {
     this.talkingSprite;
 
     this.inventory;
-    this.itemGroup;   // all items on the floor of the room
 
     // gui variables
     this.gui;
@@ -158,7 +159,6 @@ export default class Game extends Phaser.State {
     this.doorGroup = this.game.add.group();
 
     this.bgSprites = this.game.add.group(this.world, 'background sprites')
-    this.itemGroup = this.game.add.group(this.world, 'item sprites')
     this.mgSprites = this.game.add.group(this.world, 'midground sprites')
     this.fgSprites = this.game.add.group(this.world, 'foreground sprites')
 
@@ -458,6 +458,25 @@ export default class Game extends Phaser.State {
 
 
   /**
+   * Cut out the parts of the room art that can hide the player
+   */
+  createCutouts () {
+    const { path, priority } = this.currentRoom;
+
+    this.priorityMap = priority
+      ? decodePriorityMap(this.cache.getJSON(priority))
+      : null;
+
+    if (!this.priorityMap) return
+
+    const art = this.cache.getImage(path) as HTMLImageElement;
+    for (const cutout of Cutout.fromMap(this.game, art, this.priorityMap)) {
+      this.mgSprites.add(cutout)
+    }
+  }
+
+
+  /**
    * Create room entities
    */
   createEntities () {
@@ -603,6 +622,7 @@ export default class Game extends Phaser.State {
       this.createItems();
       this.createSprites();
       this.createEntities();
+      this.createCutouts();
       this.pathing.importGrid(this.currentRoom.grid);
       this.checkMusic();
       this.changeRoomText(this.currentRoom.text);
@@ -707,32 +727,39 @@ export default class Game extends Phaser.State {
   // Update chain
 
 
-  // Move sprites in front or behind player
+  /** Draw the player, items and cut-outs from the back of the room to the front */
   changeSpriteIndex () {
-    // move sprites behind/in front of player
-    this.mgSprites.forEach((sprite: Phaser.Sprite) => {
-        if (sprite.name == 'player') {
-            //pass
-        } else if (this.player.bottom < sprite.bottom) {
-            // sprite is in front of player
-            sprite.bringToTop();
+    this.mgSprites.customSort((a: Phaser.Image, b: Phaser.Image) => this.depth(a) - this.depth(b), this);
+  }
 
-            //dlog(`pull ${sprite.name} in front of player`)
-        } else {
-            // sprite is behind player
-            sprite.sendToBack();
 
-            //dlog(`push ${sprite.name} behind player`)
-        }
-    })
+  /** How far towards the front of the room something stands, in screen pixels */
+  depth (sprite: Phaser.Image) {
+    // the player's position is where their feet are
+    if (sprite === this.player) return sprite.y
 
-    this.itemGroup.forEach((item: Phaser.Sprite) => {
-        if (this.player.bottom < item.bottom) {
-            item.bringToTop()
-        } else {
-            item.sendToBack()
-        }
-    })
+    // feet level with a baseline are in front of it
+    if (sprite instanceof Cutout) return sprite.baseline * window.app.scaleFactor - 0.5
+
+    return sprite.bottom
+  }
+
+
+  /** Whether something dropped here would be out of sight behind the room art */
+  isHidden (item: Item) {
+    if (!this.priorityMap) return false
+
+    const scale = window.app.scaleFactor
+    const { width, cells } = this.priorityMap
+    const cell = Math.floor(item.centerY / scale) * width + Math.floor(item.centerX / scale)
+
+    return cells[cell] * scale > item.bottom
+  }
+
+
+  /** Items on the floor of the room */
+  roomItems () {
+    return this.mgSprites.children.filter(child => child instanceof Item) as Item[]
   }
 
 
@@ -1002,7 +1029,7 @@ export default class Game extends Phaser.State {
     let itemName = action.item
     let removeItem = null
 
-    this.itemGroup.forEach(function (item) {
+    this.roomItems().forEach(function (item) {
       if (itemName == item.name) {
         removeItem = item
       }
@@ -1017,7 +1044,7 @@ export default class Game extends Phaser.State {
       }
     }
 
-    this.itemGroup.remove(removeItem)
+    this.mgSprites.remove(removeItem)
 
     done('remove-' + itemName)
   }
@@ -1035,7 +1062,7 @@ export default class Game extends Phaser.State {
 
     room.alt.active = true;
 
-    let { text, music, items, sprites, blocks, entities, grid, path, doors } = room.alt;
+    let { text, music, items, sprites, blocks, entities, grid, path, priority, doors } = room.alt;
 
     room.text = text || room.text;
     room.music = music || room.music;
@@ -1044,6 +1071,8 @@ export default class Game extends Phaser.State {
     room.blocks = blocks || room.blocks;
     room.entities = entities || room.entities;
     room.grid = grid || room.grid;
+    // null means the alternate art has nothing to hide behind
+    if (priority !== undefined) room.priority = priority;
     room.path = path || room.path;
     room.doors = doors || room.doors;
 
@@ -1389,6 +1418,7 @@ export default class Game extends Phaser.State {
     this.createItems();
     this.createSprites();
     this.createEntities();  
+    this.createCutouts();
 
     // return player sprite to spriteGroup
     this.world.remove(this.player);
@@ -1409,7 +1439,6 @@ export default class Game extends Phaser.State {
     this.debugGroup.removeAll(true)
     this.doorGroup.removeAll(true)
     this.doorDebug.removeAll(true)
-    this.itemGroup.removeAll(true)
     this.bgSprites.removeAll(true)
     this.mgSprites.removeAll(true)
     this.fgSprites.removeAll(true)
@@ -1439,7 +1468,7 @@ export default class Game extends Phaser.State {
 
       const swappedItem = this.inventory.moveItemToInventory(item, slot);
       if (swappedItem) {
-        this.itemGroup.add(swappedItem)
+        this.mgSprites.add(swappedItem)
       }
     } else if (inBounds(item, this.room)) {
       log('item hit room', LOG_LEVEL.DEBUG)
@@ -1452,6 +1481,7 @@ export default class Game extends Phaser.State {
       }, this)
 
       this.mgSprites.forEach(function (sprite) {
+        if (sprite instanceof Item) return
         if (inBounds(item, sprite) && sprite.inputEnabled) { triggers.push(sprite.key + '-' + item.name) }
       }, this)
 
@@ -1470,10 +1500,10 @@ export default class Game extends Phaser.State {
         if (inBounds(item, block) && block.inputEnabled) { triggers.push(block.name + '-' + item.name) }
       }, this)
 
-      // place item under cursor if the location is walkable, and no foreground sprites hit
-      if (!spriteHit && this.pathing.findWay(this.player.position, {x: item.x, y: item.y })) {
+      // place item under cursor if the location is walkable, and not hidden
+      if (!spriteHit && !this.isHidden(item) && this.pathing.findWay(this.player.position, {x: item.x, y: item.y })) {
         log(`placing ${item.name} into room at { ${item.position.x}, ${item.position.y} }`, LOG_LEVEL.INFO)
-        this.itemGroup.addChild(item)
+        this.mgSprites.addChild(item)
       } else {
         this.tossItem(item)
       }
@@ -1489,7 +1519,7 @@ export default class Game extends Phaser.State {
     item.y = this.player.y - 25
 
     log(`tossing ${item.name} into room at { ${item.position.x}, ${item.position.y} }`, LOG_LEVEL.INFO)
-    this.itemGroup.addChild(item)
+    this.mgSprites.addChild(item)
   }
 
 
@@ -1534,14 +1564,14 @@ export default class Game extends Phaser.State {
       log(`${draggedItem.name} placed at { ${item.position.x}, ${item.position.y} } in ${(item.parent as Phaser.Group)?.name ?? 'nothing, an event removed it'}`)
     }, this);
 
-    this.itemGroup.add(item);
+    this.mgSprites.add(item);
   }
 
 
   // Save room's item information
   saveItems () {
     // rebuilt from the floor, so picked up items stay gone and dropped items stay put
-    this.currentRoom.items = this.itemGroup.children.map((item: Item) => ({
+    this.currentRoom.items = this.roomItems().map((item: Item) => ({
       name: item.name,
       x: item.x / window.app.scaleFactor,
       y: item.y / window.app.scaleFactor
@@ -1609,8 +1639,7 @@ export default class Game extends Phaser.State {
     let sprites = [
       ...this.bgSprites.children,
       ...this.mgSprites.children,
-      ...this.fgSprites.children,
-      ...this.itemGroup.children
+      ...this.fgSprites.children
     ]
 
     let sprite: Sprite;

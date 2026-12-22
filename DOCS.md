@@ -25,7 +25,7 @@
 ##### The grid holds all pathing information. It is the interface between the player and the walkable locations array.
 - the grid is processed via the Pathfinding.js library
 - the grid has one cell per art pixel (320x200)
-- grids are drawn with the path editor, at /editor.html on the dev server
+- grids are drawn with the room editor, at /editor.html on the dev server
 - each grid file is run-length encoded: `runs` lists the lengths of alternating walkable and blocked stretches, row by row, starting with walkable (see `src/pathgrid.ts`)
 
 #### 6. Inventory
@@ -33,7 +33,7 @@
 - the inventory group holds a reference to each item sprite stored in the inventory
 - the slotsGroup represents the interactive region of the inventory
 - when items are dragged onto the inventory, the item is checked against the slotsGroup to find which slot of the inventory they hit
-- the item is then transferred from the room's itemGroup, and the inventory's inventory group
+- the item is then transferred from the room's midground group, and the inventory's inventory group
 - if an item already exists at the slot hit, it is placed on the ground, and the new item takes its slot; both items have their groups swapped
 
 #### 7. Items
@@ -42,7 +42,7 @@
 - permanent item meta changes are stored in the roomsJSON object, usually accessed via this.currentRoom.items
 -	for items to be properly handled, they must either be: inventory, or room items
 	1. inventory; belonging to the inventory group and assigned a slot from the slotsGroup
-	2. room; belonging to the itemsGroup, and item meta data stored in <room>.items
+	2. room; belonging to the midground group (mgSprites), and item meta data stored in <room>.items
 
 #### 8. Doors
 ##### Doors are the interface between rooms, and contain all transition information.
@@ -70,5 +70,15 @@
 
 #### 11. Layers
 ##### The UI is divided into Eight layers
-- from back to front: room (background) | background sprites | item sprites | midground sprites (player) | foreground sprites | gui | inventory | held items
+- from back to front: room (background) | background sprites | midground (player, items and cut-outs) | foreground sprites | gui | inventory | held items
 - all sprites are placed into the background sprite layer by default, with alternate layers defined in their rooms.json entry
+- the midground layer is sorted by depth every frame (see `Game.depth`)
+
+#### 12. Priority maps
+##### A priority map marks the parts of a room's art that can hide the player, in place of separate cut-out sprites.
+- one cell per art pixel, holding 0 or a baseline: the row where the object meets the ground
+- on entering a room, one image per baseline is cut out of the room art (`src/Cutout.ts`)
+- anything whose feet are above the baseline is drawn behind it
+- named by the room's `priority` entry in rooms.json; an alternate room shares it unless it sets its own, or `null` for none
+- each file is run-length encoded: `runs` holds pairs of a cell value and how many cells in a row have it (see `src/prioritymap.ts`)
+- maps are drawn with the room editor

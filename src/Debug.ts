@@ -87,9 +87,6 @@ export default class Debugger {
     this.addDebugText(`held items:`);
     this.state.heldItem.forEach(spr => this.addDebugSprite(spr), this)
 
-    this.addDebugText(`room items:`);
-    this.state.itemGroup.forEach(spr => this.addDebugSprite(spr), this)
-
     this.addDebugText(`inventory items:`);
     this.state.inventory.slots.forEach(spr =>
       this.addDebugText(`    item: ${spr.item ? spr.item.name : 'empty'}`), this)

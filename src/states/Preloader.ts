@@ -103,6 +103,10 @@ export default class extends Phaser.State {
 
       if (room.grid)
         this.loadGrid(room)
+
+      for (const priority of [room.priority, room.alt?.priority]) {
+        if (priority) this.load.json(priority, priority)
+      }
     }
   }
 

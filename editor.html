@@ -3,10 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Kyra path editor</title>
+    <title>Kyra room editor</title>
     <link rel="shortcut icon" href="assets/favicon.ico">
     <style>
         * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
         body {
             margin: 0;
             height: 100vh;
@@ -50,6 +51,7 @@
         #cursor { cursor: crosshair; touch-action: none; }
         #message { color: #ffcf66; }
         #warnings { color: #ff8a80; }
+        #regions button { border-left-width: 10px; margin-right: 4px; }
     </style>
 </head>
 
@@ -57,13 +59,22 @@
     <header>
         <label>Room <select id="room"></select></label>
         <span>
+            <button id="pathMode" title="Edit where the player can walk (1)">Path</button>
+            <button id="priorityMode" title="Edit what can hide the player (2)">Priority</button>
+        </span>
+        <span>
             <button id="brushTool" title="Paint with the brush (P)">Brush</button>
             <button id="fillTool" title="Fill the connected area (F)">Flood fill</button>
         </span>
         <span>
-            <button id="block" title="Paint blocked (B)">Block</button>
-            <button id="walk" title="Paint walkable (E). Right-drag paints the opposite of the selected tool">Walkable</button>
+            <button id="block">Block</button>
+            <button id="walk">Walkable</button>
         </span>
+        <span class="priority">
+            <label title="The row where the object meets the ground. 199 is always in front">Baseline <input id="baseline" type="number" min="1" max="199" value="199"></label>
+            <button id="baselineTool" title="Click the room where the object meets the ground (L)">Set from image</button>
+        </span>
+        <span class="priority">Regions <span id="regions"></span></span>
         <label title="[ and ] change the size">Brush <input id="size" type="range" min="1" max="40" value="4"><input id="sizeNumber" type="number" min="1" max="40" value="4"></label>
         <label>Shape <select id="shape"><option value="round">Round</option><option value="square">Square</option></select></label>
         <span>
@@ -84,7 +95,7 @@
         </span>
         <span>
             <button id="save" title="Save (Cmd/Ctrl+S)">Save</button>
-            <button id="saveAs" title="Write the grid to a new file">Save as…</button>
+            <button id="saveAs" title="Write this layer to a new file">Save as…</button>
         </span>
     </header>
     <main>

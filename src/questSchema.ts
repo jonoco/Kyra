@@ -3,12 +3,12 @@
  * starts and looks up the steps its conditions name, so a mistake here stops it;
  * the editor checks before saving.
  */
-import { actionProblem, RawAction } from './actionSchema'
+import { actionProblem } from './actionSchema'
+import type { RawAction } from './actionSchema'
+import { conditionProblem } from './conditions'
+import type { RawCondition } from './conditions'
 
-export interface RawCondition {
-  step: string
-  complete: boolean
-}
+export type { RawCondition }
 
 export interface RawStep {
   step: string
@@ -18,7 +18,7 @@ export interface RawStep {
 }
 
 /** Problems in a quest's steps that would break it in play, worded for the editor */
-export const stepProblems = (steps: RawStep[]): string[] => {
+export const stepProblems = (steps: RawStep[], owner = 'quest'): string[] => {
   const names = steps.map(s => s.step)
 
   return steps.flatMap((step, i) => {
@@ -32,9 +32,8 @@ export const stepProblems = (steps: RawStep[]): string[] => {
     if (!Array.isArray(step.conditions)) found.push(`${where} needs a list of conditions`)
     else {
       for (const condition of step.conditions) {
-        if (typeof condition?.complete !== 'boolean') found.push(`${where}: a condition needs complete to be true or false`)
-        // the game would fail finding the step
-        else if (!names.includes(condition.step)) found.push(`${where}: a condition names step "${condition.step}", which this quest lacks`)
+        const problem = conditionProblem(condition, owner, names)
+        if (problem) found.push(`${where}: ${problem}`)
       }
     }
 

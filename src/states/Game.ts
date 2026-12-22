@@ -30,6 +30,7 @@ import {
 } from '../state/items'
 import { resolveSprite, setAnimationStart, setSpriteMeta } from '../state/sprites'
 import Runtime from './Runtime'
+import { conditionsMet } from '../conditions'
 import { checkAgainst, SaveError } from '../state/save'
 import { readSave, writeSave, slotLabel } from '../state/storage'
 import type { Slot } from '../state/storage'
@@ -288,7 +289,7 @@ export default class Game extends Phaser.State {
     dlog(`${trigger} has triggered`)
     recordEvent(this.gameState, trigger)
 
-    for (let event of this.events.filter(e => e.trigger == trigger)) {
+    for (let event of this.events.filter(e => e.trigger == trigger && conditionsMet(e.conditions, this.gameState))) {
       this.runtime.queue.add(event.actions)
     }
 

@@ -2,6 +2,8 @@
  * The controls for quests: the side panel lists quests and their steps, and the
  * right hand panel edits the selected step
  */
+import { describe, typeOf } from '../conditions'
+import type { RawCondition, StepCondition } from '../conditions'
 import { actionCards } from './actionCards'
 import { layersChanged } from './controls'
 import { element, message } from './dom'
@@ -34,7 +36,15 @@ const keep = (change: () => void) => {
 
 const hooks = { restructure, keep, blocks: allBlocks }
 
-const conditionRow = (index: number, condition: { step: string, complete: boolean }) => {
+const conditionRow = (index: number, raw: RawCondition) => {
+  // the other kinds of condition are not editable here yet
+  if (typeOf(raw) !== 'step') {
+    return create('div', { className: 'row condition' },
+      create('small', {}, describe(raw, selectedQuest().name)),
+      button('×', 'Remove this condition', () => restructure(() => removeCondition(index))))
+  }
+
+  const condition = raw as StepCondition
   const names = selectedQuest().steps.map(s => s.step)
 
   return create('div', { className: 'row condition' },

@@ -299,7 +299,7 @@ export function setEvent (text: string, trigger: string, actions: { type: string
 interface Step {
   step: string
   trigger: string
-  conditions: { step: string, complete: boolean }[]
+  conditions: unknown[]
   actions: { type: string, value?: unknown }[]
 }
 

@@ -4,11 +4,17 @@
  * on the quest's other steps hold, does its actions and counts as complete.
  */
 import { RawAction } from '../actionSchema'
+import { describe, typeOf } from '../conditions'
+import type { RawCondition, StepCondition } from '../conditions'
 import { RawStep, stepProblems } from '../questSchema'
 import { animationProblem } from './events'
 import { registry } from './registry'
 import { state } from './state'
 import { startChange } from './store'
+
+/** A condition on a step of the quest it is written in */
+const ownStep = (condition: RawCondition, quest: string): condition is StepCondition =>
+  typeOf(condition) === 'step' && ((condition as StepCondition).quest ?? quest) === quest
 
 export const selectedQuest = () => state.quests.find(q => q.name === state.selected)
 
@@ -115,9 +121,10 @@ export const addStep = () => change(() => {
 
 export const removeStep = (index: number) => change(() => {
   const { steps } = selectedQuest()
+  const quest = selectedQuest().name
   const [{ step }] = steps.splice(index, 1)
   // the game fails on a condition that names a step it lacks
-  for (const other of steps) other.conditions = other.conditions.filter(c => c.step !== step)
+  for (const other of steps) other.conditions = other.conditions.filter(c => !(ownStep(c, quest) && c.step === step))
   state.step = steps.length ? Math.min(index, steps.length - 1) : null
 })
 
@@ -130,8 +137,9 @@ export const moveStep = (index: number, by: number) => change(() => {
 /** Name a step, and point the conditions of the quest's other steps at it */
 export const renameStep = (name: string) => changeStep(step => {
   const old = step.step
-  for (const other of selectedQuest().steps) {
-    for (const condition of other.conditions) if (condition.step === old) condition.step = name
+  const quest = selectedQuest()
+  for (const other of quest.steps) {
+    for (const condition of other.conditions) if (ownStep(condition, quest.name) && condition.step === old) condition.step = name
   }
   step.step = name
 })
@@ -143,7 +151,7 @@ export const addCondition = () => changeStep(step => {
   step.conditions.push({ step: names.find(n => n !== step.step) ?? step.step, complete: true })
 })
 
-export const setCondition = (index: number, condition: Partial<RawStep['conditions'][number]>) =>
+export const setCondition = (index: number, condition: Partial<StepCondition>) =>
   changeStep(step => { Object.assign(step.conditions[index], condition) })
 
 export const removeCondition = (index: number) => changeStep(step => { step.conditions.splice(index, 1) })

@@ -29,7 +29,7 @@ export type LayerName = 'path' | 'priority'
 export type Kind = 'doors' | 'blocks' | 'sprites' | 'items'
 
 /** What is being edited: one of the painted layers, or a kind of rectangle */
-export type Mode = LayerName | 'doors' | 'blocks' | 'sprites' | 'quests' | 'events'
+export type Mode = LayerName | 'doors' | 'blocks' | 'sprites' | 'animations' | 'quests' | 'events'
 
 export type Tool = 'brush' | 'fill' | 'baseline'
 
@@ -67,6 +67,11 @@ export const state = {
   variant: 0,
   /** each trigger's events as they are in events.json */
   savedEvents: {} as Record<string, string>,
+  /** in animations mode, the animation being edited (`selected` is its sprite) and how far the sheet is zoomed */
+  animation: null as string,
+  sheetZoom: 3,
+  /** each sprite as it is in sprites.json */
+  savedSprites: {} as Record<string, string>,
   /** in sprites mode, the animation shown for a sprite (by name) instead of the one the game starts with */
   preview: {} as Record<string, string>,
   /** the game's sprite definitions, for checking the animations events use, and for placing them */
@@ -98,7 +103,7 @@ export const isLayerMode = () => state.mode === 'path' || state.mode === 'priori
 
 /** Which history undo goes through: quests and events are edited along with blocks */
 export const historyKind = (): Kind =>
-  kind() ?? (state.mode === 'quests' || state.mode === 'events' ? 'blocks' : state.mode === 'sprites' ? 'sprites' : null)
+  kind() ?? (state.mode === 'quests' || state.mode === 'events' || state.mode === 'animations' ? 'blocks' : state.mode === 'sprites' ? 'sprites' : null)
 
 /** The layer on show; doors are placed over the path grid */
 export const layerName = (): LayerName => state.mode === 'priority' ? 'priority' : 'path'

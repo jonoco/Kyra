@@ -28,7 +28,11 @@ const listButton = (text: string, key: string, title = '') => {
 }
 
 // art arrives after the first draw
-setOnArt(() => { if (state.mode === 'sprites' && state.room) drawCursor() })
+setOnArt(() => {
+  if (state.mode === 'sprites' && state.room) drawCursor()
+  // the frames of a sheet are known once it has loaded
+  else if (state.mode === 'animations') layersChanged()
+})
 
 // the animation loop: sprites that move are drawn again as time passes
 let frame = 0

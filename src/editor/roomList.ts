@@ -4,6 +4,7 @@
 import { element, report } from './dom'
 import { markEventsSaved } from './events'
 import { markQuestsSaved } from './quests'
+import { markSpritesSaved } from './animations'
 import { loadRoom } from './files'
 import { readRooms } from './rooms'
 import { layersDirty, state } from './state'
@@ -20,6 +21,7 @@ export const listRooms = async () => {
   state.saved = { doors: asSaved(lists.doors), blocks: asSaved(lists.blocks), sprites: asSaved(lists.sprites), items: asSaved(lists.items) }
   markEventsSaved()
   markQuestsSaved()
+  markSpritesSaved()
   state.history = {
     doors: { past: [], future: [] }, blocks: { past: [], future: [] },
     sprites: { past: [], future: [] }, items: { past: [], future: [] }

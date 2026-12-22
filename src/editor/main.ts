@@ -142,6 +142,7 @@ document.addEventListener('keydown', event => {
     else if (key === '5') setMode('quests')
     else if (key === '6') setMode('events')
     else if (key === '7') setMode('sprites')
+    else if (key === '8') setMode('animations')
     else if (key.startsWith('arrow') && state.mode === 'sprites' && !(event.target instanceof HTMLSelectElement)) {
       const step = event.shiftKey ? 10 : 1
       const by = { arrowleft: [-step, 0], arrowright: [step, 0], arrowup: [0, -step], arrowdown: [0, step] }[key]

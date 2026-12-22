@@ -10,6 +10,8 @@ import { allEventWarnings, dirtyEvents } from './events'
 import { dirtyQuests, questWarnings, selectQuest } from './quests'
 import { listEvents } from './eventBrowser'
 import { listPlaced } from './spritePanel'
+import { listAnimations } from './animationPanel'
+import { animatable, animationWarnings, dirtySprites } from './animations'
 import { placedWarnings } from './sprites'
 import { listQuests } from './questPanel'
 import { element } from './dom'
@@ -49,6 +51,8 @@ const describeFiles = () => {
     text = `${editing === 'doors' ? 'Doors' : 'Blocks'} in rooms.json${unsaved(dirtyKeys(editing))}`
   } else if (state.mode === 'sprites') {
     text = `Sprites and items in rooms.json${unsaved([...new Set([...dirtyKeys('sprites'), ...dirtyKeys('items')])])}`
+  } else if (state.mode === 'animations') {
+    text = `Sprites in sprites.json${unsaved(dirtySprites())}`
   } else if (state.mode === 'quests') {
     text = `Quests in quests.json${unsaved(dirtyQuests())}`
   } else if (state.mode === 'events') {
@@ -75,14 +79,14 @@ const describeFiles = () => {
 
 /** Whether leaving or reloading would lose door, block or event edits */
 export const regionsDirty = () =>
-  dirtyKeys('doors').length > 0 || dirtyKeys('blocks').length > 0 || dirtyKeys('sprites').length > 0 || dirtyKeys('items').length > 0 || dirtyEvents().length > 0 || dirtyQuests().length > 0
+  dirtySprites().length > 0 || dirtyKeys('doors').length > 0 || dirtyKeys('blocks').length > 0 || dirtyKeys('sprites').length > 0 || dirtyKeys('items').length > 0 || dirtyEvents().length > 0 || dirtyQuests().length > 0
 
 /** Refresh everything that depends on what has been edited */
 export const layersChanged = () => {
   drawOverlay()
   drawCursor()
 
-  element('warnings').textContent = ({ blocks: blockWarnings, quests: questWarnings, events: allEventWarnings, sprites: placedWarnings }[state.mode] ?? doorWarnings)().join(' ')
+  element('warnings').textContent = ({ blocks: blockWarnings, quests: questWarnings, events: allEventWarnings, sprites: placedWarnings, animations: animationWarnings }[state.mode] ?? doorWarnings)().join(' ')
 
   listRegions()
   listDoors()
@@ -90,6 +94,7 @@ export const layersChanged = () => {
   listQuests()
   listEvents()
   listPlaced()
+  listAnimations()
 
   document.title = `${layersDirty() || regionsDirty() ? '• ' : ''}Kyra room editor`
   element('file').textContent = describeFiles()
@@ -135,7 +140,7 @@ export const setBaseline = (next: number) => {
 
 export const setMode = (next: Mode) => {
   // the right hand panel takes room from the view
-  const hasPanel = (mode: Mode) => mode === 'blocks' || mode === 'quests' || mode === 'events'
+  const hasPanel = (mode: Mode) => mode === 'blocks' || mode === 'quests' || mode === 'events' || mode === 'animations'
   const resized = hasPanel(state.mode) !== hasPanel(next)
   state.mode = next
   state.picking = null
@@ -153,6 +158,9 @@ export const setMode = (next: Mode) => {
   show('.doors', isDoors)
   show('.blocks', next === 'blocks')
   show('.sprites', next === 'sprites')
+  show('.animations', next === 'animations')
+  show('#sheet', next === 'animations')
+  show('#stage', next !== 'animations')
   element('saveAs').hidden = !isLayerMode()
   state.selected = null
   state.step = null
@@ -160,6 +168,10 @@ export const setMode = (next: Mode) => {
   state.drawing = null
   if (next === 'quests') selectQuest(state.quests[0]?.name)
   if (next === 'events') state.selected = state.events[0]?.trigger ?? null
+  if (next === 'animations') {
+    state.selected = animatable().includes(state.selected) ? state.selected : animatable()[0] ?? null
+    state.animation = null
+  }
   // doors have points outside the room
   setMargin(isDoors ? MARGIN : 0)
   if (resized) fitZoom()

@@ -6,6 +6,7 @@ import { createPriorityMap, decodePriorityMap } from '../prioritymap'
 import { layersChanged } from './controls'
 import { message } from './dom'
 import { dirtyEvents, eventsFor, markEventsSaved } from './events'
+import { spriteChanges, spritesSaved } from './animations'
 import { questChanges, questsSaved } from './quests'
 import type { Layer } from './paint'
 import type { Room } from './rooms'
@@ -123,6 +124,18 @@ const saveEventsOnly = async () => {
   message(written.length ? `Saved ${written.join(' and ')}.` : 'Nothing to save.')
 }
 
+/** Write the sprites whose animations changed */
+const saveSpriteDefs = async () => {
+  const changes = spriteChanges()
+  if (changes.length) {
+    await post('__editor/spritedefs', { changes })
+    spritesSaved(changes)
+  }
+
+  layersChanged()
+  message(changes.length ? `Saved ${changes.map(c => c.name).join(', ')} to sprites.json.` : 'Nothing to save.')
+}
+
 /** Sprites and items are saved together */
 const savePlaced = async () => {
   const written = [...await saveRooms('sprites'), ...await saveRooms('items')]
@@ -143,6 +156,7 @@ const saveLists = async (which: Kind) => {
 export const save = async (path?: string) => {
   if (kind()) return saveLists(kind())
   if (state.mode === 'sprites') return savePlaced()
+  if (state.mode === 'animations') return saveSpriteDefs()
   if (state.mode === 'quests') return saveQuests()
   if (state.mode === 'events') return saveEventsOnly()
 

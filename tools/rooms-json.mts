@@ -438,3 +438,67 @@ export function removeQuest (text: string, name: string): string {
     ? text.slice(0, endOfValue(text, starts[index - 1])) + text.slice(end)
     : text.slice(0, starts[0]) + text.slice(starts[1])
 }
+
+/**
+ * A sprite as sprites.json lays it out by hand: tabs, objects over several
+ * lines, and a list of names on a line (wrapped if long)
+ */
+const formatSprite = (value: unknown, indent: string, newline: string): string => {
+  if (Array.isArray(value)) {
+    if (!value.length) return '[]'
+    if (value.every(v => typeof v !== 'object' || v === null)) {
+      const names = value.map(v => JSON.stringify(v))
+      const line = `[ ${names.join(', ')} ]`
+      if (line.length <= 90) return line
+      // several to a line
+      const rows: string[] = []
+      for (let i = 0; i < names.length; i += 6) rows.push(names.slice(i, i + 6).join(', '))
+      return `[${newline}${rows.map(r => `${indent}\t${r}`).join(`,${newline}`)}${newline}${indent}]`
+    }
+    return `[${newline}${value.map(v => `${indent}\t${formatSprite(v, indent + '\t', newline)}`).join(`,${newline}`)}${newline}${indent}]`
+  }
+  if (typeof value !== 'object' || value === null) return JSON.stringify(value)
+
+  const entries = Object.entries(value).filter(([, v]) => v !== undefined)
+  if (!entries.length) return '{}'
+  // a small object of plain values stays on a line, as `"action": { "click": true }` is written
+  const plain = entries.every(([, v]) => typeof v !== 'object' || v === null)
+  const short = `{ ${entries.map(([key, v]) => `${JSON.stringify(key)}: ${JSON.stringify(v)}`).join(', ')} }`
+  if (plain && short.length <= 70) return short
+  const lines = entries.map(([key, v]) => `${indent}\t${JSON.stringify(key)}: ${formatSprite(v, indent + '\t', newline)}`)
+  return `{${newline}${lines.join(`,${newline}`)}${newline}${indent}}`
+}
+
+/**
+ * Replace, add or remove a sprite in sprites.json, by name. A new sprite goes
+ * last; the others are left as they are.
+ *
+ * @param text contents of sprites.json
+ * @param sprite the sprite as it is to be, or null to remove it
+ * @returns the new contents
+ */
+export function setSpriteDef (text: string, name: string, sprite: { name: string, [key: string]: unknown } | null): string {
+  const data = JSON.parse(text)
+  const index = data.sprites.findIndex((s: { name: string }) => s.name === name)
+  const list = properties(text, skipSpace(text, 0)).get('sprites')
+  const starts = elements(text, list.valueStart)
+  const newline = text.includes('\r\n') ? '\r\n' : '\n'
+  const indent = starts.length ? text.slice(text.lastIndexOf('\n', starts[0]) + 1, starts[0]) : '\t\t'
+
+  if (sprite === null) {
+    if (index < 0) return text
+    const end = endOfValue(text, starts[index])
+    if (starts.length === 1) return text.slice(0, list.valueStart) + '[]' + text.slice(list.valueEnd)
+    // the comma on whichever side there is another sprite
+    return index
+      ? text.slice(0, endOfValue(text, starts[index - 1])) + text.slice(end)
+      : text.slice(0, starts[0]) + text.slice(starts[1])
+  }
+
+  const written = formatSprite(sprite, indent, newline)
+  if (index >= 0) return text.slice(0, starts[index]) + written + text.slice(endOfValue(text, starts[index]))
+  if (!starts.length) return text.slice(0, list.valueStart) + `[${newline}${indent}${written}${newline}${indent.slice(1)}]` + text.slice(list.valueEnd)
+
+  const end = endOfValue(text, starts[starts.length - 1])
+  return text.slice(0, end) + `,${newline}${indent}${written}` + text.slice(end)
+}

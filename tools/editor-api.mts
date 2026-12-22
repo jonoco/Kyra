@@ -6,10 +6,12 @@ import { actionProblem, RawAction } from '../src/actionSchema'
 import { stepProblems, RawStep } from '../src/questSchema'
 import { conditionsProblem } from '../src/conditions'
 import itemNames from '../src/items'
+import { spriteProblems } from '../src/spriteSchema'
+import type { RawSprite } from '../src/spriteSchema'
 import type { RawCondition, StepCondition } from '../src/conditions'
 import { createGrid, decodeGrid, encodeGrid } from '../src/pathgrid'
 import { decodePriorityMap } from '../src/prioritymap'
-import { addQuest, addRoom, Block, Door, Placed, setBlocks, setDoors, setEvents, setItems, setSprites, removeQuest, renameQuest, setPriority, setSteps } from './rooms-json.mts'
+import { addQuest, addRoom, Block, Door, Placed, setBlocks, setDoors, setEvents, setItems, setSpriteDef, setSprites, removeQuest, renameQuest, setPriority, setSteps } from './rooms-json.mts'
 
 /** An error to send back, rather than a fault in the server */
 class Refusal extends Error {
@@ -30,6 +32,7 @@ class Refusal extends Error {
  * POST /__editor/doors        {changes: [{room, alternate, doors}]}
  * POST /__editor/blocks       {changes: [{room, alternate, blocks}]}
  * POST /__editor/sprites      {changes: [{room, alternate, sprites}]}: the sprites placed in a room
+ * POST /__editor/spritedefs   {changes: [{name, sprite}]}: replace a sprite's entry in sprites.json (or add it); sprite null removes it
  * POST /__editor/items        {changes: [{room, alternate, items}]}: the items on a room's floor
  * POST /__editor/events       {changes: [{trigger, events: [{conditions?, actions}]}]}, events null to remove
  * POST /__editor/quests       {changes: [{quest, steps, from?}]}: replace a quest's steps, or add the
@@ -215,6 +218,36 @@ export default function editorApi (): Plugin {
         await writeFile(roomsFile, text)
       }
 
+      const saveSpriteDefs = async (req: IncomingMessage) => {
+        const { changes } = await readJson(req)
+        const file = join(json, 'sprites.json')
+        let text = await readFile(file, 'utf8')
+
+        for (const { name, sprite } of changes) {
+          if (typeof name !== 'string' || !name) throw new Refusal('a sprite needs a name')
+          if (sprite !== null) {
+            if (sprite?.name !== name && JSON.parse(text).sprites.some((s: RawSprite) => s.name === sprite?.name))
+              throw new Refusal(`there is already a sprite "${sprite?.name}"`)
+
+            // the atlas, to check that the frames named are in it
+            let frames: string[] | undefined
+            if (sprite?.json) {
+              try {
+                const atlas = JSON.parse(await readFile(join(server.config.publicDir, sprite.json), 'utf8'))
+                frames = (Array.isArray(atlas.frames) ? atlas.frames.map((f: { filename: string }) => f.filename) : Object.keys(atlas.frames))
+              } catch {
+                throw new Refusal(`sprite ${sprite.name}: could not read its atlas ${sprite.json}`)
+              }
+            }
+            const [problem] = spriteProblems(sprite as RawSprite, frames)
+            if (problem) throw new Refusal(problem)
+          }
+          text = setSpriteDef(text, name, sprite)
+        }
+
+        await writeFile(file, text)
+      }
+
       const saveEvents = async (req: IncomingMessage) => {
         const { changes } = await readJson(req)
         const file = join(json, 'events.json')
@@ -344,6 +377,7 @@ export default function editorApi (): Plugin {
       route('/__editor/blocks', saveBlocks)
       route('/__editor/sprites', saveSprites)
       route('/__editor/items', saveItems)
+      route('/__editor/spritedefs', saveSpriteDefs)
       route('/__editor/events', saveEvents)
       route('/__editor/quests', saveQuests)
       route('/__save-grid', saveLayer)

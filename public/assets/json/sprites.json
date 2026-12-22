@@ -139,18 +139,16 @@
 				"talk-hunch-hand-up": {
 					"name": "talk-hunch-hand-up",
 					"frames": [
-						"hunch-hand-up-5", "hunch-hand-up-4", "hunch-hand-up-3", 
-						"hunch-hand-up-2", "hunch-hand-up-1", "hunch-hand-up-3",
-					  "hunch-hand-up-4", "hunch-hand-up-2" ],
+						"hunch-hand-up-5", "hunch-hand-up-4", "hunch-hand-up-3", "hunch-hand-up-2", "hunch-hand-up-1", "hunch-hand-up-3",
+						"hunch-hand-up-4", "hunch-hand-up-2"
+					],
 					"speed": 8,
 					"loop": true,
 					"start": false
 				},
 				"talk-hunch-hand-down": {
 					"name": "talk-hunch-hand-down",
-					"frames": [
-						"hunch-4", "hunch-3", "hunch-2", "hunch-1", 
-						"hunch-3", "hunch-4", "hunch-2", "hunch-1" ],
+					"frames": [ "hunch-4", "hunch-3", "hunch-2", "hunch-1", "hunch-3", "hunch-4", "hunch-2", "hunch-1" ],
 					"speed": 8,
 					"loop": true,
 					"start": false
@@ -158,8 +156,7 @@
 				"talk-hunch-point": {
 					"name": "talk-hunch-point",
 					"frames": [
-						"hunch-point-1", "hunch-point-2", "hunch-point-3",
-						"hunch-point-2", "hunch-point-3", "hunch-point-2"
+						"hunch-point-1", "hunch-point-2", "hunch-point-3", "hunch-point-2", "hunch-point-3", "hunch-point-2"
 					],
 					"speed": 8,
 					"loop": true,
@@ -168,8 +165,7 @@
 				"talk-hunch-turn": {
 					"name": "talk-hunch-turn",
 					"frames": [
-						"hunch-turn-1", "hunch-turn-2", "hunch-turn-3",
-						"hunch-turn-4", "hunch-turn-3", "hunch-turn-1",
+						"hunch-turn-1", "hunch-turn-2", "hunch-turn-3", "hunch-turn-4", "hunch-turn-3", "hunch-turn-1",
 						"hunch-turn-3", "hunch-turn-2"
 					],
 					"speed": 8,
@@ -179,8 +175,7 @@
 				"talk-turn": {
 					"name": "talk-turn",
 					"frames": [
-						"hand-low-1", "hand-low-2", "hand-low-3",
-						"hand-low-4", "hand-low-5", "hand-low-3",
+						"hand-low-1", "hand-low-2", "hand-low-3", "hand-low-4", "hand-low-5", "hand-low-3",
 						"hand-low-2", "hand-low-3", "hand-low-5"
 					],
 					"speed": 8,
@@ -189,34 +184,28 @@
 				},
 				"hunch-lower-hand": {
 					"name": "hunch-lower-hand",
-					"frames": [
-						"hunch-hand-up-2", "hunch-hand-raised", "hunch-3" ],
-					"speed": 8,
+					"frames": [ "hunch-hand-up-2", "hunch-hand-up-1", "hunch-hand-raised", "hunch-3" ],
+					"speed": 6,
 					"loop": false,
 					"start": false
 				},
 				"hunch-raise-hand": {
-					"name": "hunch-lower-hand",
-					"frames": [
-						"hunch-3", "hunch-hand-raised", "hunch-hand-up-2" ],
+					"name": "hunch-raise-hand",
+					"frames": [ "hunch-3", "hunch-hand-raised", "hunch-hand-up-2" ],
 					"speed": 8,
 					"loop": false,
 					"start": false
 				},
 				"hunching-rise": {
 					"name": "hunching-rise",
-					"frames": [
-						"hunch-turn-1", "hunching-2", "hunching-1", "hand-low-5" 
-					],
+					"frames": [ "hunch-turn-1", "hunching-2", "hunching-1", "hand-low-5" ],
 					"speed": 8,
 					"loop": false,
 					"start": false
 				},
 				"hunching-lower": {
 					"name": "hunching-lower",
-					"frames": [
-						"hand-low-5", "hunching-1", "hunching-2", "hunch-turn-1"
-					],
+					"frames": [ "hand-low-5", "hunching-1", "hunching-2", "hunch-turn-1" ],
 					"speed": 8,
 					"loop": false,
 					"start": false
@@ -224,10 +213,8 @@
 				"hunch-scratch-head": {
 					"name": "hunch-scratch-head",
 					"frames": [
-						"hunch-3", "hunch-hand-raised", "hunch-hand-up-1", 
-						"hunch-hand-up-2", "hunch-hand-up-5", "hunch-hand-up-1",
-						"hunch-hand-up-2", "hunch-hand-up-5", "hunch-hand-raised", 
-						"hunch-3"
+						"hunch-3", "hunch-hand-raised", "hunch-hand-up-1", "hunch-hand-up-2", "hunch-hand-up-5", "hunch-hand-up-1",
+						"hunch-hand-up-2", "hunch-hand-up-5", "hunch-hand-raised", "hunch-3"
 					],
 					"speed": 8,
 					"loop": false,
@@ -235,19 +222,14 @@
 				},
 				"walk": {
 					"name": "walk",
-					"frames": [
-						"walk-8", "walk-7", "walk-6", "walk-5",
-						"walk-4", "walk-3", "walk-2", "walk-1"
-					],
+					"frames": [ "walk-8", "walk-7", "walk-6", "walk-5", "walk-4", "walk-3", "walk-2", "walk-1" ],
 					"speed": 8,
 					"loop": true,
 					"start": false
 				},
 				"stand-idle": {
 					"name": "stand-idle",
-					"frames": [
-						"stand-1"
-					],
+					"frames": [ "stand-1" ],
 					"speed": 8,
 					"loop": false,
 					"start": false

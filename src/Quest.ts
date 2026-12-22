@@ -1,6 +1,7 @@
 import { Action, parseActions, StepCompletionAction } from './Action'
 import { DebugLevel } from './Debug'
 import { Event, parseEvents } from './Event'
+import { GameState, isStepComplete } from './state/GameState'
 import { dlog, log, LOG_LEVEL } from './utils'
 
 export class Condition {
@@ -19,7 +20,6 @@ export class QuestStep {
     trigger: string
     conditions: Condition[]
     actions: Action[]
-    complete: boolean = false
 
     constructor(
         step: string, 
@@ -45,27 +45,26 @@ export class Quest {
     }
 
     /**
-     * Try to update quest with given trigger
+     * The actions a trigger sets off in this quest, given how far the game has got
      */
-    updateQuest(trigger: string): Action[] {
+    updateQuest(trigger: string, state: GameState): Action[] {
         let actions: Action[] = []
 
         // iter through steps and see if trigger is interesting 
         // & conditions are met
         for (let step of this.steps) {
-            if (step.trigger == trigger && this.areConditionsMet(step)) {
+            if (step.trigger == trigger && this.areConditionsMet(step, state)) {
                 actions.push(...step.actions)
-                actions.push(StepCompletionAction.of('stepCompletion', { step }))
+                actions.push(StepCompletionAction.of('stepCompletion', { quest: this.name, step: step.step }))
             }
         }
 
         return actions
     }
 
-    areConditionsMet(step: QuestStep): boolean {
+    areConditionsMet(step: QuestStep, state: GameState): boolean {
         for (let condition of step.conditions) {
-            let conditionStep = this.steps.find(s => s.step == condition.step)
-            if (conditionStep.complete != condition.complete)
+            if (isStepComplete(state, this.name, condition.step) != condition.complete)
                 return false
         }
         log(`conditions met for quest ${this.name}, step ${step.step}, queuing ${step.actions.length} actions`, LOG_LEVEL.INFO);

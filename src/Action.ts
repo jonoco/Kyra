@@ -1,5 +1,3 @@
-import { QuestStep } from "./Quest";
-
 export enum ActionType {
     addItem,
     altRoom,
@@ -312,14 +310,17 @@ export class SignalAction extends Action {
 }
 
 export class StepCompletionAction extends Action {
-    step: QuestStep;
+    /** the quest and the step in it, by name, to find them in the game state */
+    quest: string;
+    step: string;
 
     constructor(
         type: string, 
-        { step }: 
-        { step: QuestStep }
+        { quest, step }: 
+        { quest: string, step: string }
     ) {
         super(type);
+        this.quest = quest;
         this.step = step;
     }
 }

@@ -20,6 +20,7 @@ import {
 } from '../Action'
 import { Event, parseEvents } from '../Event'
 import { parseQuests, Quest } from '../Quest'
+import { completeStep, createGameState, GameState, recordEvent } from '../state/GameState'
 import ActionQueue from '../ActionQueue'
 import { onDebug, enterRoom } from '../signals'
 import Sprite from '../Sprite';
@@ -75,6 +76,9 @@ export default class Game extends Phaser.State {
   priorityMap: PriorityMap | null;
   player: Phaser.Sprite;
   playMusic: boolean;
+  /** what has happened so far, which is what a save would hold */
+  gameState: GameState;
+  /** the quests as the game's files define them; how far each has got is in gameState */
   quests: Quest[];
   room: Room;
   roomsData: RoomData[];
@@ -145,6 +149,7 @@ export default class Game extends Phaser.State {
   create() {
     this.events = parseEvents(this.cache.getJSON('events').events)
     this.quests = parseQuests(this.cache.getJSON('quests').quests)
+    this.gameState = createGameState()
 
     this.roomsData = this.cache.getJSON('rooms')['rooms'];
     this.spritesJSON = this.cache.getJSON('sprites')['sprites'];
@@ -258,13 +263,14 @@ export default class Game extends Phaser.State {
    */
   queueTriggered (trigger: string) {
     dlog(`${trigger} has triggered`)
+    recordEvent(this.gameState, trigger)
 
     for (let event of this.events.filter(e => e.trigger == trigger)) {
       this.queue.add(event.actions)
     }
 
     for (let quest of this.quests) {
-      this.queue.add(quest.updateQuest(trigger))
+      this.queue.add(quest.updateQuest(trigger, this.gameState))
     }
   }
 
@@ -324,14 +330,12 @@ export default class Game extends Phaser.State {
   // Events
 
   completeStep (action: StepCompletionAction, done: Done) {
-    log(`completing step ${action.step.step}`, LOG_LEVEL.DEBUG)
+    log(`completing step ${action.step} of quest ${action.quest}`, LOG_LEVEL.DEBUG)
 
-    if (action.step.complete)
+    if (!completeStep(this.gameState, action.quest, action.step))
       log(`quest step already complete`, LOG_LEVEL.WARN)
 
-    action.step.complete = true
-
-    done(`step-${action.step.step}`)
+    done(`step-${action.step}`)
   }
 
   /**

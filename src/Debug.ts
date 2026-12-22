@@ -61,6 +61,9 @@ export default class Debugger {
     this.addDebugText(`Room: ${this.state.currentRoom.name}`);
     this.addDebugText(`Input enabled: ${this.state.input.enabled ? 'input on' : 'input off'}`)
     this.addDebugText(`Events queue length : ${this.state.queue.length}`);
+    const { events, completedSteps } = this.state.gameState
+    this.addDebugText(`Events raised: ${Object.entries(events).map(([trigger, n]) => `${trigger} x${n}`).join(', ') || 'none'}`);
+    this.addDebugText(`Quest steps complete: ${completedSteps.join(', ') || 'none'}`);
     this.addDebugText(`Player position: ${this.state.player.x}, ${this.state.player.y}\
     [${Math.floor(this.state.player.x/window.app.scaleFactor)}, ${Math.floor(this.state.player.y/window.app.scaleFactor)}]`);
     

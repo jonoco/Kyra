@@ -52,6 +52,41 @@ export const paintLine = (grid: PathGrid, from: Cell, to: Cell, brush: Cell[], v
   return changed
 }
 
+/**
+ * Fill the area of like cells around a starting cell. Spreads up, down, left and
+ * right only, so it does not leak through diagonal outlines.
+ *
+ * @returns true if any cell changed
+ */
+export const floodFill = (grid: PathGrid, start: Cell, value: 0 | 1) => {
+  const { width, height, cells } = grid
+  if (start.x < 0 || start.y < 0 || start.x >= width || start.y >= height) return false
+
+  const first = start.y * width + start.x
+  if (cells[first] === value) return false
+
+  const target = cells[first]
+  const queue = [first]
+  cells[first] = value
+
+  const visit = (index: number) => {
+    if (cells[index] !== target) return
+    cells[index] = value
+    queue.push(index)
+  }
+
+  while (queue.length) {
+    const index = queue.pop()
+    const x = index % width
+    if (x > 0) visit(index - 1)
+    if (x < width - 1) visit(index + 1)
+    if (index >= width) visit(index - width)
+    if (index < width * (height - 1)) visit(index + width)
+  }
+
+  return true
+}
+
 /** Undo and redo over whole-grid snapshots, which are small enough to keep */
 export class History {
   private past: Uint8Array[] = []

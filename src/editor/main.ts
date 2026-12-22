@@ -2,7 +2,7 @@
  * Path grid editor, served by the dev server at /editor.html
  */
 import { createGrid, decodeGrid, encodeGrid, PathGrid } from '../pathgrid'
-import { brushCells, BrushShape, Cell, History, paintLine } from './paint'
+import { brushCells, BrushShape, Cell, floodFill, History, paintLine } from './paint'
 
 const WIDTH = 320
 const HEIGHT = 200
@@ -37,6 +37,7 @@ let history = new History()
 let saved = ''
 let zoom = 4
 let value: 0 | 1 = 1
+let tool: 'brush' | 'fill' = 'brush'
 let size = 4
 let brush = brushCells(size, 'round')
 let hover: Cell = null
@@ -92,7 +93,7 @@ const drawCursor = () => {
 
   if (hover) {
     context.fillStyle = 'rgba(255, 255, 255, .35)'
-    for (const offset of brush) {
+    for (const offset of tool === 'fill' ? [{ x: 0, y: 0 }] : brush) {
       context.fillRect((hover.x + offset.x) * zoom, (hover.y + offset.y) * zoom, zoom, zoom)
     }
   }
@@ -117,7 +118,7 @@ const gridChanged = () => {
 }
 
 const setZoom = (next: number, anchor?: { x: number, y: number }) => {
-  next = Math.min(Math.max(Math.round(next), 1), 24)
+  next = Math.min(Math.max(next, 1), 24)
 
   // keep the art under the anchor still while zooming
   const before = stage.getBoundingClientRect()
@@ -128,7 +129,7 @@ const setZoom = (next: number, anchor?: { x: number, y: number }) => {
   stage.style.height = `${HEIGHT * zoom}px`
   cursor.width = WIDTH * zoom
   cursor.height = HEIGHT * zoom
-  element('zoom').textContent = `${zoom}×`
+  element('zoom').textContent = `${Number(zoom.toFixed(2))}×`
 
   if (at) {
     const after = stage.getBoundingClientRect()
@@ -139,8 +140,28 @@ const setZoom = (next: number, anchor?: { x: number, y: number }) => {
   drawCursor()
 }
 
+/** Zoom in or out to the next whole number, where art pixels are all one size */
+const zoomStep = (direction: number, anchor?: { x: number, y: number }) =>
+  setZoom(direction > 0 ? Math.floor(zoom) + 1 : Math.ceil(zoom) - 1, anchor)
+
+/** The largest zoom that shows the whole room */
+const fitZoom = () => {
+  const style = getComputedStyle(main)
+  const width = main.offsetWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+  const height = main.offsetHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)
+  setZoom(Math.min(width / WIDTH, height / HEIGHT))
+  main.scrollTo(0, 0)
+}
+
 
 // Brush and tool settings
+
+const setTool = (next: typeof tool) => {
+  tool = next
+  element('brushTool').setAttribute('aria-pressed', String(tool === 'brush'))
+  element('fillTool').setAttribute('aria-pressed', String(tool === 'fill'))
+  drawCursor()
+}
 
 const setSize = (next: number) => {
   size = Math.min(Math.max(Math.round(next) || 1, 1), 40)
@@ -260,6 +281,16 @@ cursor.addEventListener('pointerdown', event => {
 
   const cell = cellAt(event)
   const paint = event.button === 2 ? (value ? 0 : 1) : value
+
+  if (tool === 'fill') {
+    const before = grid.cells.slice()
+    if (floodFill(grid, cell, paint)) {
+      history.push(before)
+      gridChanged()
+    }
+    return
+  }
+
   stroke = { last: cell, value: paint, before: grid.cells.slice(), changed: false }
   stroke.changed = paintLine(grid, cell, cell, brush, paint)
   drawOverlay()
@@ -306,7 +337,7 @@ main.addEventListener('wheel', event => {
   if (!event.ctrlKey && !event.metaKey) return
 
   event.preventDefault()
-  setZoom(zoom - Math.sign(event.deltaY), { x: event.clientX, y: event.clientY })
+  zoomStep(-Math.sign(event.deltaY), { x: event.clientX, y: event.clientY })
 }, { passive: false })
 
 document.addEventListener('keydown', event => {
@@ -324,8 +355,11 @@ document.addEventListener('keydown', event => {
     else if (key === 'e') setValue(0)
     else if (key === '[') setSize(size - 1)
     else if (key === ']') setSize(size + 1)
-    else if (key === '-') setZoom(zoom - 1)
-    else if (key === '=' || key === '+') setZoom(zoom + 1)
+    else if (key === 'p') setTool('brush')
+    else if (key === 'f') setTool('fill')
+    else if (key === '-') zoomStep(-1)
+    else if (key === '=' || key === '+') zoomStep(1)
+    else if (key === '0') fitZoom()
     else if (key === ' ') spaceHeld = true
     else return
   }
@@ -348,8 +382,11 @@ element('block').addEventListener('click', () => setValue(1))
 element('walk').addEventListener('click', () => setValue(0))
 element('undo').addEventListener('click', undo)
 element('redo').addEventListener('click', redo)
-element('zoomIn').addEventListener('click', () => setZoom(zoom + 1))
-element('zoomOut').addEventListener('click', () => setZoom(zoom - 1))
+element('zoomIn').addEventListener('click', () => zoomStep(1))
+element('zoomOut').addEventListener('click', () => zoomStep(-1))
+element('fit').addEventListener('click', fitZoom)
+element('brushTool').addEventListener('click', () => setTool('brush'))
+element('fillTool').addEventListener('click', () => setTool('fill'))
 element('clear').addEventListener('click', () => edit(() => grid.cells.fill(0)))
 element('fill').addEventListener('click', () => edit(() => grid.cells.fill(1)))
 element('save').addEventListener('click', () => report(save()))
@@ -394,7 +431,8 @@ const start = async () => {
 
   setValue(1)
   setSize(size)
-  setZoom(Math.floor(Math.min((main.clientWidth - 32) / WIDTH, (main.clientHeight - 32) / HEIGHT)))
+  setTool(tool)
+  fitZoom()
   await loadRoom(rooms[roomSelect.selectedIndex])
 }
 

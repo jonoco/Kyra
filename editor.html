@@ -57,6 +57,10 @@
     <header>
         <label>Room <select id="room"></select></label>
         <span>
+            <button id="brushTool" title="Paint with the brush (P)">Brush</button>
+            <button id="fillTool" title="Fill the connected area (F)">Flood fill</button>
+        </span>
+        <span>
             <button id="block" title="Paint blocked (B)">Block</button>
             <button id="walk" title="Paint walkable (E). Right-drag paints the opposite of the selected tool">Walkable</button>
         </span>
@@ -70,6 +74,7 @@
             <button id="zoomOut" title="Zoom out (-)">−</button>
             <span id="zoom"></span>
             <button id="zoomIn" title="Zoom in (=)">+</button>
+            <button id="fit" title="Fit the room to the window (0)">Fit</button>
         </span>
         <label>Overlay <input id="opacity" type="range" min="0" max="100" value="50"></label>
         <label><input id="guides" type="checkbox" checked> Doors and click areas</label>

@@ -10,29 +10,31 @@ export const roomSelect = element<HTMLSelectElement>('room')
 
 /** Read rooms.json and offer its rooms */
 export const listRooms = async () => {
-  const { rooms, doors } = await readRooms()
-  state.rooms = rooms
-  state.doors = doors
-  state.savedDoors = Object.fromEntries(Object.entries(doors).map(([key, list]) => [key, JSON.stringify(list)]))
-  state.doorHistory = { past: [], future: [] }
+  const { rooms, lists, events, quests } = await readRooms()
+  const asSaved = (list: Record<string, any[]>) =>
+    Object.fromEntries(Object.entries(list).map(([key, value]) => [key, JSON.stringify(value)]))
+
+  Object.assign(state, { rooms, lists, events, quests })
+  state.saved = { doors: asSaved(lists.doors), blocks: asSaved(lists.blocks) }
+  state.history = { doors: { past: [], future: [] }, blocks: { past: [], future: [] } }
   roomSelect.replaceChildren(...state.rooms.map(r => new Option(r.label)))
 }
 
 /** Load the room at a place in the list, and remember it for next time */
-export const openRoom = (index: number, door: string = null) => {
+export const openRoom = (index: number, selected: string = null) => {
   roomSelect.selectedIndex = index
   location.hash = String(index)
-  state.selectedDoor = door
-  state.drawingDoor = null
+  state.selected = selected
+  state.drawing = null
   return loadRoom(state.rooms[index])
 }
 
 /** Open a room, unless that would throw away painting the user wants to keep */
-export const switchRoom = (index: number, door: string = null) => {
+export const switchRoom = (index: number, selected: string = null) => {
   if (layersDirty() && !confirm('Discard unsaved changes to this room?')) {
     roomSelect.selectedIndex = state.rooms.indexOf(state.room)
     return
   }
 
-  report(openRoom(index, door))
+  report(openRoom(index, selected))
 }

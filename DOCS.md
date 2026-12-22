@@ -13,6 +13,7 @@
 
 #### 3. Events
 ##### Events refer to the behaviors that occur when clicking on (or dragging items onto) certain objects, e.g., clicking the branch next to brandon home, dragging a rose onto Brynn.
+- blocks, the invisible areas that raise these events, are drawn with the room editor's Blocks mode
 - events are handled by the event chain system: evalEvent(), eventTriggers, questQueue
 - interesting events (animations finishing, room changes, quest status change) call evalEvent to report the event
 	-	evalEvent checks if this event is linked to a quest by check eventTriggers

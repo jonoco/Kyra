@@ -23,6 +23,7 @@
                     <button id="pathMode" title="Edit where the player can walk (1)">Path</button>
                     <button id="priorityMode" title="Edit what can hide the player (2)">Priority</button>
                     <button id="doorsMode" title="Edit the ways between rooms (3)">Doors</button>
+                    <button id="blocksMode" title="Edit the areas that raise events (4)">Blocks</button>
                 </div>
             </section>
 
@@ -90,6 +91,27 @@
                         <button id="doorOpen">Open</button>
                         <button id="doorDelete" title="Delete">Delete door</button>
                     </div>
+                </div>
+            </section>
+
+            <section class="blocks">
+                <h2>Blocks</h2>
+                <div id="blockList" class="list"></div>
+                <button id="blockAdd" title="Then drag on the room to draw it">Add block</button>
+                <div id="blockDetails" class="group">
+                    <h2>Selected block</h2>
+                    <label class="field">Name <input id="blockName" type="text" maxlength="40" spellcheck="false"></label>
+                    <div class="field">Corner
+                        <input id="blockX" type="number" aria-label="Corner x" title="x">
+                        <input id="blockY" type="number" aria-label="Corner y" title="y">
+                    </div>
+                    <div class="field">Size
+                        <input id="blockWidth" type="number" aria-label="Size width" title="width">
+                        <input id="blockHeight" type="number" aria-label="Size height" title="height">
+                    </div>
+                    <button id="blockDelete">Delete block</button>
+                    <h2>What it does</h2>
+                    <div id="blockEvents"></div>
                 </div>
             </section>
 

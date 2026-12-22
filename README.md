@@ -40,6 +40,8 @@ With the dev server running, open http://localhost:3000/editor.html to edit each
 
 **Doors** (the third button, or `3`) connect rooms. Choose where a door leads, press "Add door" and drag out its click area; by default a matching door back is added to the other room, mirrored to the opposite side, for you to adjust there. A door has two points to drag: the entry point, where the player stands to leave and arrive, and a point off screen that the player walks to or from. Save writes the doors of every room you have changed.
 
+**Blocks** (the fourth button, or `4`) are invisible areas that raise events. Press "Add block", drag out the area and name it. The name is the connection: clicking the block raises `name`, and dropping an item on it raises `name-item`, which events in `events.json` and quest steps in `quests.json` listen for. The panel lists what is connected to the selected block. Editing the events themselves is still done in those files.
+
 Saving a room's first priority map also adds its `"priority"` entry to `rooms.json`.
 
 Game assets are in `public/assets/`. In game, `1` toggles music and `~` cycles the debug views.

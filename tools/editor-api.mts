@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import type { Plugin } from 'vite'
 import { createGrid, decodeGrid, encodeGrid } from '../src/pathgrid'
 import { decodePriorityMap } from '../src/prioritymap'
-import { addRoom, Door, setDoors, setPriority } from './rooms-json.mts'
+import { addRoom, Block, Door, setBlocks, setDoors, setPriority } from './rooms-json.mts'
 
 /** An error to send back, rather than a fault in the server */
 class Refusal extends Error {
@@ -23,6 +23,7 @@ class Refusal extends Error {
  * GET  /__editor/backgrounds  images that can be used as room art
  * POST /__editor/room         {text, music, path}: add a room
  * POST /__editor/doors        {changes: [{room, alternate, doors}]}
+ * POST /__editor/blocks       {changes: [{room, alternate, blocks}]}
  * POST /__save-grid?file=room01.json  with an encoded layer as the body. Files
  *   named *-priority.json are priority maps, the rest path grids. Add
  *   &room=room01 (and &alternate=1) to point that room at a priority map.
@@ -133,6 +134,32 @@ export default function editorApi (): Plugin {
         await writeFile(roomsFile, text)
       }
 
+      /** Reject anything the game could not read as a block */
+      const checkBlocks = (blocks: Block[], room: string) => {
+        for (const block of blocks) {
+          // a hyphen would be read as a block and an item dropped on it
+          if (typeof block.name !== 'string' || !/^\w[\w ]{0,39}$/.test(block.name))
+            throw new Refusal(`${room} has a block with an unusable name, "${block.name}"`)
+          if (![block.x, block.y].every(Number.isInteger) || ![block.width, block.height].every(n => Number.isInteger(n) && n > 0))
+            throw new Refusal(`block ${block.name} of ${room} needs a whole-number area`)
+        }
+
+        if (new Set(blocks.map(b => b.name)).size !== blocks.length)
+          throw new Refusal(`${room} has two blocks of the same name`)
+      }
+
+      const saveBlocks = async (req: IncomingMessage) => {
+        const { changes } = await readJson(req)
+        let text = await readFile(roomsFile, 'utf8')
+
+        for (const { room, alternate, blocks } of changes) {
+          checkBlocks(blocks, room)
+          text = setBlocks(text, room, alternate, blocks)
+        }
+
+        await writeFile(roomsFile, text)
+      }
+
       const saveLayer = async (req: IncomingMessage) => {
         const data = await readJson(req)
         const query = new URL(req.url, 'http://localhost').searchParams
@@ -199,6 +226,7 @@ export default function editorApi (): Plugin {
       route('/__editor/backgrounds', backgrounds)
       route('/__editor/room', createRoom)
       route('/__editor/doors', saveDoors)
+      route('/__editor/blocks', saveBlocks)
       route('/__save-grid', saveLayer)
     }
   }

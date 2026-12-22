@@ -1,76 +1,25 @@
 /**
- * The doors of every room: editing them, undo, and what is wrong with them.
- * They are held together because doors come in pairs, one in each room.
+ * Doors, which come in pairs, one in each of the rooms they join
  */
-import type { Room } from './rooms'
 import { HEIGHT, isBlocked, state, WIDTH } from './state'
+import { clamp, Rect, regions, startChange, tidyRect } from './store'
 
 /** How far outside the room a door's off-screen point may be */
 export const MARGIN = 40
 
-export interface Rect {
-  x: number
-  y: number
-  width: number
-  height: number
-}
+export const roomDoors = () => regions('doors') as DoorData[]
 
-const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max)
-
-export const roomDoors = (room: Room = state.room): DoorData[] => state.doors[room.doorsKey]
-
-/** The rectangle with two points as opposite corners */
-export const between = (a: Point, b: Point): Rect =>
-  ({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), width: Math.abs(a.x - b.x), height: Math.abs(a.y - b.y) })
-
-export const selectedDoor = () => roomDoors().find(d => d.name === state.selectedDoor)
-
-export const dirtyDoorKeys = () =>
-  Object.keys(state.doors).filter(key => JSON.stringify(state.doors[key]) !== state.savedDoors[key])
+export const selectedDoor = () => roomDoors().find(d => d.name === state.selected)
 
 /** Keep a door's parts where they can be seen and used */
 export const tidyDoor = (door: DoorData) => {
-  door.x = clamp(door.x, 0, WIDTH - 1)
-  door.y = clamp(door.y, 0, HEIGHT - 1)
-  door.width = clamp(door.width, 1, WIDTH - door.x)
-  door.height = clamp(door.height, 1, HEIGHT - door.y)
+  tidyRect(door)
   door.entry = { x: clamp(door.entry.x, 0, WIDTH - 1), y: clamp(door.entry.y, 0, HEIGHT - 1) }
   door.offPoint = {
     x: clamp(door.offPoint.x, -MARGIN, WIDTH + MARGIN - 1),
     y: clamp(door.offPoint.y, -MARGIN, HEIGHT + MARGIN - 1)
   }
 }
-
-
-// History
-
-const snapshot = () => JSON.stringify(state.doors)
-
-const restore = (saved: string) => { state.doors = JSON.parse(saved) }
-
-/** Call before changing doors; call what it returns once the change is made */
-export const startDoorChange = () => {
-  const before = snapshot()
-
-  return () => {
-    if (snapshot() === before) return
-
-    state.doorHistory.past.push(before)
-    state.doorHistory.future = []
-  }
-}
-
-const step = (from: string[], to: string[]) => {
-  const next = from.pop()
-  if (!next) return false
-
-  to.push(snapshot())
-  restore(next)
-  return true
-}
-
-export const undoDoors = () => step(state.doorHistory.past, state.doorHistory.future)
-export const redoDoors = () => step(state.doorHistory.future, state.doorHistory.past)
 
 
 // Adding and removing
@@ -120,27 +69,29 @@ const opposite = (rect: Rect): Rect => {
 }
 
 export const addDoor = (target: string, rect: Rect, withReturn: boolean) => {
-  const done = startDoorChange()
+  const done = startChange('doors')
   const here = state.room.name
 
   roomDoors().push(newDoor(target, rect))
 
-  const back = state.doors[target]
+  const back = state.lists.doors[target]
   if (withReturn && !back.some(d => d.name === here)) back.push(newDoor(here, opposite(rect)))
 
-  state.selectedDoor = target
+  state.selected = target
   done()
 }
 
 export const removeDoor = (target: string, andReturn: boolean) => {
-  const done = startDoorChange()
+  const done = startChange('doors')
   const here = state.room.name
-  const without = (key: string, name: string) => { state.doors[key] = state.doors[key].filter(d => d.name !== name) }
+  const without = (key: string, name: string) => {
+    state.lists.doors[key] = state.lists.doors[key].filter(d => d.name !== name)
+  }
 
-  without(state.room.doorsKey, target)
+  without(state.room.keys.doors, target)
   if (andReturn) without(target, here)
 
-  state.selectedDoor = null
+  state.selected = null
   done()
 }
 
@@ -163,7 +114,7 @@ export const doorWarnings = () => {
       found.push(`Door to ${door.name}: its entry point (${door.entry.x}, ${door.entry.y}) is blocked.`)
     if (!canUse(door))
       found.push(`Door to ${door.name}: a player at its entry point does not reach the click area, so cannot leave.`)
-    if (!state.doors[door.name]?.some(d => d.name === here))
+    if (!state.lists.doors[door.name]?.some(d => d.name === here))
       found.push(`Door to ${door.name}: ${door.name} has no door back, so the game would crash on entering it.`)
     return found
   })

@@ -1,3 +1,5 @@
+import type { Kind } from './state'
+
 /** A room, or a room's alternate version, as the editor lists it */
 export interface Room {
   name: string
@@ -12,19 +14,23 @@ export interface Room {
   hasPriority: boolean
   /** the rooms.json entry the priority map belongs to */
   priorityOwner: { name: string, alternate: boolean }
-  /** which list of doors it has; an alternate usually shares the room's */
-  doorsKey: string
-  blocks: BlockData[]
+  /** which lists of doors and blocks it has; an alternate usually shares the room's */
+  keys: Record<Kind, string>
 }
 
 export const readRooms = async () => {
-  const data = await (await fetch('assets/json/rooms.json', { cache: 'no-store' })).json()
+  const read = async (name: string) =>
+    (await fetch(`assets/json/${name}.json`, { cache: 'no-store' })).json()
+  const [data, events, quests] = await Promise.all([read('rooms'), read('events'), read('quests')])
 
-  const doors: Record<string, DoorData[]> = {}
+  const lists: Record<Kind, Record<string, any[]>> = { doors: {}, blocks: {} }
 
   const rooms = (data.rooms as RoomData[]).flatMap(r => {
-    doors[r.name] = r.doors
-    if (r.alt?.doors) doors[`${r.name}/alt`] = r.alt.doors
+    const kinds: Kind[] = ['doors', 'blocks']
+    for (const kind of kinds) {
+      lists[kind][r.name] = r[kind]
+      if (r.alt?.[kind]) lists[kind][`${r.name}/alt`] = r.alt[kind]
+    }
 
     const priority = r.priority || `assets/json/${r.name}-priority.json`
     const room: Room = {
@@ -36,8 +42,7 @@ export const readRooms = async () => {
       priority,
       hasPriority: Boolean(r.priority),
       priorityOwner: { name: r.name, alternate: false },
-      doorsKey: r.name,
-      blocks: r.blocks
+      keys: { doors: r.name, blocks: r.name }
     }
 
     const alt = r.alt
@@ -55,10 +60,12 @@ export const readRooms = async () => {
         : alt.priority || `assets/json/${r.name}-alt-priority.json`,
       hasPriority: Boolean(alt.priority === undefined ? r.priority : alt.priority),
       priorityOwner: { name: r.name, alternate: alt.priority !== undefined },
-      doorsKey: alt.doors ? `${r.name}/alt` : r.name,
-      blocks: alt.blocks || r.blocks
+      keys: {
+        doors: alt.doors ? `${r.name}/alt` : r.name,
+        blocks: alt.blocks ? `${r.name}/alt` : r.name
+      }
     }]
   })
 
-  return { rooms, doors }
+  return { rooms, lists, events: events.events, quests: quests.quests }
 }

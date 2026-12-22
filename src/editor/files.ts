@@ -4,11 +4,11 @@
 import { createGrid, decodeGrid } from '../pathgrid'
 import { createPriorityMap, decodePriorityMap } from '../prioritymap'
 import { layersChanged } from './controls'
-import { dirtyDoorKeys } from './doors'
 import { message } from './dom'
 import type { Layer } from './paint'
 import type { Room } from './rooms'
-import { createDocument, encode, filePath, HEIGHT, layerName, LayerName, state, WIDTH } from './state'
+import { createDocument, encode, filePath, HEIGHT, kind, Kind, layerName, LayerName, state, WIDTH } from './state'
+import { dirtyKeys } from './store'
 import { art } from './view'
 
 const loadImage = (src: string) => new Promise<HTMLImageElement>((resolve, reject) => {
@@ -62,30 +62,30 @@ export const loadRoom = async (next: Room) => {
 const useHint = (which: LayerName, path: string) =>
   `To use it, set this room's "${which === 'path' ? 'grid' : 'priority'}" to "${path}" in rooms.json.`
 
-/** Write every room whose doors have changed, together, as they come in pairs */
-const saveDoors = async () => {
-  const keys = dirtyDoorKeys()
-  if (!keys.length) return message('No door changes to save.')
+/** Write every room whose doors or blocks have changed, together, as doors come in pairs */
+const saveLists = async (which: Kind) => {
+  const keys = dirtyKeys(which)
+  if (!keys.length) return message(`No ${which.slice(0, -1)} changes to save.`)
 
-  const sent = keys.map(key => JSON.stringify(state.doors[key]))
-  const changes = keys.map(key => {
+  const sent = keys.map(key => JSON.stringify(state.lists[which][key]))
+  const changes = keys.map((key, i) => {
     const [room, alt] = key.split('/')
-    return { room, alternate: Boolean(alt), doors: state.doors[key] }
+    return { room, alternate: Boolean(alt), [which]: JSON.parse(sent[i]) }
   })
-  const response = await fetch('__editor/doors', {
+  const response = await fetch(`__editor/${which}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ changes })
   })
   if (!response.ok) throw new Error(`could not save: ${await response.text()}`)
 
-  keys.forEach((key, i) => { state.savedDoors[key] = sent[i] })
+  keys.forEach((key, i) => { state.saved[which][key] = sent[i] })
   layersChanged()
-  message(`Saved doors of ${keys.join(', ')} to rooms.json.`)
+  message(`Saved ${which} of ${keys.join(', ')} to rooms.json.`)
 }
 
 export const save = async (path?: string) => {
-  if (state.mode === 'doors') return saveDoors()
+  if (kind()) return saveLists(kind())
 
   // the mode may change while the request is in flight
   const which = layerName()
@@ -123,7 +123,7 @@ export const save = async (path?: string) => {
 }
 
 export const saveAs = async () => {
-  if (state.mode === 'doors') return
+  if (kind()) return
 
   const which = layerName()
   const previous = filePath()

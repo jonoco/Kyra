@@ -1,6 +1,8 @@
-import { between, roomDoors } from './doors'
+import { roomBlocks } from './blocks'
+import { roomDoors } from './doors'
 import { element } from './dom'
 import { HEIGHT, isBlocked, layerName, state, WIDTH } from './state'
+import { between, Rect } from './store'
 import { cursor, overlay, view } from './view'
 
 const opacitySlider = element<HTMLInputElement>('opacity')
@@ -37,15 +39,51 @@ export const drawOverlay = () => {
   overlay.style.opacity = String(Number(opacitySlider.value) / 100)
 }
 
+/** Squares on the corners of the selected rectangle */
+const drawHandles = (context: CanvasRenderingContext2D, { x, y, width, height }: Rect, color: string) => {
+  context.fillStyle = color
+  for (const corner of [{ x, y }, { x: x + width, y }, { x, y: y + height }, { x: x + width, y: y + height }])
+    context.fillRect(corner.x * view.zoom - 4, corner.y * view.zoom - 4, 8, 8)
+}
+
+/** The rectangle being dragged out */
+const drawDragBox = (context: CanvasRenderingContext2D) => {
+  if (!state.dragBox) return
+
+  const { x, y, width, height } = between(state.dragBox.from, state.dragBox.to)
+  context.strokeStyle = '#ffd23f'
+  context.strokeRect(x * view.zoom + .5, y * view.zoom + .5, width * view.zoom, height * view.zoom)
+}
+
+const drawBlocks = (context: CanvasRenderingContext2D) => {
+  const { zoom } = view
+  context.font = '11px system-ui'
+
+  // the selected block is drawn last, on top
+  const blocks = [...roomBlocks()].sort((a, b) => Number(a.name === state.selected) - Number(b.name === state.selected))
+
+  for (const block of blocks) {
+    const selected = block.name === state.selected
+    const color = selected ? '#ffd23f' : '#8f8'
+    const { x, y, width, height, name } = block
+
+    context.strokeStyle = color
+    context.lineWidth = selected ? 2 : 1
+    context.fillStyle = selected ? 'rgba(255, 210, 63, .18)' : 'rgba(136, 255, 136, .1)'
+    context.fillRect(x * zoom, y * zoom, width * zoom, height * zoom)
+    context.strokeRect(x * zoom + .5, y * zoom + .5, width * zoom, height * zoom)
+    context.fillStyle = color
+    context.fillText(name, x * zoom + 4, y * zoom + 13)
+    if (selected) drawHandles(context, block, color)
+  }
+
+  drawDragBox(context)
+}
+
 /** The room's doors with everything that can be dragged */
 const drawDoors = (context: CanvasRenderingContext2D) => {
   const { zoom } = view
   const centre = ({ x, y }: Point) => ({ x: (x + .5) * zoom, y: (y + .5) * zoom })
-  const handle = (point: Point, color: string) => {
-    context.fillStyle = color
-    context.fillRect(point.x * zoom - 4, point.y * zoom - 4, 8, 8)
-  }
-
   context.font = '11px system-ui'
   // the edge of the screen, within the margin
   context.strokeStyle = '#666'
@@ -53,10 +91,10 @@ const drawDoors = (context: CanvasRenderingContext2D) => {
 
   // the selected door is drawn last, on top
   const doors = [...roomDoors()].sort((a, b) =>
-    Number(a.name === state.selectedDoor) - Number(b.name === state.selectedDoor))
+    Number(a.name === state.selected) - Number(b.name === state.selected))
 
   for (const door of doors) {
-    const selected = door.name === state.selectedDoor
+    const selected = door.name === state.selected
     const color = selected ? '#ffd23f' : '#8af'
     const { x, y, width, height } = door
 
@@ -90,16 +128,11 @@ const drawDoors = (context: CanvasRenderingContext2D) => {
       context.textAlign = onLeft ? 'right' : 'left'
       context.fillText('off screen', off.x + (onLeft ? -8 : 8), off.y + (onLeft ? -8 : 4))
       context.textAlign = 'left'
-      for (const corner of [{ x, y }, { x: x + width, y }, { x, y: y + height }, { x: x + width, y: y + height }])
-        handle(corner, color)
+      drawHandles(context, door, color)
     }
   }
 
-  const box = state.doorBox && between(state.doorBox.from, state.doorBox.to)
-  if (box) {
-    context.strokeStyle = '#ffd23f'
-    context.strokeRect(box.x * zoom + .5, box.y * zoom + .5, box.width * zoom, box.height * zoom)
-  }
+  drawDragBox(context)
 }
 
 /** Doors, click areas, the baseline and the brush outline, drawn at screen resolution */
@@ -115,6 +148,10 @@ export const drawCursor = () => {
     drawDoors(context)
     return
   }
+  if (room && mode === 'blocks') {
+    drawBlocks(context)
+    return
+  }
 
   if (room && guidesBox.checked) {
     context.font = '11px system-ui'
@@ -126,7 +163,7 @@ export const drawCursor = () => {
       context.fillText(label, x * zoom + 3, y * zoom + 12)
     }
 
-    for (const b of room.blocks) box(b.x, b.y, b.width, b.height, b.name, '#8f8')
+    for (const b of roomBlocks()) box(b.x, b.y, b.width, b.height, b.name, '#8f8')
     for (const d of roomDoors()) {
       box(d.x, d.y, d.width, d.height, `door to ${d.name}`, '#8af')
 

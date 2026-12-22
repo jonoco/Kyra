@@ -4,7 +4,7 @@
 import { element, message, report } from './dom'
 import { listRooms, openRoom } from './roomList'
 import { layersDirty, state } from './state'
-import { dirtyDoorKeys } from './doors'
+import { regionsDirty } from './store'
 
 const dialog = element<HTMLDialogElement>('newRoom')
 const form = dialog.querySelector('form')
@@ -52,7 +52,7 @@ const open = async () => {
 }
 
 const create = async () => {
-  if ((layersDirty() || dirtyDoorKeys().length) && !confirm('Discard unsaved changes?')) return
+  if ((layersDirty() || regionsDirty()) && !confirm('Discard unsaved changes?')) return
 
   const background = new FormData(form).get('background')
   const response = await fetch('__editor/room', {

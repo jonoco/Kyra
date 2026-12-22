@@ -184,14 +184,19 @@ const formatDoors = (doors: Door[], indent: string, newline: string) => {
 }
 
 /**
- * Replace a room's doors
+ * Replace one of a room's lists
  *
  * @param text contents of rooms.json
  * @param name the room to change
  * @param alternate change the room's alternate version rather than the room
+ * @param key which list
+ * @param format lays the new list out, given the indentation of its property
  * @returns the new contents
  */
-export function setDoors (text: string, name: string, alternate: boolean, doors: Door[]): string {
+function setList (
+  text: string, name: string, alternate: boolean, key: string,
+  format: (indent: string, newline: string) => string
+): string {
   const data = JSON.parse(text)
   const index = data.rooms.findIndex((room: { name: string }) => room.name === name)
   if (index < 0) throw new Error(`rooms.json has no room "${name}"`)
@@ -200,11 +205,32 @@ export function setDoors (text: string, name: string, alternate: boolean, doors:
   let start = elements(text, rooms.valueStart)[index]
   if (alternate) start = properties(text, start).get('alt')?.valueStart
 
-  const current = start === undefined ? undefined : properties(text, start).get('doors')
-  if (!current) throw new Error(`room "${name}" has no list of doors to replace`)
+  const current = start === undefined ? undefined : properties(text, start).get(key)
+  if (!current) throw new Error(`room "${name}" has no list of ${key} to replace`)
 
   const indent = text.slice(text.lastIndexOf('\n', current.keyStart) + 1, current.keyStart)
   const newline = text.includes('\r\n') ? '\r\n' : '\n'
 
-  return text.slice(0, current.valueStart) + formatDoors(doors, indent, newline) + text.slice(current.valueEnd)
+  return text.slice(0, current.valueStart) + format(indent, newline) + text.slice(current.valueEnd)
 }
+
+export const setDoors = (text: string, name: string, alternate: boolean, doors: Door[]) =>
+  setList(text, name, alternate, 'doors', (indent, newline) => formatDoors(doors, indent, newline))
+
+export interface Block {
+  name: string
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+/** One block to a line */
+export const setBlocks = (text: string, name: string, alternate: boolean, blocks: Block[]) =>
+  setList(text, name, alternate, 'blocks', (indent, newline) => {
+    if (!blocks.length) return '[]'
+
+    const lines = blocks.map(b => `${indent}\t{ "name": ${JSON.stringify(b.name)}, ` +
+      `"x": ${b.x}, "y": ${b.y}, "height": ${b.height}, "width": ${b.width} }`)
+    return `[${newline}${lines.join(`,${newline}`)}${newline}${indent}]`
+  })

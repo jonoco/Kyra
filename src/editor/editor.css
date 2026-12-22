@@ -139,3 +139,10 @@ legend { padding: 0 0 6px; }
 #backgrounds small { color: #999; }
 .buttons { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 #newRoomError { margin-right: auto; color: #ff8a80; }
+
+/* what a block is connected to */
+#blockName { flex: 1; min-width: 0; }
+#blockEvents { display: flex; flex-direction: column; gap: 10px; color: #bbb; }
+#blockEvents strong { display: block; color: #ddd; }
+#blockEvents small { color: #888; }
+#blockEvents ol { margin: 4px 0 0; padding-left: 20px; }

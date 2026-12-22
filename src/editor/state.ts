@@ -11,8 +11,11 @@ export const HEIGHT = 200
 
 export type LayerName = 'path' | 'priority'
 
-/** What is being edited: one of the painted layers, or the doors */
-export type Mode = LayerName | 'doors'
+/** The named rectangles a room has */
+export type Kind = 'doors' | 'blocks'
+
+/** What is being edited: one of the painted layers, or a kind of rectangle */
+export type Mode = LayerName | Kind
 
 export type Tool = 'brush' | 'fill' | 'baseline'
 
@@ -32,17 +35,21 @@ export const state = {
     path: createDocument(createGrid(WIDTH, HEIGHT)),
     priority: createDocument(createPriorityMap(WIDTH, HEIGHT))
   } as Record<LayerName, Document>,
-  /** every room's doors, by the rooms.json entry they belong to */
-  doors: {} as Record<string, DoorData[]>,
+  /** every room's doors and blocks, by the rooms.json entry they belong to */
+  lists: { doors: {}, blocks: {} } as Record<Kind, Record<string, any[]>>,
   /** each list as it is in rooms.json */
-  savedDoors: {} as Record<string, string>,
-  doorHistory: { past: [] as string[], future: [] as string[] },
-  /** the room the selected door leads to */
-  selectedDoor: null as string,
-  /** the destination of a door about to be drawn */
-  drawingDoor: null as string,
-  /** its click area, while being dragged out */
-  doorBox: null as { from: Cell, to: Cell },
+  saved: { doors: {}, blocks: {} } as Record<Kind, Record<string, string>>,
+  history: { doors: { past: [], future: [] }, blocks: { past: [], future: [] } } as
+    Record<Kind, { past: string[], future: string[] }>,
+  /** name of the selected door or block; a door's is the room it leads to */
+  selected: null as string,
+  /** set while waiting for a rectangle to be drawn: a new door's destination, or '' for a block */
+  drawing: null as string,
+  /** that rectangle, while being dragged out */
+  dragBox: null as { from: Cell, to: Cell },
+  /** what listens for block names */
+  events: [] as { trigger: string, actions: { type: string, value?: any }[] }[],
+  quests: [] as { name: string, steps: { step: string, trigger: string, actions: { type: string, value?: any }[] }[] }[],
   mode: 'path' as Mode,
   tool: 'brush' as Tool,
   /** painting blocked cells or a region, rather than walkable cells or nothing */
@@ -53,6 +60,9 @@ export const state = {
   /** cell under the pointer */
   hover: null as Cell
 }
+
+/** The kind of rectangle being edited, if the mode is for one */
+export const kind = (): Kind => state.mode === 'doors' || state.mode === 'blocks' ? state.mode : null
 
 /** The layer on show; doors are placed over the path grid */
 export const layerName = (): LayerName => state.mode === 'priority' ? 'priority' : 'path'

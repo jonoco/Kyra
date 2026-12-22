@@ -2,12 +2,15 @@
  * The side panel's settings, and the parts of the page that reflect them
  */
 import { baselines } from '../prioritymap'
+import { listBlocks } from './blockPanel'
+import { blockWarnings } from './blocks'
 import { listDoors } from './doorPanel'
-import { dirtyDoorKeys, doorWarnings, MARGIN } from './doors'
+import { doorWarnings, MARGIN } from './doors'
 import { element } from './dom'
 import { brushCells, BrushShape } from './paint'
 import { drawCursor, drawOverlay, regionColor } from './render'
-import { filePath, isDirty, layerName, LayerName, layersDirty, Mode, state, Tool } from './state'
+import { filePath, isDirty, kind, Kind, layerName, LayerName, layersDirty, Mode, state, Tool } from './state'
+import { dirtyKeys, regionsDirty } from './store'
 import { setMargin } from './view'
 
 export const sizeSlider = element<HTMLInputElement>('size')
@@ -29,19 +32,26 @@ const listRegions = () => {
 
 /** Which file is being edited, and what has yet to be saved */
 const describeFiles = () => {
-  const doors = dirtyDoorKeys()
   const layer = layerName()
+  const editing = kind()
+  const layers: LayerName[] = ['path', 'priority']
+  const kinds: Kind[] = ['doors', 'blocks']
 
-  if (state.mode === 'doors') {
-    const others: LayerName[] = ['path', 'priority']
-    return `Doors in rooms.json${doors.length ? ` (unsaved: ${doors.join(', ')})` : ''}` +
-      others.filter(isDirty).map(name => `, ${name} layer also unsaved`).join('')
+  let text: string
+  if (editing) {
+    const keys = dirtyKeys(editing)
+    text = `${editing === 'doors' ? 'Doors' : 'Blocks'} in rooms.json${keys.length ? ` (unsaved: ${keys.join(', ')})` : ''}`
+  } else {
+    text = `${filePath()}${isDirty(layer) ? ' (unsaved)' : ''}`
   }
 
-  const other: LayerName = layer === 'path' ? 'priority' : 'path'
-  return `${filePath()}${isDirty(layer) ? ' (unsaved)' : ''}` +
-    (isDirty(other) ? `, ${other} layer also unsaved` : '') +
-    (doors.length ? ', doors also unsaved' : '')
+  for (const name of layers) {
+    if ((editing || name !== layer) && isDirty(name)) text += `, ${name} layer also unsaved`
+  }
+  for (const name of kinds) {
+    if (name !== editing && dirtyKeys(name).length) text += `, ${name} also unsaved`
+  }
+  return text
 }
 
 /** Refresh everything that depends on what has been edited */
@@ -49,13 +59,20 @@ export const layersChanged = () => {
   drawOverlay()
   drawCursor()
 
-  element('warnings').textContent = doorWarnings().join(' ')
+  element('warnings').textContent = (state.mode === 'blocks' ? blockWarnings() : doorWarnings()).join(' ')
 
   listRegions()
   listDoors()
+  listBlocks()
 
-  document.title = `${layersDirty() || dirtyDoorKeys().length ? '• ' : ''}Kyra room editor`
+  document.title = `${layersDirty() || regionsDirty() ? '• ' : ''}Kyra room editor`
   element('file').textContent = describeFiles()
+}
+
+export const selectRegion = (name: string) => {
+  state.selected = name
+  state.drawing = null
+  layersChanged()
 }
 
 export const setTool = (next: Tool) => {
@@ -96,14 +113,17 @@ export const setMode = (next: Mode) => {
   element('pathMode').setAttribute('aria-pressed', String(isPath))
   const isDoors = next === 'doors'
   element('doorsMode').setAttribute('aria-pressed', String(isDoors))
+  element('blocksMode').setAttribute('aria-pressed', String(next === 'blocks'))
   element('priorityMode').setAttribute('aria-pressed', String(next === 'priority'))
   const show = (selector: string, visible: boolean) =>
     document.querySelectorAll<HTMLElement>(selector).forEach(e => { e.hidden = !visible })
   show('.priority', next === 'priority')
-  show('.painting', !isDoors)
+  show('.painting', !kind())
   show('.doors', isDoors)
-  element('saveAs').hidden = isDoors
-  state.drawingDoor = null
+  show('.blocks', next === 'blocks')
+  element('saveAs').hidden = Boolean(kind())
+  state.selected = null
+  state.drawing = null
   // doors have points outside the room
   setMargin(isDoors ? MARGIN : 0)
 

@@ -23,6 +23,7 @@ interface AltRoomData {
   active: boolean
   text: string
   path: string
+  priority?: string | null
   blocks?: BlockData[]
   doors?: DoorData[]
   entities?: EntityData[]
@@ -42,6 +43,7 @@ interface RoomData {
   music: string
   name: string
   path: string
+  priority?: string
   sprites: RoomSpriteData[]
   text: string
 }

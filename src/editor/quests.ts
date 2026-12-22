@@ -17,10 +17,49 @@ const asSaved = () => Object.fromEntries(state.quests.map(q => [q.name, JSON.str
 
 export const markQuestsSaved = () => { state.savedQuests = asSaved() }
 
-/** Quests whose steps differ from the file */
+/** Quests that differ from the file, including new ones and ones removed */
 export const dirtyQuests = () => {
   const now = asSaved()
-  return Object.keys(now).filter(name => now[name] !== state.savedQuests[name])
+  return [...new Set([...Object.keys(now), ...Object.keys(state.savedQuests)])]
+    .filter(name => now[name] !== state.savedQuests[name])
+}
+
+export interface QuestChange {
+  quest: string
+  /** null to remove the quest */
+  steps: RawStep[] | null
+  /** the name the quest had in the file, if it has been renamed */
+  from?: string
+}
+
+/** What to tell quests.json. A removed quest whose steps turn up under a new name is a rename, which keeps the file's layout */
+export const questChanges = (): QuestChange[] => {
+  const dirty = dirtyQuests()
+  const now = asSaved()
+  const removed = dirty.filter(name => !(name in now))
+  const renamed = new Map<string, string>()
+
+  for (const name of dirty.filter(n => !(n in state.savedQuests))) {
+    const from = removed.find(r => state.savedQuests[r] === now[name] && ![...renamed.values()].includes(r))
+    if (from) renamed.set(name, from)
+  }
+  const taken = [...renamed.values()]
+
+  return [
+    ...removed.filter(name => !taken.includes(name)).map(quest => ({ quest, steps: null })),
+    ...dirty.filter(name => name in now).map(quest => ({
+      quest, steps: JSON.parse(now[quest]), ...renamed.has(quest) ? { from: renamed.get(quest) } : {}
+    }))
+  ]
+}
+
+/** Note that changes are in the file now; edits made while saving stay unsaved */
+export const questsSaved = (changes: QuestChange[]) => {
+  for (const { quest, steps, from } of changes) {
+    if (from) delete state.savedQuests[from]
+    if (steps) state.savedQuests[quest] = JSON.stringify(steps)
+    else delete state.savedQuests[quest]
+  }
 }
 
 /** Make a change to the quests as one undo step */
@@ -33,10 +72,36 @@ const change = (make: () => void) => {
 /** Make a change to the selected step */
 const changeStep = (make: (step: RawStep) => void) => change(() => make(selectedStep()))
 
+/** After undo, redo or removal, keep to a quest and step that exist */
+export const tidySelection = () => {
+  if (!selectedQuest()) selectQuest(state.quests[0]?.name)
+  const { length } = selectedQuest()?.steps ?? []
+  if (!length) state.step = null
+  else if (state.step === null || state.step >= length) state.step = Math.min(state.step ?? 0, length - 1)
+}
+
 export const selectQuest = (name: string) => {
   state.selected = name
   state.step = selectedQuest()?.steps.length ? 0 : null
 }
+
+export const nameProblem = (name: string) => {
+  if (!/^\w[\w ]{0,39}$/.test(name)) return 'use letters, numbers, spaces and underscores, up to 40'
+  if (state.quests.some(q => q.name === name)) return `there is already a quest "${name}"`
+}
+
+export const addQuest = (name: string) => change(() => {
+  state.quests.push({ name, steps: [] })
+  selectQuest(name)
+})
+
+export const renameQuest = (name: string) => change(() => { selectedQuest().name = name; state.selected = name })
+
+export const removeQuest = () => change(() => {
+  const index = state.quests.indexOf(selectedQuest())
+  state.quests.splice(index, 1)
+  selectQuest(state.quests[Math.min(index, state.quests.length - 1)]?.name)
+})
 
 export const addStep = () => change(() => {
   const { steps } = selectedQuest()

@@ -6,8 +6,8 @@ import { actionCards } from './actionCards'
 import { layersChanged } from './controls'
 import { element, message } from './dom'
 import {
-  addAction, addCondition, addStep, allBlocks, moveAction, moveStep, removeAction, removeCondition, removeStep,
-  renameStep, selectedQuest, selectedStep, selectQuest, setAction, setCondition, setTrigger, triggerSuggestions
+  addAction, addCondition, addQuest, addStep, nameProblem as questNameProblem, removeQuest, renameQuest, allBlocks, moveAction, moveStep, removeAction, removeCondition, removeStep,
+  renameStep, selectedQuest, tidySelection, selectedStep, selectQuest, setAction, setCondition, setTrigger, triggerSuggestions
 } from './quests'
 import { keepInspector, showInspector } from './inspector'
 import { state } from './state'
@@ -112,14 +112,18 @@ const build = () => {
 
 /** Quests and the steps of the selected one, in the side panel */
 export const listQuests = () => {
+  if (state.mode === 'quests') tidySelection()
   const entry = (text: string, selected: boolean, onclick: () => void) => {
     const item = button(text, '', onclick)
     item.setAttribute('aria-pressed', String(selected))
     return item
   }
 
-  element('questList').replaceChildren(...state.quests.map(q =>
-    entry(q.name, q.name === state.selected, () => { selectQuest(q.name); layersChanged() })))
+  const select = element<HTMLSelectElement>('questSelect')
+  select.replaceChildren(...state.quests.map(q => new Option(q.name, q.name, false, q.name === state.selected)))
+  select.value = state.selected ?? ''
+  element('questRename').toggleAttribute('disabled', !state.selected)
+  element('questDelete').toggleAttribute('disabled', !state.selected)
 
   const quest = selectedQuest()
   element('questSteps').hidden = !quest
@@ -129,6 +133,36 @@ export const listQuests = () => {
   element('triggers').replaceChildren(...triggerSuggestions().map(t => new Option(t)))
   if (state.mode === 'quests') showStep()
 }
+
+element('questSelect').addEventListener('change', event => {
+  selectQuest((event.target as HTMLSelectElement).value)
+  layersChanged()
+})
+
+element('questAdd').addEventListener('click', () => {
+  const name = prompt('Name of the new quest')?.trim()
+  if (!name) return
+
+  const problem = questNameProblem(name)
+  if (problem) return message(`Not added: ${problem}.`)
+  restructure(() => addQuest(name))
+  message('Add its first step in the side panel.')
+})
+
+element('questRename').addEventListener('click', () => {
+  const quest = selectedQuest()
+  const name = prompt('New name of the quest', quest?.name)?.trim()
+  if (!quest || !name || name === quest.name) return
+
+  const problem = questNameProblem(name)
+  if (problem) return message(`Not renamed: ${problem}.`)
+  restructure(() => renameQuest(name))
+})
+
+element('questDelete').addEventListener('click', () => {
+  const quest = selectedQuest()
+  if (quest && confirm(`Delete the quest "${quest.name}" and its ${quest.steps.length} steps?`)) restructure(removeQuest)
+})
 
 element('stepAdd').addEventListener('click', () => { addStep(); layersChanged() })
 

@@ -84,7 +84,7 @@
       ]
     },
     {
-      "trigger": "lantern",
+      "trigger": "house_lantern",
       "actions": [
         { "type": "say", "value": { "text": "Ow!" }},
         { "type": "say", "value": { "text": "Why did I touch that?" }}

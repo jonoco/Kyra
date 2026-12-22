@@ -303,6 +303,29 @@ interface Step {
   actions: { type: string, value?: unknown }[]
 }
 
+/** A step laid out the way quests.json is written by hand; `indent` is the step's own */
+const formatStep = (step: Step, indent: string, newline: string) => [
+  '{',
+  `  "step": ${JSON.stringify(step.step)},`,
+  `  "trigger": ${JSON.stringify(step.trigger)},`,
+  `  "conditions": ${inline(step.conditions)},`,
+  step.actions.length
+    ? ['  "actions": [', step.actions.map(action => `    ${formatAction(action)}`).join(`,${newline}${indent}`), '  ]'].join(newline + indent)
+    : '  "actions": []',
+  '}'
+].join(newline + indent)
+
+/** Where a quest, and the list of its steps, are in the text */
+const findQuest = (text: string, name: string) => {
+  const data = JSON.parse(text)
+  const index = data.quests.findIndex((quest: { name: string }) => quest.name === name)
+  if (index < 0) throw new Error(`quests.json has no quest "${name}"`)
+
+  const quests = properties(text, skipSpace(text, 0)).get('quests')
+  const start = elements(text, quests.valueStart)[index]
+  return { data: data.quests[index], start, found: properties(text, start) }
+}
+
 /**
  * Replace the steps of a quest. Steps that are unchanged keep the text they
  * had, so only what was edited shows in a diff.
@@ -313,14 +336,12 @@ interface Step {
  * @returns the new contents
  */
 export function setSteps (text: string, name: string, steps: Step[]): string {
-  const data = JSON.parse(text)
-  const index = data.quests.findIndex((quest: { name: string }) => quest.name === name)
-  if (index < 0) throw new Error(`quests.json has no quest "${name}"`)
-
-  const quests = properties(text, skipSpace(text, 0)).get('quests')
-  const quest = properties(text, elements(text, quests.valueStart)[index])
-  const list = quest.get('steps')
+  const { data, found } = findQuest(text, name)
+  const list = found.get('steps')
   if (!list) throw new Error(`quest "${name}" has no steps to replace`)
+
+  // nothing to do if the steps are as they were, whatever the spacing between them
+  if (JSON.stringify(data.steps) === JSON.stringify(steps)) return text
 
   const starts = elements(text, list.valueStart)
   const newline = text.includes('\r\n') ? '\r\n' : '\n'
@@ -330,33 +351,64 @@ export function setSteps (text: string, name: string, steps: Step[]): string {
   // what each existing step looked like when read, to find the ones left alone
   const unchanged = new Map<string, string[]>()
   starts.forEach((start, i) => {
-    const key = JSON.stringify(data.quests[index].steps[i])
+    const key = JSON.stringify(data.steps[i])
     unchanged.set(key, [...unchanged.get(key) ?? [], text.slice(start, endOfValue(text, start))])
   })
 
-  const written = steps.map(step => {
-    const kept = unchanged.get(JSON.stringify(step))?.shift()
-    if (kept !== undefined) return kept
-
-    const lines = [
-      '{',
-      `  "step": ${JSON.stringify(step.step)},`,
-      `  "trigger": ${JSON.stringify(step.trigger)},`,
-      `  "conditions": ${inline(step.conditions)},`,
-      step.actions.length
-        ? ['  "actions": [', step.actions.map(action => `    ${formatAction(action)}`).join(`,${newline}${indent}`), '  ]'].join(newline + indent)
-        : '  "actions": []',
-      '}'
-    ]
-    return lines.join(newline + indent)
-  })
+  const written = steps.map(step =>
+    unchanged.get(JSON.stringify(step))?.shift() ?? formatStep(step, indent, newline))
 
   const array = written.length
     ? `[${newline}${indent}${written.join(`,${newline}${indent}`)}${newline}${closing}]`
     : '[]'
-  const current = text.slice(list.valueStart, list.valueEnd)
+  return text.slice(0, list.valueStart) + array + text.slice(list.valueEnd)
+}
 
-  // nothing to do if the steps are as they were, whatever the spacing between them
-  if (JSON.stringify(data.quests[index].steps) === JSON.stringify(steps)) return text
-  return current === array ? text : text.slice(0, list.valueStart) + array + text.slice(list.valueEnd)
+/** Give a quest a new name, changing nothing else */
+export function renameQuest (text: string, from: string, to: string): string {
+  const name = findQuest(text, from).found.get('name')
+  return text.slice(0, name.valueStart) + JSON.stringify(to) + text.slice(name.valueEnd)
+}
+
+/** Add a quest to the end of the list */
+export function addQuest (text: string, name: string, steps: Step[]): string {
+  const data = JSON.parse(text)
+  if (data.quests.some((quest: { name: string }) => quest.name === name)) throw new Error(`quests.json already has a quest "${name}"`)
+
+  const list = properties(text, skipSpace(text, 0)).get('quests')
+  const starts = elements(text, list.valueStart)
+  const newline = text.includes('\r\n') ? '\r\n' : '\n'
+  const last = starts[starts.length - 1]
+  const closing = text.slice(text.lastIndexOf('\n', list.keyStart) + 1, list.keyStart)
+  // indented like the quest before it
+  const indent = last === undefined ? `${closing}  ` : text.slice(text.lastIndexOf('\n', last) + 1, last)
+  const stepIndent = `${indent}    `
+
+  const quest = [
+    '{',
+    `  "name": ${JSON.stringify(name)},`,
+    steps.length
+      ? ['  "steps": [', steps.map(step => `    ${formatStep(step, stepIndent, newline)}`).join(`,${newline}${indent}`), '  ]'].join(newline + indent)
+      : '  "steps": []',
+    '}'
+  ].join(newline + indent)
+
+  if (last === undefined) return text.slice(0, list.valueStart) + `[${newline}${indent}${quest}${newline}${closing}]` + text.slice(list.valueEnd)
+  const end = endOfValue(text, last)
+  return text.slice(0, end) + `,${newline}${indent}${quest}` + text.slice(end)
+}
+
+/** Remove a quest */
+export function removeQuest (text: string, name: string): string {
+  const { start } = findQuest(text, name)
+  const list = properties(text, skipSpace(text, 0)).get('quests')
+  const starts = elements(text, list.valueStart)
+  const index = starts.indexOf(start)
+  const end = endOfValue(text, start)
+
+  if (starts.length === 1) return text.slice(0, list.valueStart) + '[]' + text.slice(list.valueEnd)
+  // take the comma on whichever side there is another quest
+  return index
+    ? text.slice(0, endOfValue(text, starts[index - 1])) + text.slice(end)
+    : text.slice(0, starts[0]) + text.slice(starts[1])
 }

@@ -82,41 +82,39 @@ export default class Inventory extends Phaser.Group {
 
 
   /**
-   * Remove and return item from inventory group
+   * The slot an item is in, if it is in the inventory
+   */
+  slotOf (item: Item) {
+    return this.slots.find(s => s.item === item) ?? null
+  }
+
+
+  /**
+   * Take an item out of its slot
    */
   removeItemFromInventory (item: Item) {
-    if (!item.parent) {
+    const slot = this.slotOf(item)
+    if (!slot) {
       log(`item ${item.name} cannot be removed, is not in inventory`, LOG_LEVEL.ERROR);
       return;
     }
 
     log(`removing ${item.name} from inventory`);
-    
-    const slot = this.getSlotOverlappingItem(item);
     slot.removeItem();
-    
+
     return item;
   }
 
 
   /**
-   * Move item from room to inventory
-   * @returns swapped item if inventory slot was occupied, else null
+   * Put an item in a slot
+   * @returns the item that was in the slot, now in no group, else null
    */
-  moveItemToInventory (item: Item, slot: Slot) {
-    let swappedItem = null
+  putInSlot (item: Item, slot: Slot) {
+    const swappedItem = slot.item
 
-    // swap items in occupied slot if necessary
-    if (slot.item) {
-      slot.item.position = new Phaser.Point(
-        (Math.random()*100 + 50) * window.app.scaleFactor,
-        100 * window.app.scaleFactor
-      );
-      
-      swappedItem = slot.item
-    } 
+    if (swappedItem) this.removeItemFromInventory(swappedItem)
 
-    // move item too inventory
     moveToCenter(item, slot)
     slot.addItem(item);
 

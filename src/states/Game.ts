@@ -64,6 +64,8 @@ export default class Game extends Phaser.State {
   fgSprites: Phaser.Group;
   gui: Phaser.Image;
   heldItem: Phaser.Group;
+  /** the item stuck to the cursor, which stays there between rooms */
+  held: Item = null;
   inventory: Inventory;
   items: Array<any>;
   mgSprites: Phaser.Group;
@@ -166,6 +168,7 @@ export default class Game extends Phaser.State {
 
     this.inventory = this.game.world.add(new Inventory(this.game));
     this.heldItem = this.game.add.group(this.world, 'held items')
+    this.held = null
 
     this.pathing = new Pathing(this)
 
@@ -187,6 +190,8 @@ export default class Game extends Phaser.State {
 
 
   update () {
+    if (this.held) this.moveHeldToPointer()
+
     this.physics.arcade.overlap(this.player, this.doorGroup, this.peekInDoor, null, this);
 
     // while a sequence runs, input is only on so that its last line can be skipped
@@ -446,6 +451,7 @@ export default class Game extends Phaser.State {
 
       block.events.onInputDown.add((b: Block) => {
         if (this.skipSpeech()) return
+        if (this.held) return this.dropHeld()
 
         dlog(`clicked block ${b.name}`)
         this.stopMoving();
@@ -572,6 +578,7 @@ export default class Game extends Phaser.State {
       if (action.click) {
         sprite.events.onInputDown.add(function () {
           if (this.skipSpeech()) return
+          if (this.held) return this.dropHeld()
 
           this.queueTriggered(sprite.key);
 
@@ -696,6 +703,7 @@ export default class Game extends Phaser.State {
   createInputs () {
     this.room.events.onInputUp.add((obj: any, pointer: Phaser.Pointer, isOver: boolean) => {
       if (this.skipSpeech()) return
+      if (this.held) return this.dropHeld()
 
       this.closeDoor();
       this.stopMoving();
@@ -1457,19 +1465,103 @@ export default class Game extends Phaser.State {
   // Item and inventory functions
 
 
-  // Handle dropping an item
-  findItemDestination (item: Item) {
-    let spriteHit = false
+  /** Keep the held item under the cursor */
+  moveHeldToPointer () {
+    const { x, y } = this.game.input.position
+    this.held.x = x - this.held.width / 2
+    this.held.y = y - this.held.height / 2
+  }
+
+
+  /** Stick an item to the cursor, until it is put somewhere */
+  hold (item: Item) {
+    this.held = item
+    // or it would take the click meant for what is under it
+    item.inputEnabled = false
+    this.heldItem.addChild(item)
+    this.moveHeldToPointer()
+
+    this.changeRoomText(`${item.name} picked up`)
+  }
+
+
+  /** The item is no longer on the cursor, and is ready to go where it is put */
+  release (item: Item) {
+    if (this.held === item) this.held = null
+    this.enableItemInput(item)
+  }
+
+
+  /** Let an item be clicked; it is picked up even when a block or sprite lies over it */
+  enableItemInput (item: Item) {
+    item.inputEnabled = true
+    // starting input again resets the priority
+    item.input.priorityID = 1
+  }
+
+
+  /** Click on an item: pick it up, or swap it with the one held */
+  clickItem (item: Item) {
+    if (this.skipSpeech() || item === this.held) return
+
+    // where the clicked item was, for the held one to go in its place
+    const slot = this.inventory.slotOf(item)
+    const { x, y } = item
+    if (slot) this.inventory.removeItemFromInventory(item)
+
+    const swapped = this.held
+    if (swapped) this.release(swapped)
+    this.hold(item)
+
+    if (swapped) {
+      if (slot) this.inventory.putInSlot(swapped, slot)
+      else this.placeInRoom(swapped, x, y)
+    }
+
+    // only taking an item from the room is a pickup; the inventory is where it has been kept
+    if (!slot) this.evalEvent(`pickup-${item.name}`)
+  }
+
+
+  /** Whether an item put here would be in sight, clear of foreground sprites and reachable */
+  canPlace (item: Item) {
+    if (this.fgSprites.children.some((sprite: Phaser.Sprite) => sprite.overlap(item))) return false
+
+    return !this.isHidden(item) && Boolean(this.pathing.findWay(this.player.position, { x: item.x, y: item.y }))
+  }
+
+
+  /** Put an item in the room, or if it cannot go there, on a walkable spot beside the player */
+  placeInRoom (item: Item, x = item.x, y = item.y) {
+    item.x = x
+    item.y = y
+
+    if (this.canPlace(item)) {
+      log(`placing ${item.name} into room at { ${x}, ${y} }`, LOG_LEVEL.INFO)
+      this.mgSprites.addChild(item)
+    } else {
+      this.tossItem(item)
+    }
+  }
+
+
+  /** Put the held item where the cursor is: in an inventory slot, or the room */
+  dropHeld () {
+    const item = this.held
+    if (!item) return
+
+    this.moveHeldToPointer()
 
     // check if inventory hit
     const slot = this.inventory.getSlotOverlappingItem(item);
     if (slot) {
       log(`item dropped onto inventory slot ${slot.name}`)
 
-      const swappedItem = this.inventory.moveItemToInventory(item, slot);
-      if (swappedItem) {
-        this.mgSprites.add(swappedItem)
-      }
+      this.release(item)
+      const swapped = this.inventory.putInSlot(item, slot);
+      this.changeRoomText(`${item.name} placed`);
+      // the item that was there is now the one held
+      if (swapped) this.hold(swapped)
     } else if (inBounds(item, this.room)) {
       log('item hit room', LOG_LEVEL.DEBUG)
 
@@ -1486,27 +1578,17 @@ export default class Game extends Phaser.State {
       }, this)
 
       this.fgSprites.forEach(function (sprite) {
-        if (sprite.overlap(item)) {
-        // if (inBounds(item, sprite)) {
-          if (sprite.inputEnabled)
-            triggers.push(sprite.key + '-' + item.name)
-
-          log(`item overlapped foreground sprite`, LOG_LEVEL.DEBUG)
-          spriteHit = true
-        }
+        if (sprite.overlap(item) && sprite.inputEnabled)
+          triggers.push(sprite.key + '-' + item.name)
       }, this)
 
       this.blockGroup.forEach(function (block) {
         if (inBounds(item, block) && block.inputEnabled) { triggers.push(block.name + '-' + item.name) }
       }, this)
 
-      // place item under cursor if the location is walkable, and not hidden
-      if (!spriteHit && !this.isHidden(item) && this.pathing.findWay(this.player.position, {x: item.x, y: item.y })) {
-        log(`placing ${item.name} into room at { ${item.position.x}, ${item.position.y} }`, LOG_LEVEL.INFO)
-        this.mgSprites.addChild(item)
-      } else {
-        this.tossItem(item)
-      }
+      this.release(item)
+      this.changeRoomText(`${item.name} placed`);
+      this.placeInRoom(item)
 
       // fire events only once the item is in the room, so that they can remove it
       triggers.forEach(trigger => this.evalEvent(trigger))
@@ -1534,35 +1616,10 @@ export default class Game extends Phaser.State {
       y * window.app.scaleFactor);
 
     item.scale.setTo(0.5 * window.app.scaleFactor);
-    item.inputEnabled = true;
-    item.input.enableDrag(true, true);
-
+    this.enableItemInput(item);
     log(`spawn ${item.name} at x: ${item.position.x} y: ${item.position.y}`)
 
-    // check if item was in inventory, if so, remove from slot
-    item.events.onDragStart.add((draggedItem: Item) => {
-      log(`${draggedItem.name} picked up | parent ${(draggedItem.parent as Phaser.Group).name}`);
-
-      this.changeRoomText(`${draggedItem.name} picked up`);
-
-      if ((draggedItem.parent as Phaser.Group).name == 'inventory') {
-        log(`${draggedItem.name} is from inventory`, LOG_LEVEL.DEBUG)
-        this.inventory.removeItemFromInventory(draggedItem);
-      }
-
-      this.heldItem.addChild(draggedItem)
-    }, this)
-
-    // check drop location
-    item.events.onDragStop.add((draggedItem: Item) => {
-
-      this.changeRoomText(`${draggedItem.name} placed`);
-      this.heldItem.removeChild(draggedItem)
-
-      this.findItemDestination(draggedItem);
-
-      log(`${draggedItem.name} placed at { ${item.position.x}, ${item.position.y} } in ${(item.parent as Phaser.Group)?.name ?? 'nothing, an event removed it'}`)
-    }, this);
+    item.events.onInputDown.add(this.clickItem, this)
 
     this.mgSprites.add(item);
   }

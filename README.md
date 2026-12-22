@@ -26,7 +26,7 @@ npm run lint
 
 #### Room editor
 
-With the dev server running, open http://localhost:3000/editor.html to edit each room's two layers, switching between them with the Path and Priority buttons (or `1` and `2`). Left-drag paints and right-drag does the opposite; the flood fill tool fills a connected area the same way. Saving writes the current layer's file in `public/assets/json/`; reload the game to try it.
+With the dev server running, open http://localhost:3000/editor.html to edit each room's two layers, switching between them with the Edit mode dropdown (or `1` and `2`). Left-drag paints and right-drag does the opposite; the flood fill tool fills a connected area the same way. Saving writes the current layer's file in `public/assets/json/`; reload the game to try it.
 
 **Path** marks where the player can walk. Red cells are blocked.
 
@@ -38,9 +38,11 @@ With the dev server running, open http://localhost:3000/editor.html to edit each
 
 **New rooms** are added with the "New room…" button: pick a 320x200 background from `public/assets/screens/`, give the room a name and choose its music. It gets the next free `roomNN` id, a fully walkable grid and no doors.
 
-**Doors** (the third button, or `3`) connect rooms. Choose where a door leads, press "Add door" and drag out its click area; by default a matching door back is added to the other room, mirrored to the opposite side, for you to adjust there. A door has two points to drag: the entry point, where the player stands to leave and arrive, and a point off screen that the player walks to or from. Save writes the doors of every room you have changed.
+**Doors** (the Edit mode dropdown, or `3`) connect rooms. Choose where a door leads, press "Add door" and drag out its click area; by default a matching door back is added to the other room, mirrored to the opposite side, for you to adjust there. A door has two points to drag: the entry point, where the player stands to leave and arrive, and a point off screen that the player walks to or from. Save writes the doors of every room you have changed.
 
-**Blocks** (the fourth button, or `4`) are invisible areas that raise events. Press "Add block", drag out the area and name it. The name is the connection: clicking the block raises `name`, and dropping an item on it raises `name-item`, which events in `events.json` and quest steps in `quests.json` listen for. The right hand panel edits the selected block's events in `events.json`: add, reorder and remove actions for a click or for a dropped item. `say`, `wait`, `addItem`, `removeItem`, `killBlock` and `move` have their own fields, and other actions are edited as JSON. Quest steps are listed there but edited in `quests.json`.
+**Blocks** (the Edit mode dropdown, or `4`) are invisible areas that raise events. Press "Add block", drag out the area and name it. The name is the connection: clicking the block raises `name`, and dropping an item on it raises `name-item`, which events in `events.json` and quest steps in `quests.json` listen for. The right hand panel edits the selected block's events in `events.json`: add, reorder and remove actions for a click or for a dropped item. `say`, `wait`, `addItem`, `removeItem`, `killBlock` and `move` have their own fields, and other actions are edited as JSON. With no block selected, the panel edits the events for picking up an item from the floor of a room, named `pickup-item` (so a block cannot be named `pickup`); quest steps can use the same trigger. Quest steps are listed there, and edited in Quests mode.
+
+**Events** (the Edit mode dropdown, or `6`) lists every event in `events.json`, wherever it is raised, and edits its actions. Events are added by searching a registry of the names the game can raise (rooms, blocks, clickable sprites, items, quest steps and what actions raise when they finish): type part of a name, or letters in order, such as `hsaw` for `herman-saw`. Any name can still be typed, but one nothing raises is marked with a warning, in the event list and wherever a quest step uses it. Quest steps pick their trigger the same way. An event shows the blocks that raise it and the quest steps that also run on its trigger, as links to those blocks and steps. Blocks and quest steps are edited in their own modes, though a block's events are edited here or with the block.
 
 Saving a room's first priority map also adds its `"priority"` entry to `rooms.json`.
 

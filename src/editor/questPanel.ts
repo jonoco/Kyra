@@ -7,9 +7,11 @@ import { layersChanged } from './controls'
 import { element, message } from './dom'
 import {
   addAction, addCondition, addQuest, addStep, nameProblem as questNameProblem, removeQuest, renameQuest, allBlocks, moveAction, moveStep, removeAction, removeCondition, removeStep,
-  renameStep, selectedQuest, tidySelection, selectedStep, selectQuest, setAction, setCondition, setTrigger, triggerSuggestions
+  renameStep, selectedQuest, tidySelection, selectedStep, selectQuest, setAction, setCondition, setTrigger
 } from './quests'
 import { keepInspector, showInspector } from './inspector'
+import { NOTHING_RAISES, registry } from './registry'
+import { triggerPicker } from './triggerPicker'
 import { state } from './state'
 import { button, create, options } from './widgets'
 
@@ -47,10 +49,23 @@ const conditionRow = (index: number, condition: { step: string, complete: boolea
     button('×', 'Remove this condition', () => restructure(() => removeCondition(index))))
 }
 
-/** Offer what the trigger is likely to be, while letting anything be typed */
-const triggerInput = (input: HTMLInputElement) => {
-  input.setAttribute('list', 'triggers')
-  return input
+/** The trigger field, suggesting names the game raises, and a warning if the name is one it never does */
+const triggerField = (trigger: string) => {
+  const reg = registry()
+  const warning = create('small', { className: 'warning', textContent: NOTHING_RAISES })
+  const check = (name: string) => { warning.hidden = !name || registry().has(name) }
+  check(trigger)
+
+  return [
+    create('div', { className: 'field' }, create('span', {}, 'Trigger'), triggerPicker({
+      value: trigger,
+      title: 'What starts the step. Type part of a name to search',
+      // a field being left must not rebuild the panel under a click
+      onChoose: name => { keep(() => setTrigger(name)); check(name) }
+    })),
+    warning,
+    ...reg.has(trigger) ? [create('small', {}, reg.get(trigger).sources.map(s => s.text).join('; ') + '.')] : []
+  ]
 }
 
 const buildStep = () => {
@@ -88,11 +103,7 @@ const buildStep = () => {
         button('↓', 'Later', () => restructure(() => moveStep(index, 1)), index === quest.steps.length - 1),
         button('×', 'Remove this step', () => restructure(() => removeStep(index)))),
       create('label', { className: 'field' }, 'Name', nameInput),
-      create('label', { className: 'field' }, 'Trigger', triggerInput(create('input', {
-        type: 'text', value: step.trigger, spellcheck: false,
-        title: 'What starts the step: a room, a block, "block-item" for dropping an item on it, or "step-name" when a step completes',
-        onchange: event => keep(() => setTrigger((event.target as HTMLInputElement).value.trim()))
-      })))),
+      ...triggerField(step.trigger)),
     create('section', {},
       create('h2', {}, 'Only when'),
       ...step.conditions.length ? step.conditions.map((c, i) => conditionRow(i, c)) : [create('small', {}, 'Always.')],
@@ -130,7 +141,6 @@ export const listQuests = () => {
   element('stepList').replaceChildren(...(quest?.steps ?? []).map((s, i) =>
     entry(s.step || `(step ${i + 1})`, i === state.step, () => { state.step = i; layersChanged() })))
 
-  element('triggers').replaceChildren(...triggerSuggestions().map(t => new Option(t)))
   if (state.mode === 'quests') showStep()
 }
 

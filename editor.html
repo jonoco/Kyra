@@ -19,12 +19,13 @@
 
             <section>
                 <h2>Edit</h2>
-                <select id="mode" aria-label="Edit mode" title="What to edit. Path: where the player can walk. Priority: what can hide the player. Doors: the ways between rooms. Blocks: the areas that raise events. Quests: steps and what they do. Keys 1 to 5 switch">
+                <select id="mode" aria-label="Edit mode" title="What to edit. Path: where the player can walk. Priority: what can hide the player. Doors: the ways between rooms. Blocks: the areas that raise events. Quests: steps and what they do. Events: everything set off by a trigger. Keys 1 to 6 switch">
                     <option value="path">Path (1)</option>
                     <option value="priority">Priority (2)</option>
                     <option value="doors">Doors (3)</option>
                     <option value="blocks">Blocks (4)</option>
                     <option value="quests">Quests (5)</option>
+                    <option value="events">Events (6)</option>
                 </select>
             </section>
 
@@ -114,6 +115,13 @@
                 </div>
             </section>
 
+            <section class="events">
+                <h2>Events</h2>
+                <div id="eventList" class="list scroll"></div>
+                <div id="eventNew" class="field"></div>
+                <button id="eventDelete" title="Delete the event and its actions">Delete event</button>
+            </section>
+
             <section class="quests">
                 <h2>Quests</h2>
                 <select id="questSelect" aria-label="Quest"></select>
@@ -127,7 +135,6 @@
                     <div id="stepList" class="list"></div>
                     <button id="stepAdd">Add step</button>
                 </div>
-                <datalist id="triggers"></datalist>
             </section>
 
             <section>

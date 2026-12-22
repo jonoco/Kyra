@@ -3,7 +3,7 @@
  * the whole connection: clicking it raises "name", and dropping an item on it
  * raises "name-item".
  */
-import { eventWarnings } from './events'
+import { eventWarnings, PICKUP } from './events'
 import { state } from './state'
 import { Rect, regions, startChange, tidyRect } from './store'
 
@@ -15,6 +15,8 @@ export const selectedBlock = () => roomBlocks().find(b => b.name === state.selec
 export const nameProblem = (name: string, current?: string) => {
   // a hyphen separates the block from the item in an event's trigger
   if (!/^\w[\w ]{0,39}$/.test(name)) return 'use letters, numbers, spaces and underscores'
+  // an event for picking up an item is named pickup-item, as a block's would be
+  if (name === PICKUP) return `"${PICKUP}" is for events when an item is picked up`
   if (name !== current && roomBlocks().some(b => b.name === name)) return `this room already has a "${name}" block`
 }
 
@@ -79,7 +81,7 @@ export const connections = (name: string): Connection[] => {
     }))
 }
 
-export const blockWarnings = () => roomBlocks().flatMap(({ name }) => {
+export const blockWarnings = () => [...eventWarnings(PICKUP, roomBlocks().map(b => b.name)), ...roomBlocks().flatMap(({ name }) => {
   const found: string[] = []
   if (!connections(name).length)
     found.push(`Block ${name}: nothing listens for it, so clicking it does nothing.`)
@@ -87,4 +89,4 @@ export const blockWarnings = () => roomBlocks().flatMap(({ name }) => {
   if (state.rooms.some(r => r.name === name))
     found.push(`Block ${name}: it shares a room's name, so it also sets off that room's entry events.`)
   return [...found, ...eventWarnings(name, roomBlocks().map(b => b.name))]
-})
+})]

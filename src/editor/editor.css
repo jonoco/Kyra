@@ -38,7 +38,7 @@ h2 {
 #actions { padding: 10px 12px; border-top: 1px solid #38383f; }
 
 /* controls */
-button, select, input[type="number"] {
+button, select, input[type="number"], input[type="text"] {
     background: #34343c;
     color: inherit;
     border: 1px solid #4a4a55;
@@ -90,3 +90,47 @@ footer {
 footer .hint { margin-left: auto; color: #888; }
 #message { color: #ffcf66; }
 #warnings { color: #ff8a80; }
+
+/* new room dialog */
+dialog {
+    width: min(900px, 92vw);
+    height: min(720px, 90vh);
+    padding: 0;
+    background: #26262c;
+    color: inherit;
+    border: 1px solid #4a4a55;
+    border-radius: 8px;
+}
+dialog::backdrop { background: rgba(0, 0, 0, .6); }
+dialog form { height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+dialog h1 { margin: 0; font-size: 16px; }
+dialog .row { gap: 20px; }
+dialog .row > .field { flex-wrap: nowrap; }
+#newRoomName { width: 300px; }
+fieldset { flex: 1; min-height: 0; margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; }
+legend { padding: 0 0 6px; }
+#backgrounds {
+    flex: 1;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    align-content: start;
+    gap: 8px;
+}
+#backgrounds label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+}
+#backgrounds label:has(input:checked) { border-color: #5b92ee; background: #2f6fdb33; }
+#backgrounds label:has(input:focus-visible) { border-color: #999; }
+/* still focusable and required, but the thumbnail is what is seen */
+#backgrounds input { position: absolute; opacity: 0; pointer-events: none; }
+#backgrounds img { width: 100%; aspect-ratio: 8 / 5; image-rendering: pixelated; }
+#backgrounds small { color: #999; }
+.buttons { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+#newRoomError { margin-right: auto; color: #ff8a80; }

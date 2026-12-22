@@ -1,0 +1,170 @@
+import { access, readdir, readFile, writeFile } from 'node:fs/promises'
+import type { IncomingMessage, ServerResponse } from 'node:http'
+import { join } from 'node:path'
+import type { Plugin } from 'vite'
+import { createGrid, decodeGrid, encodeGrid } from '../src/pathgrid'
+import { decodePriorityMap } from '../src/prioritymap'
+import { addRoom, setPriority } from './rooms-json.mts'
+
+/** An error to send back, rather than a fault in the server */
+class Refusal extends Error {
+  status: number
+
+  constructor (message: string, status = 400) {
+    super(message)
+    this.status = status
+  }
+}
+
+/**
+ * Lets the room editor read and change the game's files. Part of the dev server
+ * only.
+ *
+ * GET  /__editor/backgrounds  images that can be used as room art
+ * POST /__editor/room         {text, music, path}: add a room
+ * POST /__save-grid?file=room01.json  with an encoded layer as the body. Files
+ *   named *-priority.json are priority maps, the rest path grids. Add
+ *   &room=room01 (and &alternate=1) to point that room at a priority map.
+ */
+export default function editorApi (): Plugin {
+  return {
+    name: 'kyra-editor-api',
+    apply: 'serve',
+    configureServer (server) {
+      const assets = join(server.config.publicDir, 'assets')
+      const json = join(assets, 'json')
+      const roomsFile = join(json, 'rooms.json')
+
+      const readJson = async (req: IncomingMessage) => {
+        // a JSON content type stops other web sites posting here without a CORS preflight
+        if (req.method !== 'POST' || req.headers['content-type'] !== 'application/json')
+          throw new Refusal('expected a JSON POST', 405)
+
+        let body = ''
+        for await (const chunk of req) {
+          body += chunk
+          if (body.length > 1e6) throw new Refusal('request is too large', 413)
+        }
+
+        return JSON.parse(body)
+      }
+
+      /** Full-screen images, which is what the game draws a room from */
+      const backgrounds = async () => {
+        const found: string[] = []
+
+        for (const file of (await readdir(join(assets, 'screens'))).sort()) {
+          if (!file.endsWith('.png')) continue
+
+          // a PNG's width and height follow its signature and first chunk header
+          const header = await readFile(join(assets, 'screens', file))
+          if (header.readUInt32BE(16) === 320 && header.readUInt32BE(20) === 200)
+            found.push(`assets/screens/${file}`)
+        }
+
+        return found
+      }
+
+      const exists = (file: string) => access(file).then(() => true, () => false)
+
+      const createRoom = async (req: IncomingMessage) => {
+        const { text, music, path } = await readJson(req)
+
+        if (typeof text !== 'string' || !text.trim() || text.length > 100)
+          throw new Refusal('a room needs a name of up to 100 characters')
+        const tracks = JSON.parse(await readFile(join(json, 'music.json'), 'utf8'))
+        if (music !== null && !Object.hasOwn(tracks, music)) throw new Refusal(`no music named "${music}"`)
+        if (!(await backgrounds()).includes(path)) throw new Refusal(`no background "${path}"`)
+
+        const rooms = await readFile(roomsFile, 'utf8')
+        // the number after the highest in use, passing over any stray grid files
+        let number = Math.max(0, ...JSON.parse(rooms).rooms.map((r: { name: string }) =>
+          Number(r.name.replace('room', '')) || 0))
+        let name: string
+        do {
+          name = `room${String(++number).padStart(2, '0')}`
+        } while (await exists(join(json, `${name}.json`)))
+
+        const grid = `assets/json/${name}.json`
+        const updated = addRoom(rooms, {
+          name, alt: null, text: text.trim(), music,
+          items: [], sprites: [], blocks: [], entities: [],
+          grid, path, doors: []
+        })
+
+        // the grid first, so rooms.json never names a missing file
+        await writeFile(join(json, `${name}.json`), JSON.stringify(encodeGrid(createGrid(320, 200))) + '\n')
+        await writeFile(roomsFile, updated)
+
+        return { name }
+      }
+
+      const saveLayer = async (req: IncomingMessage) => {
+        const data = await readJson(req)
+        const query = new URL(req.url, 'http://localhost').searchParams
+        const file = query.get('file') || ''
+        const room = query.get('room')
+
+        // room layer files only: no paths, and never rooms.json itself
+        if (!/^room[\w-]*\.json$/.test(file) || file === 'rooms.json')
+          throw new Refusal(`files are named room*.json, not "${file}"`)
+        if (data.width !== 320 || data.height !== 200) throw new Refusal('layer must be 320x200')
+
+        if (file.endsWith('-priority.json')) {
+          const isByte = (value: unknown) => Number.isInteger(value) && (value as number) >= 0
+          if (!data.runs.every(isByte) || data.runs.some((v: number, i: number) => i % 2 === 0 && v > 199))
+            throw new Refusal('priority runs must be pairs of a baseline (0-199) and a length')
+          decodePriorityMap(data)
+        } else {
+          decodeGrid(data)
+        }
+
+        // work out the new rooms.json first, so a bad request writes nothing
+        let rooms: string
+        if (room) {
+          if (!file.endsWith('-priority.json')) throw new Refusal('only priority maps are added to rooms.json')
+          rooms = setPriority(await readFile(roomsFile, 'utf8'),
+            room, query.get('alternate') === '1', `assets/json/${file}`)
+        }
+
+        await writeFile(join(json, file),
+          JSON.stringify({ width: data.width, height: data.height, runs: data.runs }) + '\n')
+        if (rooms) await writeFile(roomsFile, rooms)
+      }
+
+      const route = (path: string, handler: (req: IncomingMessage) => Promise<unknown>) => {
+        server.middlewares.use(path, async (req: IncomingMessage, res: ServerResponse) => {
+          try {
+            const result = await handler(req)
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify(result ?? {}))
+          } catch (error) {
+            res.statusCode = error instanceof Refusal ? error.status : 400
+            res.end(error instanceof Refusal ? error.message : String(error))
+          }
+        })
+      }
+
+      // Vite only learns of a new public file when its watcher gets to it, and until
+      // then answers with the page. Room data is read back as soon as it is written.
+      server.middlewares.use('/assets/json', async (req, res, next) => {
+        const file = req.url.split('?')[0].slice(1)
+        if (!/^[\w-]+\.json$/.test(file)) return next()
+
+        try {
+          const body = await readFile(join(json, file))
+          res.setHeader('Content-Type', 'application/json')
+          res.setHeader('Cache-Control', 'no-cache')
+          res.end(body)
+        } catch {
+          res.statusCode = 404
+          res.end(`no file ${file}`)
+        }
+      })
+
+      route('/__editor/backgrounds', backgrounds)
+      route('/__editor/room', createRoom)
+      route('/__save-grid', saveLayer)
+    }
+  }
+}

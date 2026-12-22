@@ -14,6 +14,7 @@
             <section>
                 <h2>Room</h2>
                 <select id="room" aria-label="Room"></select>
+                <button id="newRoomButton">New room…</button>
             </section>
 
             <section>
@@ -98,6 +99,25 @@
             <span class="hint">Scroll to move, Cmd/Ctrl+scroll to zoom, space-drag or middle-drag to pan.</span>
         </footer>
     </div>
+
+    <dialog id="newRoom" aria-labelledby="newRoomTitle">
+        <form>
+            <h1 id="newRoomTitle">New room</h1>
+            <div class="row">
+                <label class="field">Name <input id="newRoomName" type="text" required maxlength="100" placeholder="Shown in the game, e.g. Dark forest"></label>
+                <label class="field">Music <select id="newRoomMusic"></select></label>
+            </div>
+            <fieldset>
+                <legend>Background</legend>
+                <div id="backgrounds"></div>
+            </fieldset>
+            <div class="buttons">
+                <span id="newRoomError"></span>
+                <button type="button" id="newRoomCancel">Cancel</button>
+                <button type="submit" id="newRoomCreate">Create</button>
+            </div>
+        </form>
+    </dialog>
 
     <script type="module" src="/src/editor/main.ts"></script>
 </body>

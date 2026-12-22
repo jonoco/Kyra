@@ -626,6 +626,20 @@
 					"animation": null
 				}
 			]
+		},
+		{
+			"name": "room20",
+			"alt": null,
+			"text": "A stump",
+			"music": null,
+			"items": [],
+			"sprites": [],
+			"blocks": [],
+			"entities": [],
+			"grid": "assets/json/room20.json",
+			"priority": "assets/json/room20-priority.json",
+			"path": "assets/screens/stump.png",
+			"doors": []
 		}
 	]
 }

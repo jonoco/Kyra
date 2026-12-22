@@ -36,6 +36,8 @@ With the dev server running, open http://localhost:3000/editor.html to edit each
 - Paint the object with it. To change the baseline of an existing region, set the new number and flood fill the region.
 - Alt-click a region, or use the Regions buttons, to paint with its baseline again.
 
+**New rooms** are added with the "New room…" button: pick a 320x200 background from `public/assets/screens/`, give the room a name and choose its music. It gets the next free `roomNN` id, a fully walkable grid and no doors.
+
 Saving a room's first priority map also adds its `"priority"` entry to `rooms.json`.
 
 Game assets are in `public/assets/`. In game, `1` toggles music and `~` cycles the debug views.

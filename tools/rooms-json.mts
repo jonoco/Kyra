@@ -1,6 +1,6 @@
 /**
- * Point a room in rooms.json at its priority map, changing no other text, so
- * the hand-formatted file keeps its layout.
+ * Edits to rooms.json that change no other text, so the hand-formatted file
+ * keeps its layout.
  */
 
 interface Property {
@@ -79,13 +79,15 @@ const elements = (text: string, at: number) => {
 }
 
 /**
+ * Point a room at its priority map
+ *
  * @param text contents of rooms.json
  * @param name the room to change
  * @param alternate change the room's alternate version rather than the room
  * @param path value for the "priority" property
  * @returns the new contents
  */
-export default function setPriority (text: string, name: string, alternate: boolean, path: string): string {
+export function setPriority (text: string, name: string, alternate: boolean, path: string): string {
   const data = JSON.parse(text)
   const index = data.rooms.findIndex((room: { name: string }) => room.name === name)
   if (index < 0) throw new Error(`rooms.json has no room "${name}"`)
@@ -112,4 +114,27 @@ export default function setPriority (text: string, name: string, alternate: bool
   return after
     ? text.slice(0, after.valueEnd) + `,${newline}${indent}${property}` + text.slice(after.valueEnd)
     : text.slice(0, beside.keyStart) + `${property},${newline}${indent}` + text.slice(beside.keyStart)
+}
+
+/**
+ * Add a room to the end of the list
+ *
+ * @param text contents of rooms.json
+ * @param room the new entry
+ * @returns the new contents
+ */
+export function addRoom (text: string, room: object): string {
+  JSON.parse(text)
+  const rooms = properties(text, skipSpace(text, 0)).get('rooms')
+  const starts = elements(text, rooms.valueStart)
+  if (!starts.length) throw new Error('rooms.json has no rooms to follow')
+
+  // indented like the entry before it
+  const last = starts[starts.length - 1]
+  const end = endOfValue(text, last)
+  const indent = text.slice(text.lastIndexOf('\n', last) + 1, last)
+  const newline = text.includes('\r\n') ? '\r\n' : '\n'
+  const entry = JSON.stringify(room, null, '\t').split('\n').join(newline + indent)
+
+  return text.slice(0, end) + `,${newline}${indent}${entry}` + text.slice(end)
 }

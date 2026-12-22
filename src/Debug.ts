@@ -60,7 +60,7 @@ export default class Debugger {
 
     this.addDebugText(`Room: ${this.state.currentRoom.name}`);
     this.addDebugText(`Input enabled: ${this.state.input.enabled ? 'input on' : 'input off'}`)
-    this.addDebugText(`Events queue length : ${this.state.eventQueue.length}`);
+    this.addDebugText(`Events queue length : ${this.state.queue.length}`);
     this.addDebugText(`Player position: ${this.state.player.x}, ${this.state.player.y}\
     [${Math.floor(this.state.player.x/window.app.scaleFactor)}, ${Math.floor(this.state.player.y/window.app.scaleFactor)}]`);
     

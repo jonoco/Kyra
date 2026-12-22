@@ -18,8 +18,12 @@ import {
 } from '../Action'
 import { Event, parseEvents } from '../Event'
 import { parseQuests, Quest } from '../Quest'
+import ActionQueue from '../ActionQueue'
 import { onDebug, enterRoom } from '../signals'
 import Sprite from '../Sprite';
+
+/** Called by an action once it has finished, with the event key it raises */
+type Done = (trigger?: string) => void
 
 const colorAtlas = {
   "herman" : "#ffcc99",
@@ -49,7 +53,11 @@ export default class Game extends Phaser.State {
   doorDebug: Phaser.Group;
   doorGroup: Phaser.Group;
   doors: DoorData[];
-  eventQueue: Array<any>;
+  queue: ActionQueue<Action>;
+  /** true from leaving one room until the next one is open */
+  changingRoom: boolean;
+  speechDone: () => void;
+  speechEvent: Phaser.TimerEvent;
   events: Event[];
   fgSprites: Phaser.Group;
   gui: Phaser.Image;
@@ -85,7 +93,14 @@ export default class Game extends Phaser.State {
     this.playMusic = true;
 
     // event variables
-    this.eventQueue = [];
+    this.queue = new ActionQueue<Action>((action, finish) => {
+      this.executeAction(action, trigger => {
+        if (trigger !== undefined) this.queueTriggered(trigger)
+        finish()
+      })
+    })
+    this.changingRoom = false;
+    this.speechDone = null;
 
     // sprite variables
     this.bgSprites;
@@ -174,11 +189,9 @@ export default class Game extends Phaser.State {
   update () {
     this.physics.arcade.overlap(this.player, this.doorGroup, this.peekInDoor, null, this);
 
-    if (this.eventQueue.length) {
-        this.enableInput(false);
-    } else {
-        this.enableInput(true);
-    }
+    // while a sequence runs, input is only on so that its last line can be skipped
+    const skippable = this.speech.alive && !this.queue.length
+    this.enableInput(!this.changingRoom && (!this.queue.busy || skippable))
   }
 
 
@@ -194,7 +207,7 @@ export default class Game extends Phaser.State {
    */
   quitGame () {
     // the game is over: drop anything still queued so input is enabled for the end screen
-    this.eventQueue = [];
+    this.queue.clear()
 
     const blockBg = this.make.graphics();
     blockBg.beginFill(0x000000, 1);
@@ -230,36 +243,38 @@ export default class Game extends Phaser.State {
    * @param {String} trigger name of an event
    */
   evalEvent (trigger: string) {
+    this.queueTriggered(trigger)
+    this.startQueue()
+  }
+
+
+  /**
+   * Queue the actions that an event key sets off
+   */
+  queueTriggered (trigger: string) {
     dlog(`${trigger} has triggered`)
 
     for (let event of this.events.filter(e => e.trigger == trigger)) {
-      this.queueActions(event.actions)
+      this.queue.add(event.actions)
     }
-    
+
     for (let quest of this.quests) {
-      let actions = quest.updateQuest(trigger)
-      this.queueActions(actions)
+      this.queue.add(quest.updateQuest(trigger))
+    }
+  }
+
+
+  /**
+   * Run queued actions, if they aren't running already
+   */
+  startQueue () {
+    // a new sequence interrupts the player's own walking
+    if (!this.queue.busy && this.queue.length) {
+      this.stopMoving()
+      this.closeDoor()
     }
 
-    this.popEventQueue()
-  }
-
-
-  /**
-   * Add actions to the action queue
-   */
-  queueActions (actions: Action[]) {
-    this.eventQueue = [...this.eventQueue, ...actions]
-  }
-
-
-  /**
-   * Pop next event from the event queue and execute it
-   */
-  popEventQueue () {
-    let event = this.eventQueue.shift()
-    if (event)
-      this.executeAction(event)
+    this.queue.next()
   }
 
 
@@ -267,8 +282,9 @@ export default class Game extends Phaser.State {
    * Determine event type then execute it
    *
    * @param {Action} action event object to execute
+   * @param done called once the action has finished, with the event key it raises
    */
-  executeAction (action: Action) {
+  executeAction (action: Action, done: Done) {
     /*
     Concept of `event` is being replaced by `actions`
     */
@@ -276,32 +292,33 @@ export default class Game extends Phaser.State {
     dlog(`executing event: ${action.getType()}`)
 
     switch (action.type) {
-      case ActionType.addItem:     return this.addItem(action as AddItemAction)
-      case ActionType.altRoom:     return this.altRoom(action as AltRoomAction)
-      case ActionType.killBlock:   return this.killBlock(action as KillBlockAction)
-      case ActionType.killSprite:  return this.killSprite(action as KillSpriteAction)
-      case ActionType.modAttr:     return this.modAttribute(action as ModAttrAction)
-      case ActionType.modMeta:     return this.modMeta(action as ModMetaAction)
-      case ActionType.modRoomMeta: return this.modRoomMeta(action as ModRoomMetaAction)
-      case ActionType.move:        return this.move(action as MoveAction)
-      case ActionType.moveSprite:  return this.tweenSprite(action as MoveSpriteAction)
-      case ActionType.playAnim:    return this.playAnimation(action as PlayAnimAction)
-      case ActionType.putSprite:   return this.putSprite(action as PutSpriteAction)
+      case ActionType.addItem:     return this.addItem(action as AddItemAction, done)
+      case ActionType.altRoom:     return this.altRoom(action as AltRoomAction, done)
+      case ActionType.killBlock:   return this.killBlock(action as KillBlockAction, done)
+      case ActionType.killSprite:  return this.killSprite(action as KillSpriteAction, done)
+      case ActionType.modAttr:     return this.modAttribute(action as ModAttrAction, done)
+      case ActionType.modMeta:     return this.modMeta(action as ModMetaAction, done)
+      case ActionType.modRoomMeta: return this.modRoomMeta(action as ModRoomMetaAction, done)
+      case ActionType.move:        return this.move(action as MoveAction, done)
+      case ActionType.moveSprite:  return this.tweenSprite(action as MoveSpriteAction, done)
+      case ActionType.playAnim:    return this.playAnimation(action as PlayAnimAction, done)
+      case ActionType.putSprite:   return this.putSprite(action as PutSpriteAction, done)
       case ActionType.quit:        return this.quitGame()
-      case ActionType.removeItem:  return this.removeItem(action as RemoveItemAction)
-      case ActionType.say:         return this.say(action as SayAction)
-      case ActionType.sayAnim:     return this.sayAnim(action as SayAnimAction)
-      case ActionType.signal:      return this.evalEvent((action as SignalAction).signal)
-      case ActionType.stepCompletion: return this.completeStep(action as StepCompletionAction)
-      case ActionType.togAnim:     return this.toggleAnimation(action as TogAnimAction)
-      case ActionType.turn:        return this.turnPlayer(action as TurnAction)
-      case ActionType.wait:        return this.wait(action as WaitAction)
+      case ActionType.removeItem:  return this.removeItem(action as RemoveItemAction, done)
+      case ActionType.say:         return this.say(action as SayAction, done)
+      case ActionType.sayAnim:     return this.sayAnim(action as SayAnimAction, done)
+      case ActionType.signal:      return done((action as SignalAction).signal)
+      case ActionType.stepCompletion: return this.completeStep(action as StepCompletionAction, done)
+      case ActionType.togAnim:     return this.toggleAnimation(action as TogAnimAction, done)
+      case ActionType.turn:        return this.turnPlayer(action as TurnAction, done)
+      case ActionType.wait:        return this.wait(action as WaitAction, done)
+      default:                     return done()
     }
   }
 
   // Events
 
-  completeStep(action: StepCompletionAction) {
+  completeStep (action: StepCompletionAction, done: Done) {
     log(`completing step ${action.step.step}`, LOG_LEVEL.DEBUG)
 
     if (action.step.complete)
@@ -309,25 +326,25 @@ export default class Game extends Phaser.State {
 
     action.step.complete = true
 
-    this.evalEvent(`step-${action.step.step}`)
+    done(`step-${action.step.step}`)
   }
 
   /**
    * Spawn a new sprite
    */
-  putSprite (action: PutSpriteAction) {
+  putSprite (action: PutSpriteAction, done: Done) {
     dlog(`put sprite ${action.sprite} to [${action.x}, ${action.y}]`)
 
     let spriteData = this.spritesJSON.find(s => s.name == action.sprite)
     this.createSprite(spriteData, action.x, action.y, action.layer)    
 
-    this.evalEvent(`put-${action.sprite}`);
+    done(`put-${action.sprite}`);
   }
 
   /**
    * Remove block, e.g. after executing one-time block
    */
-  killBlock (action: KillBlockAction) {
+  killBlock (action: KillBlockAction, done: Done) {
     let blockName = action.block
 
     let block: Block = this.blockGroup.getByName(blockName);
@@ -339,6 +356,8 @@ export default class Game extends Phaser.State {
           this.currentRoom.blocks.splice(j, 1);
         }
     }
+
+    done()
   }
 
 
@@ -426,6 +445,8 @@ export default class Game extends Phaser.State {
         this.game, blockData.x, blockData.y, blockData.name, blockData.height, blockData.width);
 
       block.events.onInputDown.add((b: Block) => {
+        if (this.skipSpeech()) return
+
         dlog(`clicked block ${b.name}`)
         this.stopMoving();
         this.evalEvent(b.name);
@@ -530,13 +551,16 @@ export default class Game extends Phaser.State {
 
       sprite.inputEnabled = true;
       if (action.click) {
-        sprite.events.onInputDown.add(function (data) {
-          this.evalEvent(sprite.key);
+        sprite.events.onInputDown.add(function () {
+          if (this.skipSpeech()) return
+
+          this.queueTriggered(sprite.key);
 
           if (action.click.text) {
-            this.say(new SayAction('say', { text: action.click.text, sprite: 'player', color: 'player' }));
+            this.queue.add([new SayAction('say', { text: action.click.text, sprite: 'player', color: 'player' })]);
           }// if has text on click
 
+          this.startQueue();
         }, this);
       }// if has click action
 
@@ -651,19 +675,13 @@ export default class Game extends Phaser.State {
    */
   createInputs () {
     this.room.events.onInputUp.add((obj: any, pointer: Phaser.Pointer, isOver: boolean) => {
-      if (this.speech.alive) {
-        this.speech.kill();
-        return null;
-      }
+      if (this.skipSpeech()) return
 
       this.closeDoor();
       this.stopMoving();
       
       let { x, y } = this.game.input.position;
-      this.move(
-        new MoveAction(
-          'move', 
-          { x: x / window.app.scaleFactor, y: y / window.app.scaleFactor }))
+      this.walkTo({ x, y })
     }, this);
   }
 
@@ -774,7 +792,7 @@ export default class Game extends Phaser.State {
 
 
   // Sprite talking
-  say (action: SayAction, onComplete: () => void = null) {
+  say (action: SayAction, done: Done) {
     let text = action.text
     let key = action.sprite
     let color = action.color
@@ -800,26 +818,34 @@ export default class Game extends Phaser.State {
       this.speech.y = 40
     }
 
-    this.speech.events.onKilled.addOnce(function () {
-      this.evalEvent(sprite.key);
-    }, this);
+    this.speechDone = () => done(sprite.key as string)
+    this.speechEvent = this.time.events.add(text.split(' ').length * 400, this.endSpeech, this)
+  }
 
-    var length = text.split(' ').length;
-    var timer = this.time.create();
-    timer.add(length*400, function () {
-      this.speech.kill();
 
-      if (onComplete)
-        onComplete()
+  /** Remove the current line, whether it timed out or was skipped */
+  endSpeech () {
+    const speechDone = this.speechDone
+    if (!speechDone) return
 
-    }, this);
+    this.speechDone = null
+    this.time.events.remove(this.speechEvent)
+    this.speech.kill()
+    speechDone()
+  }
 
-      timer.start();
+
+  /** A click while someone is talking only skips the line */
+  skipSpeech () {
+    if (!this.speech.alive) return false
+
+    this.endSpeech()
+    return true
   }
 
 
   // Change player sprite frame
-  turnPlayer (action: TurnAction) {
+  turnPlayer (action: TurnAction, done: Done) {
     let direction = action.direction
     dlog('turning ' + direction);
     // the idle animation faces this way; without it the new frame is overwritten
@@ -831,41 +857,34 @@ export default class Game extends Phaser.State {
       this.player.frameName = 'stand-right';
     }
 
-    this.evalEvent(direction);
+    done(direction);
   }
 
 
   // Delay events
-  wait (action: WaitAction) {
+  wait (action: WaitAction, done: Done) {
     let time = action.duration
 
     dlog('wait called for ' + time + ' ms');
 
-    var timer;
-    timer ? timer.destroy():null;
-
-    timer = this.time.create()
-    timer.add(time, function () {
-      this.evalEvent(time);
-    }, this)
-    timer.start();
+    this.time.events.add(time, () => done())
   }
 
 
   // Change sprite animation
-  toggleAnimation (action: TogAnimAction) {
+  toggleAnimation (action: TogAnimAction, done: Done) {
     var sprite = action.sprite;
     var animation = action.animName;
     var toggle = action.start;
 
     this.spritesJSON.find(s => s.name == sprite).animations[animation].start = toggle;
 
-    this.evalEvent(animation);
+    done(animation);
   }
 
 
   // Modify a sprite's meta information
-  modMeta (action: ModMetaAction) {
+  modMeta (action: ModMetaAction, done: Done) {
     var sprite = action.sprite;
     var attr = action.attr;
     var val = action.value;
@@ -873,12 +892,12 @@ export default class Game extends Phaser.State {
     let spriteData = this.spritesJSON.find(s => s.name == sprite)
     spriteData[attr] = val;
 
-    this.evalEvent(`mod-${sprite}-${attr}`);
+    done(`mod-${sprite}-${attr}`);
   }
 
 
   // Modify a room's meta information
-  modRoomMeta (action: ModRoomMetaAction) {
+  modRoomMeta (action: ModRoomMetaAction, done: Done) {
     var room = action.room;
     var attr = action.attr;
     var value = action.value;
@@ -891,12 +910,12 @@ export default class Game extends Phaser.State {
       roomData[attr] = value;
     }
 
-    this.evalEvent(`${room}-${attr}`);
+    done(`${room}-${attr}`);
   }
 
 
   // Modify an object's meta information
-  modAttribute (action: ModAttrAction) {
+  modAttribute (action: ModAttrAction, done: Done) {
     // much more powerful function to modify sprites, images
     // can find objects within groups
     // this.world.set(child, key, value);
@@ -906,12 +925,12 @@ export default class Game extends Phaser.State {
 
     let sprite = this.getSprite(key);
     sprite[attr] = value
-    this.evalEvent('mod-' + key);
+    done('mod-' + key);
   }
 
 
   // Play sprite animation
-  playAnimation (action: PlayAnimAction) {
+  playAnimation (action: PlayAnimAction, done: Done) {
     log(`play anim ${action.animName} for sprite ${action.sprite}`)
 
     var key = action.sprite;
@@ -928,7 +947,7 @@ export default class Game extends Phaser.State {
 
     sprite.events.onAnimationComplete.addOnce(function () {
       hide ? this.showSprite(sprite, false):null;
-      this.evalEvent(animName);
+      done(animName);
     }, this);
 
     sprite.animations.play(animName, null, loop, kill);
@@ -936,7 +955,7 @@ export default class Game extends Phaser.State {
 
 
   // Play animation with simultaneous speech
-  sayAnim (action: SayAnimAction) {
+  sayAnim (action: SayAnimAction, done: Done) {
     // event called by call to this.say()
     dlog(`sayAnim: ${action.sprite} anim: ${action.animName}`)
 
@@ -953,7 +972,10 @@ export default class Game extends Phaser.State {
 
     this.say(
       new SayAction('say', { text, sprite: key, color }),
-      () => this.showSprite(sprite, !hide));
+      trigger => {
+        this.showSprite(sprite, !hide)
+        done(trigger)
+      });
 
     if (!loop)
         sprite.events.onAnimationComplete.addOnce(() => this.showSprite(sprite, !hide), this)
@@ -963,18 +985,18 @@ export default class Game extends Phaser.State {
 
 
   // Add an item to the room
-  addItem (action: AddItemAction) {
+  addItem (action: AddItemAction, done: Done) {
     // todo; create item class
     var item = { name: action.item, x: action.x, y: action.y };
     this.currentRoom.items.push(item);
     this.spawnItem(item);
 
-    this.evalEvent(action.item);
+    done(action.item);
   }
 
 
   // Remove an item from the room
-  removeItem (action: RemoveItemAction) {
+  removeItem (action: RemoveItemAction, done: Done) {
     dlog(`removing item ${action.item}`)
     
     let itemName = action.item
@@ -997,12 +1019,12 @@ export default class Game extends Phaser.State {
 
     this.itemGroup.remove(removeItem)
 
-    this.evalEvent('remove-' + itemName)
+    done('remove-' + itemName)
   }
 
 
   // Change room to alternate version
-  altRoom (action: AltRoomAction) {
+  altRoom (action: AltRoomAction, done: Done) {
     let { roomName } = action;
 
     log(`altering ${roomName}`);
@@ -1028,18 +1050,18 @@ export default class Game extends Phaser.State {
     this.closeRoom()
     this.loadRoomAssets(this.currentRoom)
     
-    this.evalEvent(`alt-${roomName}`);
+    done(`alt-${roomName}`);
   }
 
 
   // Remove sprite by name
-  killSprite (action: KillSpriteAction) {
+  killSprite (action: KillSpriteAction, done: Done) {
     let spriteName = action.sprite
 
     let sprite = this.getSprite(spriteName);
     sprite.destroy();
 
-    this.evalEvent(`kill-${spriteName}`);
+    done(`kill-${spriteName}`);
   }
 
 
@@ -1048,6 +1070,8 @@ export default class Game extends Phaser.State {
 
   // Move with intent to change rooms
   moveToDoor (door: Door) {
+    if (this.skipSpeech()) return
+
     dlog(`moving to door ${door.name} at { ${door.entry.x}, ${door.entry.y} }`)
 
     this.stopMoving()
@@ -1055,30 +1079,30 @@ export default class Game extends Phaser.State {
     
     door.open = true;
     
-    this.move(
-      new MoveAction(
-        'move',
-        {
-          x: door.entry.x,
-          y: door.entry.y
-        }
-    ))
+    this.walkTo({
+      x: door.entry.x * window.app.scaleFactor,
+      y: door.entry.y * window.app.scaleFactor
+    })
   }
 
 
   /** Move player to scaled position */ 
-  move (action: MoveAction) {
-    let position = {x: action.x, y: action.y}
+  move (action: MoveAction, done: Done) {
+    this.walkTo({x: action.x, y: action.y}, () => done('moved'))
+  }
 
+
+  /** Walk the player to a point on screen */
+  walkTo (position: Point, onArrive: () => void = null) {
     dlog(`move to { ${position.x}, ${position.y} }`)
 
     let path = this.pathing.findWay(this.player.position, position);
-    
-    if (!path) {
-      dlog(`no path found to travel`)
-      this.tweenComplete();
+
+    if (path) {
+      this.tweenPath(path, onArrive);
     } else {
-      this.tweenPath(path);
+      dlog(`no path found to travel`)
+      if (onArrive) onArrive();
     }
   }
 
@@ -1087,8 +1111,8 @@ export default class Game extends Phaser.State {
   stopMoving () {
     dlog('stop movement')
 
-    if (this.tween) {
-      this.tween.stop(true);
+    if (this.tween && this.tween.isRunning) {
+      this.tween.stop();
       this.tweens.remove(this.tween);
     }
   }
@@ -1117,7 +1141,7 @@ export default class Game extends Phaser.State {
     // let myDoor = this.currentRoom.doors[this.door.name];
     this.previousRoom = this.currentRoom;
 
-    this.enableInput(false);
+    this.changingRoom = true;
 
     // use exit animation if present
     if (this.door.animation && this.door.animation.exit) {
@@ -1285,26 +1309,20 @@ export default class Game extends Phaser.State {
   }
 
 
-  // Signal player tweening complete
-  tweenComplete () {
-    this.evalEvent('moved');
-  }
-
-
   // Move a sprite
-  tweenSprite (action: MoveSpriteAction) {
-    if (action.animName)
-      this.playAnimation(
-        new PlayAnimAction(
-          'playAnim',
-          {sprite: action.sprite, animName: action.animName, kill: false,  hide: false}));
-
+  tweenSprite (action: MoveSpriteAction, done: Done) {
     var path = action.path;
     var key = action.sprite;
     var sprite = this.getSprite(key);
 
-    this.tween = this.add.tween(sprite);
-    this.tween.onComplete.addOnce(this.tweenComplete, this);
+    if (action.animName) {
+      // plays for as long as the sprite moves, so there is nothing to wait for
+      this.showSprite(sprite, true);
+      sprite.animations.play(action.animName, null, this.spritesJSON.find(s => s.name == key).animations[action.animName].loop);
+    }
+
+    const tween = this.add.tween(sprite);
+    tween.onComplete.addOnce(() => done('moved'));
 
     var prevX = sprite.position.x/this.pathing.tileSize;
     var prevY = sprite.position.y/this.pathing.tileSize;
@@ -1318,29 +1336,29 @@ export default class Game extends Phaser.State {
       dist = this.physics.arcade.distanceBetween({x: x, y: y}, {x: prevX, y: prevY});
 
       if (i == path.length - 1) {
-        this.tween.to( { x: x*this.pathing.tileSize, y: y*this.pathing.tileSize }, dist*this.speed);
+        tween.to( { x: x*this.pathing.tileSize, y: y*this.pathing.tileSize }, dist*this.speed);
       } else if (x == prevX || y == prevY && i%3) {
         // pass
       }  else {
-        this.tween.to( { x: x*this.pathing.tileSize, y: y*this.pathing.tileSize }, dist*this.speed);
+        tween.to( { x: x*this.pathing.tileSize, y: y*this.pathing.tileSize }, dist*this.speed);
         prevX = x;
         prevY = y;
       }
     }
 
-    this.tween.start();
+    tween.start();
   }
 
 
   // Move player along path
-  tweenPath (path: [[number, number]]) {
+  tweenPath (path: [[number, number]], onArrive: () => void = null) {
     if (!path) {
       log(`null path, cannot tween path`, LOG_LEVEL.ERROR)
       return
     }
 
     this.tween = this.add.tween(this.player);
-    this.tween.onComplete.addOnce(this.tweenComplete, this);
+    if (onArrive) this.tween.onComplete.addOnce(() => onArrive());
 
     var prevX = this.player.position.x/this.pathing.tileSize;
     var prevY = this.player.position.y/this.pathing.tileSize;
@@ -1421,8 +1439,8 @@ export default class Game extends Phaser.State {
   openRoom () {
     log('opening room ' + this.currentRoom.name, LOG_LEVEL.DEBUG);
 
+    this.changingRoom = false;
     this.evalEvent(this.currentRoom.name);
-    this.enableInput(true);
   }
 
 

@@ -193,6 +193,9 @@ export default class Game extends Phaser.State {
    * Show the game end message and return to the main menu
    */
   quitGame () {
+    // the game is over: drop anything still queued so input is enabled for the end screen
+    this.eventQueue = [];
+
     const blockBg = this.make.graphics();
     blockBg.beginFill(0x000000, 1);
     blockBg.drawRect(0, 0, this.game.width, this.game.height);
@@ -215,8 +218,8 @@ export default class Game extends Phaser.State {
     message.start();
 
     endMessage.events.onInputDown.add(function () {
-      this.cache.destroy();
-      this.state.start('MainMenu');
+      // reload for a clean title screen, as quests and rooms were modified while playing
+      window.location.reload();
     }, this);
   }
 
@@ -531,18 +534,7 @@ export default class Game extends Phaser.State {
           this.evalEvent(sprite.key);
 
           if (action.click.text) {
-
-            sprite.alpha = 1;
-            this.animation = sprite.animations.play(action.click.text, null, false, true);
-            this.animation.onComplete.add(function (data) {
-                dlog('animation complete');
-                this.evalEvent(action.click.text);
-            }, this);
-          }// if has animation on click
-
-          if (action.click.text) {
-            //say something
-            this.say(action.click.text);
+            this.say(new SayAction('say', { text: action.click.text, sprite: 'player', color: 'player' }));
           }// if has text on click
 
         }, this);
@@ -830,6 +822,8 @@ export default class Game extends Phaser.State {
   turnPlayer (action: TurnAction) {
     let direction = action.direction
     dlog('turning ' + direction);
+    // the idle animation faces this way; without it the new frame is overwritten
+    this.direction = direction;
 
     if (direction == 'left') {
       this.player.frameName = 'stand-left';
@@ -1446,31 +1440,27 @@ export default class Game extends Phaser.State {
 
       const swappedItem = this.inventory.moveItemToInventory(item, slot);
       if (swappedItem) {
-        // TODO remove duplicate data entry for currentRoom.items and itemGroup
         this.itemGroup.add(swappedItem)
-        this.currentRoom.items.push({
-          name: swappedItem.name,
-          x: swappedItem.position.x,
-          y: swappedItem.position.y
-        })
       }
     } else if (inBounds(item, this.room)) {
       log('item hit room', LOG_LEVEL.DEBUG)
 
-      // check for sprites hits -> event call them
+      // check for sprite and block hits
+      const triggers: string[] = []
+
       this.bgSprites.forEach(function (sprite) {
-        if (inBounds(item, sprite) && sprite.inputEnabled) { this.evalEvent(sprite.key + '-' + item.name) }
+        if (inBounds(item, sprite) && sprite.inputEnabled) { triggers.push(sprite.key + '-' + item.name) }
       }, this)
 
       this.mgSprites.forEach(function (sprite) {
-        if (inBounds(item, sprite) && sprite.inputEnabled) { this.evalEvent(sprite.key + '-' + item.name) }
+        if (inBounds(item, sprite) && sprite.inputEnabled) { triggers.push(sprite.key + '-' + item.name) }
       }, this)
 
       this.fgSprites.forEach(function (sprite) {
         if (sprite.overlap(item)) {
         // if (inBounds(item, sprite)) {
           if (sprite.inputEnabled)
-            this.evalEvent(sprite.key + '-' + item.name)
+            triggers.push(sprite.key + '-' + item.name)
 
           log(`item overlapped foreground sprite`, LOG_LEVEL.DEBUG)
           spriteHit = true
@@ -1478,7 +1468,7 @@ export default class Game extends Phaser.State {
       }, this)
 
       this.blockGroup.forEach(function (block) {
-        if (inBounds(item, block) && block.inputEnabled) { this.evalEvent(block.name + '-' + item.name) }
+        if (inBounds(item, block) && block.inputEnabled) { triggers.push(block.name + '-' + item.name) }
       }, this)
 
       // place item under cursor if the location is walkable, and no foreground sprites hit
@@ -1488,6 +1478,9 @@ export default class Game extends Phaser.State {
       } else {
         this.tossItem(item)
       }
+
+      // fire events only once the item is in the room, so that they can remove it
+      triggers.forEach(trigger => this.evalEvent(trigger))
     }
   }
 
@@ -1539,7 +1532,7 @@ export default class Game extends Phaser.State {
 
       this.findItemDestination(draggedItem);
 
-      log(`${draggedItem.name} placed at { ${item.position.x}, ${item.position.y} } in ${(item.parent as Phaser.Group).name}`)
+      log(`${draggedItem.name} placed at { ${item.position.x}, ${item.position.y} } in ${(item.parent as Phaser.Group)?.name ?? 'nothing, an event removed it'}`)
     }, this);
 
     this.itemGroup.add(item);
@@ -1548,19 +1541,12 @@ export default class Game extends Phaser.State {
 
   // Save room's item information
   saveItems () {
-    // iter each item in itemGroup, the local items
-    // save new position of each item to room.items
-
-    this.itemGroup.forEach(function(item) {
-      for (var i = 0; i < this.currentRoom.items.length ; i++) {
-        if (item.name == this.currentRoom.items[i].name) {
-          log('saving ' + item.name + ' location', LOG_LEVEL.DEBUG);
-          this.currentRoom.items[i].x = item.x / window.app.scaleFactor
-          this.currentRoom.items[i].y = item.y / window.app.scaleFactor
-          break;
-        }
-      }
-    }, this);
+    // rebuilt from the floor, so picked up items stay gone and dropped items stay put
+    this.currentRoom.items = this.itemGroup.children.map((item: Item) => ({
+      name: item.name,
+      x: item.x / window.app.scaleFactor,
+      y: item.y / window.app.scaleFactor
+    }))
   }
 
 

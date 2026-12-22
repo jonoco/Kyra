@@ -21,6 +21,11 @@ import {
 import { Event, parseEvents } from '../Event'
 import { parseQuests, Quest } from '../Quest'
 import { completeStep, createGameState, GameState, recordEvent } from '../state/GameState'
+import {
+  alterRoom, changeRoom, moveSprite, putSprite, removeBlock, removeSprite, resolveRoom, SCALED_ATTRS, setFloorItems,
+  setSpriteAttr
+} from '../state/rooms'
+import { resolveSprite, setAnimationStart, setSpriteMeta } from '../state/sprites'
 import ActionQueue from '../ActionQueue'
 import { onDebug, enterRoom } from '../signals'
 import Sprite from '../Sprite';
@@ -81,11 +86,13 @@ export default class Game extends Phaser.State {
   /** the quests as the game's files define them; how far each has got is in gameState */
   quests: Quest[];
   room: Room;
-  roomsData: RoomData[];
+  /** the rooms as rooms.json defines them, never changed: what has happened to them is in gameState */
+  roomDefs: RoomData[];
   roomText: Phaser.Text;
   speech: Phaser.Text;
   speed: number;
-  spritesJSON: SpriteData[];
+  /** the sprites as sprites.json defines them, never changed */
+  spriteDefs: SpriteData[];
   startRoom: string;
   talkingSprite: Phaser.Sprite;
   tween: Phaser.Tween;
@@ -114,7 +121,6 @@ export default class Game extends Phaser.State {
     this.bgSprites;
     this.mgSprites;
     this.fgSprites;
-    this.spritesJSON;
 
     this.player;
     this.tween;
@@ -151,8 +157,8 @@ export default class Game extends Phaser.State {
     this.quests = parseQuests(this.cache.getJSON('quests').quests)
     this.gameState = createGameState()
 
-    this.roomsData = this.cache.getJSON('rooms')['rooms'];
-    this.spritesJSON = this.cache.getJSON('sprites')['sprites'];
+    this.roomDefs = this.cache.getJSON('rooms')['rooms'];
+    this.spriteDefs = this.cache.getJSON('sprites')['sprites'];
     this.stage.backgroundColor = '#2d2d2d';
     this.physics.startSystem(Phaser.Physics.ARCADE);
 
@@ -161,7 +167,7 @@ export default class Game extends Phaser.State {
       this.game, 
       window.app.scaleFactor, 
       window.app.scaleFactor,
-      this.roomsData.find(r => r.name == this.startRoom))
+      this.resolveRoom(this.startRoom))
     
     this.doorGroup = this.game.add.group();
 
@@ -344,8 +350,15 @@ export default class Game extends Phaser.State {
   putSprite (action: PutSpriteAction, done: Done) {
     dlog(`put sprite ${action.sprite} to [${action.x}, ${action.y}]`)
 
-    let spriteData = this.spritesJSON.find(s => s.name == action.sprite)
-    this.createSprite(spriteData, action.x, action.y, action.layer)    
+    // a step that puts a sprite back every time the room is entered must not stack copies, now that they stay
+    if (this.roomHasSprite(action.sprite)) {
+      dlog(`${action.sprite} is already in the room`)
+      return done(`put-${action.sprite}`)
+    }
+
+    let spriteData = this.spriteDef(action.sprite)
+    this.createSprite(spriteData, action.x, action.y, action.layer)
+    this.changeCurrentRoom(room => putSprite(this.gameState, room, action.sprite, action.x, action.y, action.layer))
 
     done(`put-${action.sprite}`);
   }
@@ -359,12 +372,7 @@ export default class Game extends Phaser.State {
     let block: Block = this.blockGroup.getByName(blockName);
     block.destroy();
     
-    let j = this.currentRoom.blocks.length;
-    while (j--) {
-        if (this.currentRoom.blocks[j].name == blockName) {
-          this.currentRoom.blocks.splice(j, 1);
-        }
-    }
+    this.changeCurrentRoom(room => removeBlock(this.gameState, room, blockName))
 
     done()
   }
@@ -395,14 +403,19 @@ export default class Game extends Phaser.State {
 
     for (let roomSprite of roomSprites) {
       let { x, y, layer } = roomSprite;
-      let spriteData = this.spritesJSON.find(s => s.name == roomSprite.name)
+      let spriteData = this.spriteDef(roomSprite.name)
       if (!spriteData) {
         let error = `Sprite for room [${this.currentRoom.name}] not found in cache: `+
         `check if sprite [${roomSprite.name}] exists`
         
         throw new Error(error)
       }
-      this.createSprite(spriteData, x, y, layer)
+      const sprite = this.createSprite(spriteData, x, y, layer)
+
+      // what actions have done to the sprite since the room was made
+      for (const [attr, value] of Object.entries(roomSprite.attrs ?? {})) {
+        sprite[attr] = SCALED_ATTRS.includes(attr) ? (value as number) * window.app.scaleFactor : value
+      }
     }
   }
 
@@ -510,7 +523,7 @@ export default class Game extends Phaser.State {
           let entity = new entityClass({game: this.game, ...entityInfo})
 
           // create animation for entity
-          let spriteProperty = this.spritesJSON.find(s => s.name == entity.animName);
+          let spriteProperty = this.spriteDef(entity.animName);
           this.createSpriteAnimation(entity.anim, spriteProperty)
 
           // assumes the only animation is the 'on' anim for now
@@ -622,11 +635,46 @@ export default class Game extends Phaser.State {
   }
 
 
+  /** A room as it is now: its definition with what has happened to it laid over */
+  resolveRoom (name: string): RoomData {
+    return resolveRoom(this.roomDefs.find(r => r.name == name), this.gameState)
+  }
+
+
+  /** A sprite as it is now: its definition with changes laid over, or undefined if there is none */
+  spriteDef (name: string): SpriteData {
+    const definition = this.spriteDefs.find(s => s.name == name)
+    return definition && resolveSprite(definition, this.gameState)
+  }
+
+
+  /**
+   * Record something that happened to the current room, then look at the room
+   * again as it is now
+   */
+  changeCurrentRoom (change: (room: string) => void) {
+    change(this.currentRoom.name)
+    this.currentRoom = this.resolveRoom(this.currentRoom.name)
+  }
+
+
+  /** Record that a sprite was killed by an animation, so it is not there next time */
+  forgetSprite (name: string) {
+    if (this.roomHasSprite(name)) this.changeCurrentRoom(room => removeSprite(this.gameState, room, name))
+  }
+
+
+  /** Whether the room has a sprite of this name, so that what happens to it is to be saved */
+  roomHasSprite (name: string) {
+    return this.currentRoom.sprites.some(s => s.name == name)
+  }
+
+
   /**
    * Create initial room
    */
   createStartRoom () {
-      this.currentRoom = this.roomsData.find(r => r.name == this.startRoom);
+      this.currentRoom = this.resolveRoom(this.startRoom);
       this.room.loadTexture(this.currentRoom.path);
       this.createDoors();
       this.createBlocks();
@@ -692,7 +740,7 @@ export default class Game extends Phaser.State {
   createPlayer () {
     // Use the first door's entry as the starting position when spawning player
     const startPosition = this.doors[Object.keys(this.doors)[0]].entry
-    const spriteData = this.spritesJSON.find(s => s.name == 'player')
+    const spriteData = this.spriteDef('player')
     
     this.player = this.createSprite(spriteData, startPosition.x, startPosition.y, 'midground')
     this.player.anchor.x = 0.5;
@@ -916,7 +964,7 @@ export default class Game extends Phaser.State {
     var animation = action.animName;
     var toggle = action.start;
 
-    this.spritesJSON.find(s => s.name == sprite).animations[animation].start = toggle;
+    setAnimationStart(this.gameState, sprite, animation, toggle);
 
     done(animation);
   }
@@ -928,8 +976,7 @@ export default class Game extends Phaser.State {
     var attr = action.attr;
     var val = action.value;
 
-    let spriteData = this.spritesJSON.find(s => s.name == sprite)
-    spriteData[attr] = val;
+    setSpriteMeta(this.gameState, sprite, attr, val);
 
     done(`mod-${sprite}-${attr}`);
   }
@@ -942,12 +989,8 @@ export default class Game extends Phaser.State {
     var value = action.value;
     var door = action.door || null;
 
-    let roomData = this.roomsData.find(r => r.name == room)
-    if (door) {
-      roomData[attr][door] = value;
-    } else {
-      roomData[attr] = value;
-    }
+    changeRoom(this.gameState, room, attr, value, door);
+    this.currentRoom = this.resolveRoom(this.currentRoom.name)
 
     done(`${room}-${attr}`);
   }
@@ -964,6 +1007,10 @@ export default class Game extends Phaser.State {
 
     let sprite = this.getSprite(key);
     sprite[attr] = value
+    if (this.roomHasSprite(key)) {
+      const saved = SCALED_ATTRS.includes(attr) ? value / window.app.scaleFactor : value
+      this.changeCurrentRoom(room => setSpriteAttr(this.gameState, room, key, attr, saved))
+    }
     done('mod-' + key);
   }
 
@@ -976,7 +1023,7 @@ export default class Game extends Phaser.State {
     var animName = action.animName;
     var kill = action.kill || false;
     var hide = action.hide || false;
-    var loop = this.spritesJSON.find(s => s.name == key).animations[animName].loop;
+    var loop = this.spriteDef(key).animations[animName].loop;
 
     let sprite = this.getSprite(key);
     if (!sprite)
@@ -986,6 +1033,7 @@ export default class Game extends Phaser.State {
 
     sprite.events.onAnimationComplete.addOnce(function () {
       hide ? this.showSprite(sprite, false):null;
+      if (kill) this.forgetSprite(key)
       done(animName);
     }, this);
 
@@ -1004,7 +1052,7 @@ export default class Game extends Phaser.State {
     var hide = action.hide ? action.hide: false;
     var text = action.text;
     var color = action.color;
-    var loop = this.spritesJSON.find(s => s.name == key).animations[animName].loop;
+    var loop = this.spriteDef(key).animations[animName].loop;
 
     let sprite = this.getSprite(key);
     this.showSprite(sprite, true);
@@ -1013,6 +1061,7 @@ export default class Game extends Phaser.State {
       new SayAction('say', { text, sprite: key, color }),
       trigger => {
         this.showSprite(sprite, !hide)
+        if (kill) this.forgetSprite(key)
         done(trigger)
       });
 
@@ -1027,7 +1076,7 @@ export default class Game extends Phaser.State {
   addItem (action: AddItemAction, done: Done) {
     // todo; create item class
     var item = { name: action.item, x: action.x, y: action.y };
-    this.currentRoom.items.push(item);
+    this.changeCurrentRoom(room => setFloorItems(this.gameState, room, [...this.floorItems(), item]))
     this.spawnItem(item);
 
     done(action.item);
@@ -1048,15 +1097,8 @@ export default class Game extends Phaser.State {
     }, this)
 
 
-    let i = this.currentRoom.items.length
-    while (i--)
-    {
-      if (this.currentRoom.items[i].name == itemName) {
-        this.currentRoom.items.splice( i, 1 )
-      }
-    }
-
     this.mgSprites.remove(removeItem)
+    this.changeCurrentRoom(room => setFloorItems(this.gameState, room, this.floorItems()))
 
     done('remove-' + itemName)
   }
@@ -1068,29 +1110,12 @@ export default class Game extends Phaser.State {
 
     log(`altering ${roomName}`);
 
-    let room = this.roomsData.find(r => r.name == roomName);
-    if (!room.alt)
-      throw Error(`Attempting to alter room, ${roomName} has no alternate`)
-
-    room.alt.active = true;
-
-    let { text, music, items, sprites, blocks, entities, grid, path, priority, doors } = room.alt;
-
-    room.text = text || room.text;
-    room.music = music || room.music;
-    room.items = items || room.items;
-    room.sprites = sprites || room.sprites;
-    room.blocks = blocks || room.blocks;
-    room.entities = entities || room.entities;
-    room.grid = grid || room.grid;
-    // null means the alternate art has nothing to hide behind
-    if (priority !== undefined) room.priority = priority;
-    room.path = path || room.path;
-    room.doors = doors || room.doors;
-
+    // the floor is saved first, as the alternate may replace its items
     this.closeRoom()
+    alterRoom(this.gameState, this.roomDefs.find(r => r.name == roomName))
+    this.currentRoom = this.resolveRoom(this.currentRoom.name)
     this.loadRoomAssets(this.currentRoom)
-    
+
     done(`alt-${roomName}`);
   }
 
@@ -1101,6 +1126,7 @@ export default class Game extends Phaser.State {
 
     let sprite = this.getSprite(spriteName);
     sprite.destroy();
+    if (this.roomHasSprite(spriteName)) this.changeCurrentRoom(room => removeSprite(this.gameState, room, spriteName))
 
     done(`kill-${spriteName}`);
   }
@@ -1359,11 +1385,17 @@ export default class Game extends Phaser.State {
     if (action.animName) {
       // plays for as long as the sprite moves, so there is nothing to wait for
       this.showSprite(sprite, true);
-      sprite.animations.play(action.animName, null, this.spritesJSON.find(s => s.name == key).animations[action.animName].loop);
+      sprite.animations.play(action.animName, null, this.spriteDef(key).animations[action.animName].loop);
     }
 
     const tween = this.add.tween(sprite);
-    tween.onComplete.addOnce(() => done('moved'));
+    tween.onComplete.addOnce(() => {
+      if (this.roomHasSprite(key)) {
+        const scale = window.app.scaleFactor
+        this.changeCurrentRoom(room => moveSprite(this.gameState, room, key, sprite.x / scale, sprite.y / scale))
+      }
+      done('moved')
+    });
 
     this.addWaypoints(tween, sprite.position, path);
 
@@ -1407,7 +1439,7 @@ export default class Game extends Phaser.State {
 
   // Prepare a room for entrance
   loadRoom() {
-    let nextRoom = this.roomsData.find(r => r.name == this.door.name);
+    let nextRoom = this.resolveRoom(this.door.name);
     log(`loading room ${nextRoom.name}`, LOG_LEVEL.DEBUG);
 
     this.closeRoom();
@@ -1629,14 +1661,20 @@ export default class Game extends Phaser.State {
   }
 
 
-  // Save room's item information
-  saveItems () {
-    // rebuilt from the floor, so picked up items stay gone and dropped items stay put
-    this.currentRoom.items = this.roomItems().map((item: Item) => ({
+  /** The items on the floor of the room, as they are now */
+  floorItems (): ItemData[] {
+    return this.roomItems().map((item: Item) => ({
       name: item.name,
       x: item.x / window.app.scaleFactor,
       y: item.y / window.app.scaleFactor
     }))
+  }
+
+
+  // Save room's item information
+  saveItems () {
+    // rebuilt from the floor, so picked up items stay gone and dropped items stay put
+    setFloorItems(this.gameState, this.currentRoom.name, this.floorItems())
   }
 
 

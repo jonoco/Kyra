@@ -89,3 +89,12 @@
 - named by the room's `priority` entry in rooms.json; an alternate room shares it unless it sets its own, or `null` for none
 - each file is run-length encoded: `runs` holds pairs of a cell value and how many cells in a row have it (see `src/prioritymap.ts`)
 - maps are drawn with the room editor
+
+#### Game state
+##### What has happened in a game is kept in `GameState` (`src/state/`), as plain data that can be saved; the game's definitions are never changed.
+- the definitions are rooms.json, sprites.json, events.json and quests.json, as loaded; `Game.roomDefs` and `Game.spriteDefs` are read only
+- `GameState` holds the count of each event raised, the completed quest steps, what has happened to each room, and changes to sprite definitions
+- a room's state is its floor items and a log of changes (the alternate version, killed blocks, sprites put, killed, moved or changed, modRoomMeta changes); `resolveRoom` replays the log over the definition to give the room as it is now, and `Game.currentRoom` is that result, read only
+- positions in the state are in art pixels, not screen pixels
+- sprites put, killed, moved or changed by actions stay that way when the room is left and entered again; the frame an animation ended on is not kept
+- a step that puts a sprite does nothing if the room already has a sprite of that name

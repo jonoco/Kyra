@@ -8,16 +8,27 @@
  * what can happen to the state.
  */
 
+import type { RoomState } from './rooms'
+
 export interface GameState {
   /** how many times each event has been raised, by trigger, whether or not anything listens for it */
   events: Record<string, number>
   /** the quest steps that are complete, as "quest/step" */
   completedSteps: string[]
+  /** what has happened to each room, by name; a room that has had nothing happen has none */
+  rooms: Record<string, RoomState>
+  /** modMeta changes to sprite definitions: sprite, then property */
+  spriteMeta: Record<string, Record<string, unknown>>
+  /** togAnim changes to whether an animation starts by itself, by "sprite/animation" */
+  animationStart: Record<string, boolean>
 }
 
 export const createGameState = (): GameState => ({
   events: {},
-  completedSteps: []
+  completedSteps: [],
+  rooms: {},
+  spriteMeta: {},
+  animationStart: {}
 })
 
 

@@ -50,6 +50,8 @@ interface RoomData {
 
 interface RoomSpriteData {
   name: string
+  /** properties set on the sprite once it is made, as by a modAttr action; positions in art pixels */
+  attrs?: Record<string, unknown>
   x: number
   y: number
   layer?: Layer

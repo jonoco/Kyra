@@ -6,6 +6,7 @@ import {
 } from './controls'
 import { deleteSelectedBlock } from './blockPanel'
 import { deleteSelectedDoor } from './doorPanel'
+import './questPanel'
 import { element, message, report } from './dom'
 import { save, saveAs } from './files'
 import { edit, endStroke, isPainting, moveStroke, redo as redoPaint, startStroke, undo as undoPaint } from './painting'
@@ -13,7 +14,7 @@ import { endRegionDrag, isDraggingRegion, moveRegionDrag, startRegionDrag } from
 import { drawCursor, drawOverlay } from './render'
 import './newRoom'
 import { listRooms, openRoom, roomSelect, switchRoom } from './roomList'
-import { HEIGHT, isBlocked, kind, layersDirty, state, WIDTH } from './state'
+import { HEIGHT, historyKind, isBlocked, isLayerMode, kind, layersDirty, Mode, state, WIDTH } from './state'
 import { redoList, undoList } from './store'
 import { cellAt, cursor, fitZoom, main, view, zoomStep } from './view'
 
@@ -23,14 +24,14 @@ const guidesBox = element<HTMLInputElement>('guides')
 let pan: { x: number, y: number } = null
 let spaceHeld = false
 
-// doors and blocks have histories of their own
+// doors and blocks have histories of their own, and quests share the blocks'
 const undo = () => {
-  if (!kind()) undoPaint()
-  else if (undoList(kind())) layersChanged()
+  if (!historyKind()) undoPaint()
+  else if (undoList(historyKind())) layersChanged()
 }
 const redo = () => {
-  if (!kind()) redoPaint()
-  else if (redoList(kind())) layersChanged()
+  if (!historyKind()) redoPaint()
+  else if (redoList(historyKind())) layersChanged()
 }
 
 cursor.addEventListener('pointerdown', event => {
@@ -52,8 +53,8 @@ cursor.addEventListener('pointerdown', event => {
     const { x, y } = cellAt(event)
     pick({ x: Math.min(Math.max(x, 0), WIDTH - 1), y: Math.min(Math.max(y, 0), HEIGHT - 1) })
   }
-  else if (!kind()) startStroke(cellAt(event), event)
-  else if (event.button === 0) startRegionDrag(cellAt(event))
+  else if (isLayerMode()) startStroke(cellAt(event), event)
+  else if (kind() && event.button === 0) startRegionDrag(cellAt(event))
 })
 
 cursor.addEventListener('pointermove', event => {
@@ -66,7 +67,7 @@ cursor.addEventListener('pointermove', event => {
 
   const hover = state.hover = cellAt(event)
   if (kind()) moveRegionDrag(hover)
-  else moveStroke(hover)
+  else if (isLayerMode()) moveStroke(hover)
   drawCursor()
 
   const inside = state.mode === 'doors' || hover.x >= 0 && hover.y >= 0 && hover.x < WIDTH && hover.y < HEIGHT
@@ -117,7 +118,7 @@ document.addEventListener('keydown', event => {
     else return
   } else {
     // the painting keys do nothing to doors
-    if (kind() && ['b', 'e', 'p', 'f', '[', ']'].includes(key)) return
+    if (!isLayerMode() && ['b', 'e', 'p', 'f', '[', ']'].includes(key)) return
 
     if (key === 'b') setPainting(true)
     else if (key === 'e') setPainting(false)
@@ -125,6 +126,7 @@ document.addEventListener('keydown', event => {
     else if (key === '2') setMode('priority')
     else if (key === '3') setMode('doors')
     else if (key === '4') setMode('blocks')
+    else if (key === '5') setMode('quests')
     else if ((key === 'delete' || key === 'backspace') && state.mode === 'doors') deleteSelectedDoor()
     else if ((key === 'delete' || key === 'backspace') && state.mode === 'blocks') deleteSelectedBlock()
     else if (key === 'l' && state.mode === 'priority') setTool('baseline')
@@ -155,10 +157,11 @@ opacitySlider.addEventListener('input', drawOverlay)
 guidesBox.addEventListener('change', drawCursor)
 element('block').addEventListener('click', () => setPainting(true))
 element('walk').addEventListener('click', () => setPainting(false))
-element('pathMode').addEventListener('click', () => setMode('path'))
-element('priorityMode').addEventListener('click', () => setMode('priority'))
-element('doorsMode').addEventListener('click', () => setMode('doors'))
-element('blocksMode').addEventListener('click', () => setMode('blocks'))
+element<HTMLSelectElement>('mode').addEventListener('change', event => {
+  setMode((event.target as HTMLSelectElement).value as Mode)
+  // so that the number keys still switch modes
+  ;(event.target as HTMLSelectElement).blur()
+})
 element('baselineTool').addEventListener('click', () => setTool('baseline'))
 baselineInput.addEventListener('change', () => setBaseline(Number(baselineInput.value)))
 element('undo').addEventListener('click', undo)

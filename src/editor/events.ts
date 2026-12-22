@@ -73,7 +73,7 @@ export const renameEvents = (from: string, to: string) => {
 }
 
 /** Why the game could not play an action's animation to the end */
-const animationProblem = ({ type, value }: RawAction) => {
+export const animationProblem = ({ type, value }: RawAction) => {
   if (!['playAnim', 'sayAnim', 'togAnim'].includes(type)) return
 
   const animation = state.sprites.find(s => s.name === value.sprite)?.animations?.[value.animName]

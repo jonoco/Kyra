@@ -3,15 +3,16 @@
     {
       "name": "willow",
       "steps": [
-        { 
+        {
           "step": "active",
           "trigger": "room03",
           "conditions": [{ "step": "active", "complete": false }],
           "actions": [
-            { "type": "say", "value": { "text": "Even the willow tree is dying" }},
+            { "type": "say", "value": { "text": "Even the willow tree is dying!" }},
             { "type": "wait", "value": 100 },
-            { "type": "say", "value": { "text": "What's going on around here?!" }}
-          ] 
+            { "type": "say", "value": { "text": "What's going on around here?!" }},
+            { "type": "say", "value": { "text": "I need to do something." }}
+          ]
         },
         {
           "step": "gotTear",
@@ -76,7 +77,7 @@
                 "attr": "alpha", 
                 "value": 1 } }
           ]
-        } 
+        }
       ]
     },
     {

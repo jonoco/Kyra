@@ -7,10 +7,12 @@ import { blockWarnings } from './blocks'
 import { listDoors } from './doorPanel'
 import { doorWarnings, MARGIN } from './doors'
 import { dirtyEvents } from './events'
+import { dirtyQuests, questWarnings, selectQuest } from './quests'
+import { listQuests } from './questPanel'
 import { element } from './dom'
 import { brushCells, BrushShape } from './paint'
 import { drawCursor, drawOverlay, regionColor } from './render'
-import { filePath, isDirty, kind, Kind, layerName, LayerName, layersDirty, Mode, state, Tool } from './state'
+import { filePath, isDirty, isLayerMode, kind, Kind, layerName, LayerName, layersDirty, Mode, state, Tool } from './state'
 import { dirtyKeys } from './store'
 import { fitZoom, setMargin } from './view'
 
@@ -47,9 +49,15 @@ const describeFiles = () => {
   }
 
   if (editing === 'blocks' && dirtyEvents().length) text += `, events.json (unsaved: ${dirtyEvents().join(', ')})`
+  if (state.mode === 'quests') {
+    const dirty = dirtyQuests()
+    text = `Quests in quests.json${dirty.length ? ` (unsaved: ${dirty.join(', ')})` : ''}`
+  } else if (dirtyQuests().length) text += `, quests also unsaved (${dirtyQuests().join(', ')})`
 
+  // a layer is not on show while editing something else
+  const elsewhere = Boolean(editing) || state.mode === 'quests'
   for (const name of layers) {
-    if ((editing || name !== layer) && isDirty(name)) text += `, ${name} layer also unsaved`
+    if ((elsewhere || name !== layer) && isDirty(name)) text += `, ${name} layer also unsaved`
   }
   for (const name of kinds) {
     if (name !== editing && dirtyKeys(name).length) text += `, ${name} also unsaved`
@@ -60,18 +68,19 @@ const describeFiles = () => {
 
 /** Whether leaving or reloading would lose door, block or event edits */
 export const regionsDirty = () =>
-  dirtyKeys('doors').length > 0 || dirtyKeys('blocks').length > 0 || dirtyEvents().length > 0
+  dirtyKeys('doors').length > 0 || dirtyKeys('blocks').length > 0 || dirtyEvents().length > 0 || dirtyQuests().length > 0
 
 /** Refresh everything that depends on what has been edited */
 export const layersChanged = () => {
   drawOverlay()
   drawCursor()
 
-  element('warnings').textContent = (state.mode === 'blocks' ? blockWarnings() : doorWarnings()).join(' ')
+  element('warnings').textContent = (state.mode === 'blocks' ? blockWarnings() : state.mode === 'quests' ? questWarnings() : doorWarnings()).join(' ')
 
   listRegions()
   listDoors()
   listBlocks()
+  listQuests()
 
   document.title = `${layersDirty() || regionsDirty() ? '• ' : ''}Kyra room editor`
   element('file').textContent = describeFiles()
@@ -116,25 +125,27 @@ export const setBaseline = (next: number) => {
 }
 
 export const setMode = (next: Mode) => {
-  // the events panel takes room from the view
-  const resized = (state.mode === 'blocks') !== (next === 'blocks')
+  // the right hand panel takes room from the view
+  const hasPanel = (mode: Mode) => mode === 'blocks' || mode === 'quests'
+  const resized = hasPanel(state.mode) !== hasPanel(next)
   state.mode = next
   state.picking = null
   const isPath = next === 'path'
-  element('pathMode').setAttribute('aria-pressed', String(isPath))
   const isDoors = next === 'doors'
-  element('doorsMode').setAttribute('aria-pressed', String(isDoors))
-  element('blocksMode').setAttribute('aria-pressed', String(next === 'blocks'))
-  element('priorityMode').setAttribute('aria-pressed', String(next === 'priority'))
+  element<HTMLSelectElement>('mode').value = next
   const show = (selector: string, visible: boolean) =>
     document.querySelectorAll<HTMLElement>(selector).forEach(e => { e.hidden = !visible })
   show('.priority', next === 'priority')
-  show('.painting', !kind())
+  show('.painting', isLayerMode())
+  show('.quests', next === 'quests')
+  show('#inspector', hasPanel(next))
   show('.doors', isDoors)
   show('.blocks', next === 'blocks')
-  element('saveAs').hidden = Boolean(kind())
+  element('saveAs').hidden = !isLayerMode()
   state.selected = null
+  state.step = null
   state.drawing = null
+  if (next === 'quests') selectQuest(state.quests[0]?.name)
   // doors have points outside the room
   setMargin(isDoors ? MARGIN : 0)
   if (resized) fitZoom()

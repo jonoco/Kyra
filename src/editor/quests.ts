@@ -1,0 +1,130 @@
+/**
+ * Editing quests.json: each quest is a list of steps. A step waits for a
+ * trigger, such as entering a room or clicking a block, and when its conditions
+ * on the quest's other steps hold, does its actions and counts as complete.
+ */
+import { RawAction } from '../actionSchema'
+import { RawStep, stepProblems } from '../questSchema'
+import { animationProblem } from './events'
+import { state } from './state'
+import { startChange } from './store'
+
+export const selectedQuest = () => state.quests.find(q => q.name === state.selected)
+
+export const selectedStep = (): RawStep => selectedQuest()?.steps[state.step]
+
+const asSaved = () => Object.fromEntries(state.quests.map(q => [q.name, JSON.stringify(q.steps)]))
+
+export const markQuestsSaved = () => { state.savedQuests = asSaved() }
+
+/** Quests whose steps differ from the file */
+export const dirtyQuests = () => {
+  const now = asSaved()
+  return Object.keys(now).filter(name => now[name] !== state.savedQuests[name])
+}
+
+/** Make a change to the quests as one undo step */
+const change = (make: () => void) => {
+  const done = startChange('blocks')
+  make()
+  done()
+}
+
+/** Make a change to the selected step */
+const changeStep = (make: (step: RawStep) => void) => change(() => make(selectedStep()))
+
+export const selectQuest = (name: string) => {
+  state.selected = name
+  state.step = selectedQuest()?.steps.length ? 0 : null
+}
+
+export const addStep = () => change(() => {
+  const { steps } = selectedQuest()
+  let number = steps.length + 1
+  while (steps.some(s => s.step === `step${number}`)) number++
+
+  steps.push({ step: `step${number}`, trigger: '', conditions: [], actions: [] })
+  state.step = steps.length - 1
+})
+
+export const removeStep = (index: number) => change(() => {
+  const { steps } = selectedQuest()
+  const [{ step }] = steps.splice(index, 1)
+  // the game fails on a condition that names a step it lacks
+  for (const other of steps) other.conditions = other.conditions.filter(c => c.step !== step)
+  state.step = steps.length ? Math.min(index, steps.length - 1) : null
+})
+
+export const moveStep = (index: number, by: number) => change(() => {
+  const { steps } = selectedQuest()
+  steps.splice(index + by, 0, ...steps.splice(index, 1))
+  state.step = index + by
+})
+
+/** Name a step, and point the conditions of the quest's other steps at it */
+export const renameStep = (name: string) => changeStep(step => {
+  const old = step.step
+  for (const other of selectedQuest().steps) {
+    for (const condition of other.conditions) if (condition.step === old) condition.step = name
+  }
+  step.step = name
+})
+
+export const setTrigger = (trigger: string) => changeStep(step => { step.trigger = trigger })
+
+export const addCondition = () => changeStep(step => {
+  const names = selectedQuest().steps.map(s => s.step)
+  step.conditions.push({ step: names.find(n => n !== step.step) ?? step.step, complete: true })
+})
+
+export const setCondition = (index: number, condition: Partial<RawStep['conditions'][number]>) =>
+  changeStep(step => { Object.assign(step.conditions[index], condition) })
+
+export const removeCondition = (index: number) => changeStep(step => { step.conditions.splice(index, 1) })
+
+export const addAction = (action: RawAction) => changeStep(step => { step.actions.push(action) })
+
+export const setAction = (index: number, value: unknown) =>
+  changeStep(step => { step.actions[index].value = value })
+
+export const moveAction = (index: number, by: number) => changeStep(step => {
+  step.actions.splice(index + by, 0, ...step.actions.splice(index, 1))
+})
+
+export const removeAction = (index: number) => changeStep(step => { step.actions.splice(index, 1) })
+
+
+/** Things a step's trigger may be: where the game raises them is in Game.ts */
+export const triggerSuggestions = () => {
+  const blocks = Object.values(state.lists.blocks).flat().map(b => b.name)
+  const steps = state.quests.flatMap(q => q.steps.map(s => `step-${s.step}`))
+  const used = [...state.events, ...state.quests.flatMap(q => q.steps)].map(e => e.trigger)
+
+  return [...new Set([...state.rooms.map(r => r.name), ...blocks, ...steps, ...used])]
+    .filter(Boolean).sort()
+}
+
+/** Every block name in every room, for actions that name a block */
+export const allBlocks = () => [...new Set(Object.values(state.lists.blocks).flat().map(b => b.name))].sort()
+
+export const questWarnings = () => {
+  const quest = selectedQuest()
+  if (!quest) return []
+
+  const found = stepProblems(quest.steps).map(p => `${quest.name}: ${p}.`)
+  const names = new Set(state.quests.flatMap(q => q.steps.map(s => s.step)))
+
+  quest.steps.forEach((step, i) => {
+    const where = `${quest.name}, step ${step.step || i + 1}`
+    if (!step.trigger) found.push(`${where}: with no trigger it never runs.`)
+    // raised when a step completes
+    else if (step.trigger.startsWith('step-') && !names.has(step.trigger.slice(5)))
+      found.push(`${where}: no step is named "${step.trigger.slice(5)}", so this trigger never comes.`)
+
+    step.actions.forEach((action, n) => {
+      const problem = animationProblem(action)
+      if (problem) found.push(`${where}, action ${n + 1}: ${problem}.`)
+    })
+  })
+  return found
+}

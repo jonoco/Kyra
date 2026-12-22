@@ -37,9 +37,12 @@ export const selectedRegion = (kind: Kind) => regions(kind).find(r => r.name ===
 export const dirtyKeys = (kind: Kind) =>
   Object.keys(state.lists[kind]).filter(key => JSON.stringify(state.lists[kind][key]) !== state.saved[kind][key])
 
-/** Events are edited along with blocks, so they share a history */
-const snapshot = (kind: Kind) =>
-  JSON.stringify({ lists: state.lists[kind], events: kind === 'blocks' ? state.events : undefined })
+/** Events and quests are edited along with blocks, so they share a history */
+const snapshot = (kind: Kind) => JSON.stringify({
+  lists: state.lists[kind],
+  events: kind === 'blocks' ? state.events : undefined,
+  quests: kind === 'blocks' ? state.quests : undefined
+})
 
 /** Call before changing a list; call what it returns once the change is made */
 export const startChange = (kind: Kind) => {
@@ -58,9 +61,10 @@ const step = (kind: Kind, from: string[], to: string[]) => {
   if (!next) return false
 
   to.push(snapshot(kind))
-  const { lists, events } = JSON.parse(next)
+  const { lists, events, quests } = JSON.parse(next)
   state.lists[kind] = lists
   if (events) state.events = events
+  if (quests) state.quests = quests
   return true
 }
 

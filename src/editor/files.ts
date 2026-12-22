@@ -6,6 +6,7 @@ import { createPriorityMap, decodePriorityMap } from '../prioritymap'
 import { layersChanged } from './controls'
 import { message } from './dom'
 import { dirtyEvents, eventFor, markEventsSaved } from './events'
+import { dirtyQuests } from './quests'
 import type { Layer } from './paint'
 import type { Room } from './rooms'
 import { createDocument, encode, filePath, HEIGHT, kind, Kind, layerName, LayerName, state, WIDTH } from './state'
@@ -100,6 +101,19 @@ const saveRooms = async (which: Kind) => {
   return [`${which} of ${keys.join(', ')} to rooms.json`]
 }
 
+/** Write the steps of every quest that has changed */
+const saveQuests = async () => {
+  const names = dirtyQuests()
+  const sent = names.map(name => JSON.stringify(state.quests.find(q => q.name === name).steps))
+  if (names.length) {
+    await post('__editor/quests', { changes: names.map((quest, i) => ({ quest, steps: JSON.parse(sent[i]) })) })
+    names.forEach((name, i) => { state.savedQuests[name] = sent[i] })
+  }
+
+  layersChanged()
+  message(names.length ? `Saved ${names.join(', ')} to quests.json.` : 'Nothing to save.')
+}
+
 const saveLists = async (which: Kind) => {
   // events first: they are the likelier to be refused, and then nothing is written
   const written = which === 'blocks' ? await saveEvents() : []
@@ -111,6 +125,7 @@ const saveLists = async (which: Kind) => {
 
 export const save = async (path?: string) => {
   if (kind()) return saveLists(kind())
+  if (state.mode === 'quests') return saveQuests()
 
   // the mode may change while the request is in flight
   const which = layerName()
@@ -148,7 +163,7 @@ export const save = async (path?: string) => {
 }
 
 export const saveAs = async () => {
-  if (kind()) return
+  if (kind() || state.mode === 'quests') return
 
   const which = layerName()
   const previous = filePath()

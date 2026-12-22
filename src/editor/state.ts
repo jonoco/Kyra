@@ -2,6 +2,7 @@
  * What the editor is working on and how, shared by its modules
  */
 import { createGrid, encodeGrid } from '../pathgrid'
+import type { RawStep } from '../questSchema'
 import { createPriorityMap, encodePriorityMap } from '../prioritymap'
 import { brushCells, Cell, History, Layer } from './paint'
 import type { Room } from './rooms'
@@ -15,7 +16,7 @@ export type LayerName = 'path' | 'priority'
 export type Kind = 'doors' | 'blocks'
 
 /** What is being edited: one of the painted layers, or a kind of rectangle */
-export type Mode = LayerName | Kind
+export type Mode = LayerName | Kind | 'quests'
 
 export type Tool = 'brush' | 'fill' | 'baseline'
 
@@ -55,7 +56,12 @@ export const state = {
   sprites: [] as { name: string, animations?: Record<string, { loop?: boolean }> }[],
   /** set while the next click on the room is to give a position */
   picking: null as (cell: Cell) => void,
-  quests: [] as { name: string, steps: { step: string, trigger: string, actions: { type: string, value?: any }[] }[] }[],
+  /** every quest's steps, which listen for triggers like events do */
+  quests: [] as { name: string, steps: RawStep[] }[],
+  /** each quest's steps as they are in quests.json */
+  savedQuests: {} as Record<string, string>,
+  /** the quest being edited is `selected`; this is the index of its step being edited */
+  step: null as number,
   mode: 'path' as Mode,
   tool: 'brush' as Tool,
   /** painting blocked cells or a region, rather than walkable cells or nothing */
@@ -69,6 +75,12 @@ export const state = {
 
 /** The kind of rectangle being edited, if the mode is for one */
 export const kind = (): Kind => state.mode === 'doors' || state.mode === 'blocks' ? state.mode : null
+
+/** Painting a layer, rather than editing doors, blocks or quests */
+export const isLayerMode = () => state.mode === 'path' || state.mode === 'priority'
+
+/** Which history undo goes through: quests are edited along with blocks and events */
+export const historyKind = (): Kind => kind() ?? (state.mode === 'quests' ? 'blocks' : null)
 
 /** The layer on show; doors are placed over the path grid */
 export const layerName = (): LayerName => state.mode === 'priority' ? 'priority' : 'path'

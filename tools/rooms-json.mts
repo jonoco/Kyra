@@ -295,3 +295,68 @@ export function setEvent (text: string, trigger: string, actions: { type: string
   const end = endOfValue(text, at)
   return text.slice(0, end) + `,${newline}${indent}${event}` + text.slice(end)
 }
+
+interface Step {
+  step: string
+  trigger: string
+  conditions: { step: string, complete: boolean }[]
+  actions: { type: string, value?: unknown }[]
+}
+
+/**
+ * Replace the steps of a quest. Steps that are unchanged keep the text they
+ * had, so only what was edited shows in a diff.
+ *
+ * @param text contents of quests.json
+ * @param name the quest to change
+ * @param steps all of the quest's steps, in order
+ * @returns the new contents
+ */
+export function setSteps (text: string, name: string, steps: Step[]): string {
+  const data = JSON.parse(text)
+  const index = data.quests.findIndex((quest: { name: string }) => quest.name === name)
+  if (index < 0) throw new Error(`quests.json has no quest "${name}"`)
+
+  const quests = properties(text, skipSpace(text, 0)).get('quests')
+  const quest = properties(text, elements(text, quests.valueStart)[index])
+  const list = quest.get('steps')
+  if (!list) throw new Error(`quest "${name}" has no steps to replace`)
+
+  const starts = elements(text, list.valueStart)
+  const newline = text.includes('\r\n') ? '\r\n' : '\n'
+  const closing = text.slice(text.lastIndexOf('\n', list.keyStart) + 1, list.keyStart)
+  const indent = starts.length ? text.slice(text.lastIndexOf('\n', starts[0]) + 1, starts[0]) : `${closing}  `
+
+  // what each existing step looked like when read, to find the ones left alone
+  const unchanged = new Map<string, string[]>()
+  starts.forEach((start, i) => {
+    const key = JSON.stringify(data.quests[index].steps[i])
+    unchanged.set(key, [...unchanged.get(key) ?? [], text.slice(start, endOfValue(text, start))])
+  })
+
+  const written = steps.map(step => {
+    const kept = unchanged.get(JSON.stringify(step))?.shift()
+    if (kept !== undefined) return kept
+
+    const lines = [
+      '{',
+      `  "step": ${JSON.stringify(step.step)},`,
+      `  "trigger": ${JSON.stringify(step.trigger)},`,
+      `  "conditions": ${inline(step.conditions)},`,
+      step.actions.length
+        ? ['  "actions": [', step.actions.map(action => `    ${formatAction(action)}`).join(`,${newline}${indent}`), '  ]'].join(newline + indent)
+        : '  "actions": []',
+      '}'
+    ]
+    return lines.join(newline + indent)
+  })
+
+  const array = written.length
+    ? `[${newline}${indent}${written.join(`,${newline}${indent}`)}${newline}${closing}]`
+    : '[]'
+  const current = text.slice(list.valueStart, list.valueEnd)
+
+  // nothing to do if the steps are as they were, whatever the spacing between them
+  if (JSON.stringify(data.quests[index].steps) === JSON.stringify(steps)) return text
+  return current === array ? text : text.slice(0, list.valueStart) + array + text.slice(list.valueEnd)
+}

@@ -3,6 +3,7 @@
  */
 import { element, report } from './dom'
 import { markEventsSaved } from './events'
+import { markQuestsSaved } from './quests'
 import { loadRoom } from './files'
 import { readRooms } from './rooms'
 import { layersDirty, state } from './state'
@@ -18,6 +19,7 @@ export const listRooms = async () => {
   Object.assign(state, { rooms, lists, events, quests, sprites })
   state.saved = { doors: asSaved(lists.doors), blocks: asSaved(lists.blocks) }
   markEventsSaved()
+  markQuestsSaved()
   state.history = { doors: { past: [], future: [] }, blocks: { past: [], future: [] } }
   roomSelect.replaceChildren(...state.rooms.map(r => new Option(r.label)))
 }

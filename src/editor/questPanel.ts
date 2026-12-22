@@ -1,0 +1,135 @@
+/**
+ * The controls for quests: the side panel lists quests and their steps, and the
+ * right hand panel edits the selected step
+ */
+import { actionCards } from './actionCards'
+import { layersChanged } from './controls'
+import { element, message } from './dom'
+import {
+  addAction, addCondition, addStep, allBlocks, moveAction, moveStep, removeAction, removeCondition, removeStep,
+  renameStep, selectedQuest, selectedStep, selectQuest, setAction, setCondition, setTrigger, triggerSuggestions
+} from './quests'
+import { keepInspector, showInspector } from './inspector'
+import { state } from './state'
+import { button, create, options } from './widgets'
+
+const signature = () => {
+  const quest = selectedQuest()
+  return JSON.stringify(['quests', quest?.name, state.step, quest?.steps, state.rooms.length])
+}
+
+const restructure = (change: () => void) => {
+  change()
+  layersChanged()
+}
+
+/** Keep what a field now shows, without rebuilding the panel under the user */
+const keep = (change: () => void) => {
+  change()
+  keepInspector(signature())
+  layersChanged()
+}
+
+const hooks = { restructure, keep, blocks: allBlocks }
+
+const conditionRow = (index: number, condition: { step: string, complete: boolean }) => {
+  const names = selectedQuest().steps.map(s => s.step)
+
+  return create('div', { className: 'row condition' },
+    create('select', {
+      title: 'The step this depends on',
+      onchange: event => keep(() => setCondition(index, { step: (event.target as HTMLSelectElement).value }))
+    }, ...options(names, condition.step)),
+    create('select', {
+      title: 'Whether that step must be complete or not yet complete',
+      onchange: event => keep(() => setCondition(index, { complete: (event.target as HTMLSelectElement).value === 'true' }))
+    }, new Option('complete', 'true', false, condition.complete), new Option('not complete', 'false', false, !condition.complete)),
+    button('×', 'Remove this condition', () => restructure(() => removeCondition(index))))
+}
+
+/** Offer what the trigger is likely to be, while letting anything be typed */
+const triggerInput = (input: HTMLInputElement) => {
+  input.setAttribute('list', 'triggers')
+  return input
+}
+
+const buildStep = () => {
+  const quest = selectedQuest()
+  const step = selectedStep()
+  const index = state.step
+
+  const list = {
+    actions: () => selectedStep().actions,
+    add: addAction, set: setAction, move: moveAction, remove: removeAction
+  }
+
+  const nameInput = create('input', {
+    type: 'text', value: step.step, maxLength: 40, spellcheck: false, title: 'Name of the step',
+    onchange: () => {
+      const name = nameInput.value.trim()
+      if (!name) {
+        nameInput.value = step.step
+        return message('Not renamed: a step needs a name.')
+      }
+      if (name !== step.step && quest.steps.some(s => s.step === name)) {
+        nameInput.value = step.step
+        return message(`Not renamed: this quest already has a step "${name}".`)
+      }
+      restructure(() => renameStep(name))
+    }
+  })
+
+  return [
+    create('h1', {}, quest.name),
+    create('section', {},
+      create('header', { className: 'row' },
+        create('h2', {}, `Step ${index + 1} of ${quest.steps.length}`),
+        button('↑', 'Earlier', () => restructure(() => moveStep(index, -1)), index === 0),
+        button('↓', 'Later', () => restructure(() => moveStep(index, 1)), index === quest.steps.length - 1),
+        button('×', 'Remove this step', () => restructure(() => removeStep(index)))),
+      create('label', { className: 'field' }, 'Name', nameInput),
+      create('label', { className: 'field' }, 'Trigger', triggerInput(create('input', {
+        type: 'text', value: step.trigger, spellcheck: false,
+        title: 'What starts the step: a room, a block, "block-item" for dropping an item on it, or "step-name" when a step completes',
+        onchange: event => keep(() => setTrigger((event.target as HTMLInputElement).value.trim()))
+      })))),
+    create('section', {},
+      create('h2', {}, 'Only when'),
+      ...step.conditions.length ? step.conditions.map((c, i) => conditionRow(i, c)) : [create('small', {}, 'Always.')],
+      button('Add condition', 'Require another step to be complete, or not yet', () => restructure(addCondition))),
+    create('section', {},
+      create('h2', {}, 'Then'),
+      ...actionCards(list, hooks))
+  ]
+}
+
+const build = () => {
+  const quest = selectedQuest()
+  if (!quest) return [create('p', {}, 'Select a quest to see and edit its steps.')]
+  if (state.step === null) return [create('h1', {}, quest.name), create('p', {}, 'This quest has no steps. Add one in the side panel.')]
+  return buildStep()
+}
+
+/** Quests and the steps of the selected one, in the side panel */
+export const listQuests = () => {
+  const entry = (text: string, selected: boolean, onclick: () => void) => {
+    const item = button(text, '', onclick)
+    item.setAttribute('aria-pressed', String(selected))
+    return item
+  }
+
+  element('questList').replaceChildren(...state.quests.map(q =>
+    entry(q.name, q.name === state.selected, () => { selectQuest(q.name); layersChanged() })))
+
+  const quest = selectedQuest()
+  element('questSteps').hidden = !quest
+  element('stepList').replaceChildren(...(quest?.steps ?? []).map((s, i) =>
+    entry(s.step || `(step ${i + 1})`, i === state.step, () => { state.step = i; layersChanged() })))
+
+  element('triggers').replaceChildren(...triggerSuggestions().map(t => new Option(t)))
+  if (state.mode === 'quests') showStep()
+}
+
+element('stepAdd').addEventListener('click', () => { addStep(); layersChanged() })
+
+const showStep = () => showInspector(signature(), build)

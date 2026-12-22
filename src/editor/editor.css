@@ -180,3 +180,12 @@ textarea {
     font: inherit;
 }
 textarea.raw { font: 12px ui-monospace, monospace; }
+
+/* the selected quest step */
+#inspector header.row { align-items: center; }
+#inspector header.row h2 { flex: 1; }
+#inspector header.row button { flex: none; padding: 0 7px; }
+#inspector input[type="text"] { flex: 1; min-width: 0; width: auto; }
+.condition select:last-of-type { flex: none; width: auto; }
+#stepList { flex-direction: column; }
+#stepList button { text-align: left; }

@@ -19,12 +19,13 @@
 
             <section>
                 <h2>Edit</h2>
-                <div class="segmented">
-                    <button id="pathMode" title="Edit where the player can walk (1)">Path</button>
-                    <button id="priorityMode" title="Edit what can hide the player (2)">Priority</button>
-                    <button id="doorsMode" title="Edit the ways between rooms (3)">Doors</button>
-                    <button id="blocksMode" title="Edit the areas that raise events (4)">Blocks</button>
-                </div>
+                <select id="mode" aria-label="Edit mode" title="What to edit. Path: where the player can walk. Priority: what can hide the player. Doors: the ways between rooms. Blocks: the areas that raise events. Quests: steps and what they do. Keys 1 to 5 switch">
+                    <option value="path">Path (1)</option>
+                    <option value="priority">Priority (2)</option>
+                    <option value="doors">Doors (3)</option>
+                    <option value="blocks">Blocks (4)</option>
+                    <option value="quests">Quests (5)</option>
+                </select>
             </section>
 
             <section class="painting">
@@ -113,6 +114,17 @@
                 </div>
             </section>
 
+            <section class="quests">
+                <h2>Quests</h2>
+                <div id="questList" class="list"></div>
+                <div id="questSteps" class="group">
+                    <h2>Steps</h2>
+                    <div id="stepList" class="list"></div>
+                    <button id="stepAdd">Add step</button>
+                </div>
+                <datalist id="triggers"></datalist>
+            </section>
+
             <section>
                 <h2>View</h2>
                 <div class="row">
@@ -155,7 +167,7 @@
         </footer>
     </div>
 
-    <div id="inspector" class="blocks"></div>
+    <div id="inspector"></div>
 
     <dialog id="newRoom" aria-labelledby="newRoomTitle">
         <form>

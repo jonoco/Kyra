@@ -3,9 +3,10 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { join } from 'node:path'
 import type { Plugin } from 'vite'
 import { actionProblem, RawAction } from '../src/actionSchema'
+import { stepProblems, RawStep } from '../src/questSchema'
 import { createGrid, decodeGrid, encodeGrid } from '../src/pathgrid'
 import { decodePriorityMap } from '../src/prioritymap'
-import { addRoom, Block, Door, setBlocks, setDoors, setEvent, setPriority } from './rooms-json.mts'
+import { addRoom, Block, Door, setBlocks, setDoors, setEvent, setPriority, setSteps } from './rooms-json.mts'
 
 /** An error to send back, rather than a fault in the server */
 class Refusal extends Error {
@@ -26,6 +27,7 @@ class Refusal extends Error {
  * POST /__editor/doors        {changes: [{room, alternate, doors}]}
  * POST /__editor/blocks       {changes: [{room, alternate, blocks}]}
  * POST /__editor/events       {changes: [{trigger, actions}]}, no actions to remove
+ * POST /__editor/quests       {changes: [{quest, steps}]}: replace a quest's steps
  * POST /__save-grid?file=room01.json  with an encoded layer as the body. Files
  *   named *-priority.json are priority maps, the rest path grids. Add
  *   &room=room01 (and &alternate=1) to point that room at a priority map.
@@ -180,6 +182,25 @@ export default function editorApi (): Plugin {
         await writeFile(file, text)
       }
 
+      const saveQuests = async (req: IncomingMessage) => {
+        const { changes } = await readJson(req)
+        const file = join(json, 'quests.json')
+        let text = await readFile(file, 'utf8')
+
+        for (const { quest, steps } of changes) {
+          if (typeof quest !== 'string' || !Array.isArray(steps)) throw new Refusal('expected a quest name and its steps')
+          const [problem] = stepProblems(steps as RawStep[])
+          if (problem) throw new Refusal(`${quest}: ${problem}`)
+          try {
+            text = setSteps(text, quest, steps)
+          } catch (error) {
+            throw new Refusal(String(error instanceof Error ? error.message : error))
+          }
+        }
+
+        await writeFile(file, text)
+      }
+
       const saveLayer = async (req: IncomingMessage) => {
         const data = await readJson(req)
         const query = new URL(req.url, 'http://localhost').searchParams
@@ -248,6 +269,7 @@ export default function editorApi (): Plugin {
       route('/__editor/doors', saveDoors)
       route('/__editor/blocks', saveBlocks)
       route('/__editor/events', saveEvents)
+      route('/__editor/quests', saveQuests)
       route('/__save-grid', saveLayer)
     }
   }

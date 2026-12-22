@@ -18,6 +18,15 @@
 - interesting events (animations finishing, room changes, quest status change) call evalEvent to report the event
 	-	evalEvent checks if this event is linked to a quest by check eventTriggers
 
+##### Conditions
+Events and quest steps may have a `conditions` list; all must hold when the event is raised for the actions to run (empty or missing: always). To act differently by case, write several events for one trigger, each with its own conditions. Events are counted before conditions are looked at, so a count includes the occurrence being handled.
+-	`{ "type": "event", "event": "pickup-garnet", "op": "==", "count": 1 }` - times the event was raised; `op` is one of `== != < <= > >=`
+-	`{ "type": "room", "rooms": ["room01", "room02"], "is": true }` - the player is in any of the rooms (`is: false`: in none)
+-	`{ "type": "item", "item": "garnet", "has": true }` - the item is in the inventory or held
+-	`{ "type": "step", "quest": "willow", "step": "active", "complete": false }` - a quest step; `quest` and `type` may be left out in a quest step's own conditions, meaning that quest (the original `{ "step", "complete" }` form)
+Code: `src/conditions.ts`; checked for quests in `src/questSchema.ts`.
+Something that should only happen the first time is an event with an event count condition on its own trigger (`room03 == 1`), rather than a quest step that tracks having been done. Quest steps are for progress that other steps or events depend on.
+
 #### 4. Magic
 ##### Magic are special player events which may trigger scenes in certain rooms.
 - **magic is not planned to be implemented**

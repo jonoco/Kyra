@@ -17,6 +17,7 @@ import { listRooms, openRoom, roomSelect, switchRoom } from './roomList'
 import { HEIGHT, historyKind, isBlocked, isLayerMode, kind, layersDirty, Mode, state, WIDTH } from './state'
 import { redoList, undoList } from './store'
 import { cellAt, cursor, fitZoom, main, view, zoomStep } from './view'
+import './resizer'
 
 const opacitySlider = element<HTMLInputElement>('opacity')
 const guidesBox = element<HTMLInputElement>('guides')

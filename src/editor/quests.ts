@@ -4,11 +4,32 @@
  * on the quest's other steps hold, does its actions and counts as complete.
  */
 import { RawAction } from '../actionSchema'
+import { describe, typeOf } from '../conditions'
+import type { RawCondition, StepCondition } from '../conditions'
 import { RawStep, stepProblems } from '../questSchema'
-import { animationProblem } from './events'
+import { animationProblem, conditionWarnings } from './events'
 import { registry } from './registry'
 import { state } from './state'
 import { startChange } from './store'
+
+/** A condition on a step of the given quest, where `owner` is the quest the condition is written in, if any */
+const onQuest = (condition: RawCondition, owner: string | undefined, quest: string): condition is StepCondition =>
+  typeOf(condition) === 'step' && ((condition as StepCondition).quest ?? owner) === quest
+
+/** Everything with conditions, with the quest each is written in: events have none */
+const holders = () => [
+  ...state.events.map(holder => ({ holder, owner: undefined as string })),
+  ...state.quests.flatMap(q => q.steps.map(holder => ({ holder, owner: q.name })))
+]
+
+/** Keep only the conditions of events and steps that pass */
+const keepConditions = (keep: (condition: RawCondition, owner: string | undefined) => boolean) => {
+  for (const { holder, owner } of holders()) {
+    if (!holder.conditions) continue
+    holder.conditions = holder.conditions.filter(c => keep(c, owner))
+    if (!holder.conditions.length && !('step' in holder)) delete holder.conditions
+  }
+}
 
 export const selectedQuest = () => state.quests.find(q => q.name === state.selected)
 
@@ -96,9 +117,22 @@ export const addQuest = (name: string) => change(() => {
   selectQuest(name)
 })
 
-export const renameQuest = (name: string) => change(() => { selectedQuest().name = name; state.selected = name })
+export const renameQuest = (name: string) => change(() => {
+  const old = selectedQuest().name
+  // conditions in other quests and events that name it; a quest's own, which leave it out, follow it
+  for (const { holder } of holders()) {
+    for (const condition of holder.conditions ?? []) {
+      if (typeOf(condition) === 'step' && (condition as StepCondition).quest === old) (condition as StepCondition).quest = name
+    }
+  }
+  selectedQuest().name = name
+  state.selected = name
+})
 
 export const removeQuest = () => change(() => {
+  const removed = selectedQuest().name
+  // the game fails on a condition that names a quest it lacks
+  keepConditions((c, owner) => owner === removed || !onQuest(c, owner, removed))
   const index = state.quests.indexOf(selectedQuest())
   state.quests.splice(index, 1)
   selectQuest(state.quests[Math.min(index, state.quests.length - 1)]?.name)
@@ -115,9 +149,10 @@ export const addStep = () => change(() => {
 
 export const removeStep = (index: number) => change(() => {
   const { steps } = selectedQuest()
+  const quest = selectedQuest().name
   const [{ step }] = steps.splice(index, 1)
   // the game fails on a condition that names a step it lacks
-  for (const other of steps) other.conditions = other.conditions.filter(c => c.step !== step)
+  keepConditions((c, owner) => !(onQuest(c, owner, quest) && c.step === step))
   state.step = steps.length ? Math.min(index, steps.length - 1) : null
 })
 
@@ -130,21 +165,21 @@ export const moveStep = (index: number, by: number) => change(() => {
 /** Name a step, and point the conditions of the quest's other steps at it */
 export const renameStep = (name: string) => changeStep(step => {
   const old = step.step
-  for (const other of selectedQuest().steps) {
-    for (const condition of other.conditions) if (condition.step === old) condition.step = name
+  const quest = selectedQuest().name
+  for (const { holder, owner } of holders()) {
+    for (const condition of holder.conditions ?? []) {
+      if (onQuest(condition, owner, quest) && condition.step === old) condition.step = name
+    }
   }
   step.step = name
 })
 
 export const setTrigger = (trigger: string) => changeStep(step => { step.trigger = trigger })
 
-export const addCondition = () => changeStep(step => {
-  const names = selectedQuest().steps.map(s => s.step)
-  step.conditions.push({ step: names.find(n => n !== step.step) ?? step.step, complete: true })
-})
+export const addCondition = (condition: RawCondition) => changeStep(step => { step.conditions.push(condition) })
 
-export const setCondition = (index: number, condition: Partial<RawStep['conditions'][number]>) =>
-  changeStep(step => { Object.assign(step.conditions[index], condition) })
+export const setCondition = (index: number, condition: RawCondition) =>
+  changeStep(step => { step.conditions[index] = condition })
 
 export const removeCondition = (index: number) => changeStep(step => { step.conditions.splice(index, 1) })
 
@@ -179,12 +214,13 @@ export const questWarnings = () => {
   const quest = selectedQuest()
   if (!quest) return []
 
-  const found = stepProblems(quest.steps).map(p => `${quest.name}: ${p}.`)
+  const found = stepProblems(quest.steps, quest.name).map(p => `${quest.name}: ${p}.`)
 
   const reg = registry()
 
   quest.steps.forEach((step, i) => {
     const where = `${quest.name}, step ${step.step || i + 1}`
+    for (const warning of conditionWarnings(step.conditions, quest.name)) found.push(`${where}: condition: ${warning}.`)
     if (!step.trigger) found.push(`${where}: with no trigger it never runs.`)
     else if (!reg.has(step.trigger)) found.push(`${where}: nothing raises "${step.trigger}", so it never runs.`)
 

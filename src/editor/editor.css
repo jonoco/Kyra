@@ -14,7 +14,7 @@ body {
 /* side panel: scrolling sections above the save buttons */
 aside {
     flex: none;
-    width: 240px;
+    width: var(--side-width, 240px);
     display: flex;
     flex-direction: column;
     background: #26262c;
@@ -145,7 +145,7 @@ legend { padding: 0 0 6px; }
 /* the selected block's events */
 #inspector {
     flex: none;
-    width: 320px;
+    width: var(--inspector-width, 460px);
     overflow-y: auto;
     background: #26262c;
     border-left: 1px solid #111;
@@ -186,7 +186,12 @@ textarea.raw { font: 12px ui-monospace, monospace; }
 #inspector header.row h2 { flex: 1; }
 #inspector header.row button { flex: none; padding: 0 7px; }
 #inspector input[type="text"] { flex: 1; min-width: 0; width: auto; }
-.condition select:last-of-type { flex: none; width: auto; }
+/* a condition's controls wrap onto further lines rather than being squeezed */
+.row.condition { flex-wrap: wrap; }
+.condition > button { flex: none; padding: 0 7px; }
+.condition select, #inspector .condition select { flex: 0 1 auto; width: auto; min-width: 0; }
+.condition .picker { flex: 1 1 200px; min-width: 160px; }
+.condition input[type="number"] { flex: none; width: 70px; }
 #stepList { flex-direction: column; }
 #stepList button { text-align: left; }
 
@@ -223,3 +228,15 @@ textarea.raw { font: 12px ui-monospace, monospace; }
 .picker-list li[aria-selected="true"] small { color: #dde; }
 .warning { color: #ff8a80; }
 #inspector small.warning, aside small.warning { color: #ff8a80; }
+
+/* drag bars between the panels and the room view */
+.resizer {
+    flex: none;
+    width: 5px;
+    margin: 0 -2px;
+    z-index: 3;
+    cursor: col-resize;
+    touch-action: none;
+}
+.resizer:hover, .resizer.dragging { background: #2f6fdb; }
+.resizer[hidden] { display: none; }

@@ -92,9 +92,37 @@
     },
     {
       "trigger": "pickup-garnet",
+      "conditions": [{ "type": "event", "event": "pickup-garnet", "op": "==", "count": 1 }],
       "actions": [
         { "type": "say", "value": { "text": "That's heavier than I expected." }},
         { "type": "say", "value": { "text": "Like Rocky Balboa." }}
+      ]
+    },
+    {
+      "trigger": "room03",
+      "conditions": [{ "type": "event", "event": "room03", "op": "==", "count": 1 }],
+      "actions": [
+        { "type": "say", "value": { "text": "Even the willow tree is dying!" }},
+        { "type": "wait", "value": 100 },
+        { "type": "say", "value": { "text": "What's going on around here?!" }},
+        { "type": "say", "value": { "text": "I need to do something." }}
+      ]
+    },
+    {
+      "trigger": "room06",
+      "conditions": [{ "type": "event", "event": "room06", "op": "==", "count": 1 }],
+      "actions": [
+        { "type": "wait", "value": 4000 },
+        { "type": "sayAnim", "value": { "sprite": "brynn-talk", "animName": "talk", "text": "Welcome, Brandon", "color": "brynn", "hide": true }},
+        { "type": "wait", "value": 400 },
+        { "type": "sayAnim", "value": { "sprite": "brynn-talk", "animName": "talk", "text": "Why are you always bothering me?", "color": "brynn", "hide": true }}
+      ]
+    },
+    {
+      "trigger": "garnet",
+      "conditions": [{ "type": "event", "event": "garnet", "op": "==", "count": 1 }],
+      "actions": [
+        { "type": "say", "value": { "text": "My lucky garnet!" }}
       ]
     }
   ]

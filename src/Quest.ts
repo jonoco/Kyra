@@ -1,30 +1,19 @@
 import { Action, parseActions, StepCompletionAction } from './Action'
-import { DebugLevel } from './Debug'
-import { Event, parseEvents } from './Event'
-import { GameState, isStepComplete } from './state/GameState'
-import { dlog, log, LOG_LEVEL } from './utils'
-
-export class Condition {
-    step: string
-    complete: boolean
-
-    constructor(step: string, complete: boolean) {
-        this.step = step
-        this.complete = complete
-    }
-}
-
+import { conditionsMet } from './conditions'
+import type { RawCondition } from './conditions'
+import { GameState } from './state/GameState'
+import { log, LOG_LEVEL } from './utils'
 
 export class QuestStep {
     step: string
     trigger: string
-    conditions: Condition[]
+    conditions: RawCondition[]
     actions: Action[]
 
     constructor(
         step: string, 
         trigger: string, 
-        conditions: Condition[],
+        conditions: RawCondition[],
         actions: Action[]
     ) {
         this.step = step
@@ -63,27 +52,11 @@ export class Quest {
     }
 
     areConditionsMet(step: QuestStep, state: GameState): boolean {
-        for (let condition of step.conditions) {
-            if (isStepComplete(state, this.name, condition.step) != condition.complete)
-                return false
-        }
+        if (!conditionsMet(step.conditions, state, this.name)) return false
+
         log(`conditions met for quest ${this.name}, step ${step.step}, queuing ${step.actions.length} actions`, LOG_LEVEL.INFO);
         return true
     }
-}
-
-
-const parseConditions = (rawConditions) => {
-    const conditions = []
-
-    for (const rawCondition of rawConditions) {
-        conditions.push(
-            new Condition(
-                rawCondition.step, 
-                rawCondition.complete))
-    }
-
-    return conditions
 }
 
 
@@ -95,7 +68,7 @@ const parseSteps = (rawSteps: any[]) => {
             new QuestStep(
                 rawStep.step, 
                 rawStep.trigger, 
-                parseConditions(rawStep.conditions),
+                rawStep.conditions ?? [],
                 parseActions(rawStep.actions)))
     }
 

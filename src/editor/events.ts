@@ -3,14 +3,20 @@
  * an item on it. Events are global, found by the block's name alone.
  */
 import { actionProblem, RawAction } from '../actionSchema'
+import { conditionsProblem, describe, typeOf } from '../conditions'
+import type { EventCondition, RawCondition, RoomCondition, ItemCondition, StepCondition } from '../conditions'
 import items from '../items'
 import { registry } from './registry'
 import { state } from './state'
 import { startChange } from './store'
 
-type RawEvent = { trigger: string, actions: RawAction[] }
+type RawEvent = { trigger: string, conditions?: RawCondition[], actions: RawAction[] }
 
-export const eventFor = (trigger: string) => state.events.find(e => e.trigger === trigger)
+/** The events of a trigger, one for each case: they differ by their conditions */
+export const eventsFor = (trigger: string) => state.events.filter(e => e.trigger === trigger)
+
+/** The `n`th event of a trigger */
+export const eventFor = (trigger: string, n = 0) => eventsFor(trigger)[n]
 
 /** Triggers of this form are raised when an item is picked up from the room: "pickup-item" */
 export const PICKUP = 'pickup'
@@ -22,7 +28,13 @@ export const pickupEvents = () => blockEvents(PICKUP)
 export const blockEvents = (name: string) =>
   state.events.filter(e => e.trigger === name || e.trigger.startsWith(`${name}-`))
 
-const asSaved = () => Object.fromEntries(state.events.map(e => [e.trigger, JSON.stringify(e.actions)]))
+const asSaved = () => {
+  const saved: Record<string, string> = {}
+  for (const { trigger, conditions, actions } of state.events) {
+    saved[trigger] = JSON.stringify([...JSON.parse(saved[trigger] ?? '[]'), { conditions: conditions?.length ? conditions : undefined, actions }])
+  }
+  return saved
+}
 
 export const markEventsSaved = () => { state.savedEvents = asSaved() }
 
@@ -44,39 +56,57 @@ export const addEvent = (trigger: string) => change(() => {
   state.events.push({ trigger, actions: [{ type: 'say', value: { text: '' } }] })
 })
 
-export const removeEvent = (trigger: string) => change(() => {
-  state.events = state.events.filter(e => e.trigger !== trigger)
+/** Remove the `n`th event of a trigger */
+export const removeEvent = (trigger: string, n = 0) => change(() => {
+  state.events.splice(state.events.indexOf(eventFor(trigger, n)), 1)
 })
 
-export const addAction = (trigger: string, action: RawAction) => change(() => {
-  eventFor(trigger).actions.push(action)
+export const addAction = (trigger: string, action: RawAction, n = 0) => change(() => {
+  eventFor(trigger, n).actions.push(action)
 })
 
-export const setAction = (trigger: string, index: number, value: unknown) => change(() => {
-  eventFor(trigger).actions[index].value = value
+export const setAction = (trigger: string, index: number, value: unknown, n = 0) => change(() => {
+  eventFor(trigger, n).actions[index].value = value
 })
 
-export const moveAction = (trigger: string, index: number, by: number) => change(() => {
-  const { actions } = eventFor(trigger)
+export const moveAction = (trigger: string, index: number, by: number, n = 0) => change(() => {
+  const { actions } = eventFor(trigger, n)
   actions.splice(index + by, 0, ...actions.splice(index, 1))
 })
 
-export const removeAction = (trigger: string, index: number) => {
+export const removeAction = (trigger: string, index: number, n = 0) => {
   // an event with nothing to do is no event
-  if (eventFor(trigger).actions.length === 1) return removeEvent(trigger)
+  if (eventFor(trigger, n).actions.length === 1) return removeEvent(trigger, n)
 
-  change(() => { eventFor(trigger).actions.splice(index, 1) })
+  change(() => { eventFor(trigger, n).actions.splice(index, 1) })
 }
+
+export const addCondition = (trigger: string, n: number, condition: RawCondition) => change(() => {
+  const event = eventFor(trigger, n)
+  event.conditions = [...event.conditions ?? [], condition]
+})
+
+export const setCondition = (trigger: string, n: number, index: number, condition: RawCondition) => change(() => {
+  eventFor(trigger, n).conditions[index] = condition
+})
+
+export const removeCondition = (trigger: string, n: number, index: number) => change(() => {
+  const event = eventFor(trigger, n)
+  event.conditions.splice(index, 1)
+  if (!event.conditions.length) delete event.conditions
+})
 
 /** Rename a block's own events, without overwriting any; returns how many moved */
 export const renameEvents = (from: string, to: string) => {
   let moved = 0
-  for (const event of blockEvents(from)) {
-    const trigger = to + event.trigger.slice(from.length)
-    if (eventFor(trigger)) continue
+  for (const trigger of new Set(blockEvents(from).map(e => e.trigger))) {
+    const renamed = to + trigger.slice(from.length)
+    if (eventFor(renamed)) continue
 
-    event.trigger = trigger
-    moved++
+    for (const event of eventsFor(trigger)) {
+      event.trigger = renamed
+      moved++
+    }
   }
   return moved
 }
@@ -105,21 +135,55 @@ export const animationProblem = ({ type, value }: RawAction) => {
     return `"${value.animName}" of "${value.sprite}" loops, so nothing after it would run (use togAnim)`
 }
 
+/** What is odd about conditions that would still be saved: they name something the game has not got */
+export const conditionWarnings = (conditions: RawCondition[] | undefined, owner?: string) => {
+  const problem = conditionsProblem(conditions, owner)
+  if (problem) return [problem]
+
+  const reg = registry()
+  return (conditions ?? []).flatMap((condition): string[] => {
+    switch (typeOf(condition)) {
+      case 'event': {
+        const { event } = condition as EventCondition
+        return reg.has(event) ? [] : [`nothing raises "${event}", so its count stays 0`]
+      }
+      case 'room':
+        return (condition as RoomCondition).rooms.filter(r => !state.rooms.some(room => room.name === r)).map(r => `there is no room "${r}"`)
+      case 'item':
+        return Object.hasOwn(items, (condition as ItemCondition).item) ? [] : [`there is no item "${(condition as ItemCondition).item}"`]
+      default: {
+        const { quest = owner, step } = condition as StepCondition
+        const found = state.quests.find(q => q.name === quest)
+        if (!found) return [`there is no quest "${quest}"`]
+        return found.steps.some(s => s.step === step) ? [] : [`quest ${quest} has no step "${step}"`]
+      }
+    }
+  })
+}
+
 /**
  * Problems that would stop an event being saved, or break it in play
  *
  * @param blocks the blocks of the room, to check removals against; none to skip that
  */
-const warningsOf = ({ trigger, actions }: RawEvent, blocks: string[] | null) =>
-  actions.flatMap((action, i) => {
-    const where = `${trigger}, action ${i + 1}`
-    const problem = actionProblem(action) || animationProblem(action)
-    if (problem) return [`${where}: ${problem}.`]
-    // the game crashes removing a block that is not in the room
-    if (blocks && action.type === 'killBlock' && !blocks.includes(action.value.block))
-      return [`${where}: this room has no "${action.value.block}" block to remove.`]
-    return []
-  })
+const warningsOf = (event: RawEvent, blocks: string[] | null) => {
+  const { trigger, actions, conditions } = event
+  const cases = eventsFor(trigger)
+  const name = cases.length > 1 ? `${trigger} (event ${cases.indexOf(event) + 1})` : trigger
+
+  return [
+    ...conditionWarnings(conditions).map(w => `${name}: condition: ${w}.`),
+    ...actions.flatMap((action, i) => {
+      const where = `${name}, action ${i + 1}`
+      const problem = actionProblem(action) || animationProblem(action)
+      if (problem) return [`${where}: ${problem}.`]
+      // the game crashes removing a block that is not in the room
+      if (blocks && action.type === 'killBlock' && !blocks.includes(action.value.block))
+        return [`${where}: this room has no "${action.value.block}" block to remove.`]
+      return []
+    })
+  ]
+}
 
 export const eventWarnings = (name: string, blocks: string[]) =>
   blockEvents(name).flatMap(event => warningsOf(event, blocks))
@@ -140,7 +204,6 @@ export const allEventWarnings = () => {
 export const triggerProblem = (trigger: string) => {
   // the server accepts the same
   if (!/^\w[\w ]*(-\w+)?$/.test(trigger)) return 'use letters, numbers and spaces, and at most one hyphen, before an item'
-  if (eventFor(trigger)) return `there is already an event for "${trigger}"`
 }
 
 export interface QuestLink {
@@ -176,3 +239,7 @@ export const linkedBlocks = (trigger: string): BlockLink[] => {
   })
   return found
 }
+
+/** A short account of when an event applies, for lists */
+export const whenOf = (event: RawEvent) =>
+  event.conditions?.length ? event.conditions.map(c => describe(c)).join(' and ') : 'always'

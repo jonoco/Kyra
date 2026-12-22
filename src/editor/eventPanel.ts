@@ -2,11 +2,16 @@
  * The right hand panel, for the events of the selected block
  */
 import { RawAction } from '../actionSchema'
+import type { RawCondition } from '../conditions'
 import items from '../items'
 import { actionCards } from './actionCards'
+import { conditionCards } from './conditionCards'
 import { connections, roomBlocks, selectedBlock } from './blocks'
 import { layersChanged } from './controls'
-import { addAction, addEvent, blockEvents, eventFor, PICKUP, pickupEvents, moveAction, removeAction, removeEvent, setAction } from './events'
+import {
+  addAction, addCondition, addEvent, blockEvents, eventFor, eventsFor, PICKUP, pickupEvents, moveAction, removeAction, removeCondition,
+  removeEvent, setAction, setCondition
+} from './events'
 import { keepInspector, showInspector } from './inspector'
 import { state } from './state'
 import { button, create, options } from './widgets'
@@ -35,19 +40,34 @@ const title = (item: string) => item ? `Dropping ${item} on it` : 'Clicking it'
 
 const pickupTitle = (item: string) => `Picking up ${item}`
 
-const eventSection = (name: string, { trigger }: { trigger: string }, heading = title) => {
+const eventSection = (name: string, event: { trigger: string }, heading = title) => {
+  const { trigger } = event
+  // a trigger has an event for each case, told apart by their conditions
+  const n = eventsFor(trigger).indexOf(event as ReturnType<typeof eventFor>)
+  const cases = eventsFor(trigger).length
   const list = {
-    actions: () => eventFor(trigger).actions,
-    add: (action: RawAction) => addAction(trigger, action),
-    set: (index: number, value: unknown) => setAction(trigger, index, value),
-    move: (index: number, by: number) => moveAction(trigger, index, by),
-    remove: (index: number) => removeAction(trigger, index)
+    actions: () => eventFor(trigger, n).actions,
+    add: (action: RawAction) => addAction(trigger, action, n),
+    set: (index: number, value: unknown) => setAction(trigger, index, value, n),
+    move: (index: number, by: number) => moveAction(trigger, index, by, n),
+    remove: (index: number) => removeAction(trigger, index, n)
+  }
+  const conditions = {
+    conditions: () => eventFor(trigger, n).conditions ?? [],
+    add: (condition: RawCondition) => addCondition(trigger, n, condition),
+    set: (index: number, condition: RawCondition) => setCondition(trigger, n, index, condition),
+    remove: (index: number) => removeCondition(trigger, n, index)
   }
 
   return create('section', {},
-    create('h2', {}, heading(trigger.slice(name.length + 1))),
+    create('h2', {}, cases > 1 ? `${heading(trigger.slice(name.length + 1))} (event ${n + 1})` : heading(trigger.slice(name.length + 1))),
+    create('h3', {}, 'Only when'),
+    ...conditionCards(conditions, hooks),
+    create('h3', {}, 'Then'),
     ...actionCards(list, hooks),
-    button('Remove event', 'Remove all of these actions', () => restructure(() => removeEvent(trigger))))
+    button('Remove event', 'Remove all of these actions', () => restructure(() => removeEvent(trigger, n))),
+    ...n === cases - 1 ? [button('Add another event', 'Do something different in other cases, set by conditions',
+      () => restructure(() => addEvent(trigger)))] : [])
 }
 
 /** Events that belong to no block: those set off by picking up an item */

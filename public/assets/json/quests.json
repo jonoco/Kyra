@@ -4,37 +4,18 @@
       "name": "willow",
       "steps": [
         {
-          "step": "active",
-          "trigger": "room03",
-          "conditions": [{ "step": "active", "complete": false }],
-          "actions": [
-            { "type": "say", "value": { "text": "Even the willow tree is dying!" }},
-            { "type": "wait", "value": 100 },
-            { "type": "say", "value": { "text": "What's going on around here?!" }},
-            { "type": "say", "value": { "text": "I need to do something." }}
-          ]
-        },
-        {
           "step": "gotTear",
           "trigger": "pool",
-          "conditions": [{ "step": "active", "complete": true }, { "step": "gotTear", "complete": false }],
+          "conditions": [{ "type": "event", "event": "room03", "op": ">=", "count": 1 }, { "step": "gotTear", "complete": false }],
           "actions": [
             { "type": "say", "value": { "text": "I bet I could catch a tear drop" }},
             { "type": "wait", "value": 1300 },
             { "type": "say", "value": { "text": "I'll take that bet!" }},
-            { "type": "move", "value": { "x": 207, "y": 90 } },
-            { "type": "modAttr", 
-              "value": { 
-                "sprite": "player", 
-                "attr": "alpha", 
-                "value": 0 } },
-            { "type": "playAnim", "value": { "sprite": "catch", "animName": "on", "kill": true } },
-            { "type": "modAttr", 
-              "value": { 
-                "sprite": "player", 
-                "attr": "alpha", 
-                "value": 1 } },
-            { "type": "addItem", "value": { "item": "tear", "x": 190, "y": 97} },
+            { "type": "move", "value": { "x": 207, "y": 90 }},
+            { "type": "modAttr", "value": { "sprite": "player", "attr": "alpha", "value": 0 }},
+            { "type": "playAnim", "value": { "sprite": "catch", "animName": "on", "kill": true }},
+            { "type": "modAttr", "value": { "sprite": "player", "attr": "alpha", "value": 1 }},
+            { "type": "addItem", "value": { "item": "tear", "x": 190, "y": 97 }},
             { "type": "say", "value": { "text": "Now i can heal the willow tree!" }}
           ]
         },
@@ -83,29 +64,6 @@
     {
       "name": "brynn",
       "steps": [
-        { 
-          "step": "active",
-          "trigger": "room06",
-          "conditions": [{ "step": "active", "complete": false }],
-          "actions": [
-            { "type": "wait", "value": 4000 },
-            { "type": "sayAnim", 
-              "value": { 
-                "sprite": "brynn-talk", 
-                "animName": "talk", 
-                "text": "Welcome, Brandon", 
-                "color": "brynn", 
-                "hide": true } },
-            { "type": "wait", "value": 400 },
-            { "type": "sayAnim", 
-              "value": { 
-                "sprite": "brynn-talk", 
-                "animName": "talk", 
-                "text": "Why are you always bothering me?", 
-                "color": "brynn", 
-                "hide": true } }
-          ]
-        },
         {
           "step": "amulet",
           "trigger": "altar",
@@ -230,7 +188,7 @@
             { "type": "wait", "value": 1000 },
             { "type": "say", "value": {"text": "Was that a joke?"} }
           ]
-        } 
+        }
       ]
     },
     {
@@ -384,19 +342,6 @@
             { "type": "quit", "value": true }
           ]
         } 
-      ]
-    },
-    {
-      "name": "garnet_grabber",
-      "steps": [
-        {
-          "step": "step1",
-          "trigger": "garnet",
-          "conditions": [{ "step": "step1", "complete": false }],
-          "actions": [
-            { "type": "say", "value": { "text": "My lucky garnet!" }}
-          ]
-        }
       ]
     }
   ]

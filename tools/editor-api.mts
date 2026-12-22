@@ -4,9 +4,11 @@ import { join } from 'node:path'
 import type { Plugin } from 'vite'
 import { actionProblem, RawAction } from '../src/actionSchema'
 import { stepProblems, RawStep } from '../src/questSchema'
+import { conditionsProblem } from '../src/conditions'
+import type { RawCondition, StepCondition } from '../src/conditions'
 import { createGrid, decodeGrid, encodeGrid } from '../src/pathgrid'
 import { decodePriorityMap } from '../src/prioritymap'
-import { addQuest, addRoom, Block, Door, setBlocks, setDoors, setEvent, removeQuest, renameQuest, setPriority, setSteps } from './rooms-json.mts'
+import { addQuest, addRoom, Block, Door, setBlocks, setDoors, setEvents, removeQuest, renameQuest, setPriority, setSteps } from './rooms-json.mts'
 
 /** An error to send back, rather than a fault in the server */
 class Refusal extends Error {
@@ -26,7 +28,7 @@ class Refusal extends Error {
  * POST /__editor/room         {text, music, path}: add a room
  * POST /__editor/doors        {changes: [{room, alternate, doors}]}
  * POST /__editor/blocks       {changes: [{room, alternate, blocks}]}
- * POST /__editor/events       {changes: [{trigger, actions}]}, no actions to remove
+ * POST /__editor/events       {changes: [{trigger, events: [{conditions?, actions}]}]}, events null to remove
  * POST /__editor/quests       {changes: [{quest, steps, from?}]}: replace a quest's steps, or add the
  *   quest if it is new. No steps removes it. `from` is the name it is renamed from.
  * POST /__save-grid?file=room01.json  with an encoded layer as the body. Files
@@ -171,14 +173,24 @@ export default function editorApi (): Plugin {
         const file = join(json, 'events.json')
         let text = await readFile(file, 'utf8')
 
-        for (const { trigger, actions } of changes) {
+        for (const { trigger, events } of changes) {
           if (typeof trigger !== 'string' || !/^\w[\w ]*(-\w+)?$/.test(trigger))
             throw new Refusal(`unusable trigger "${trigger}"`)
-          actions?.forEach((action: RawAction, i: number) => {
-            const problem = actionProblem(action)
-            if (problem) throw new Refusal(`${trigger}, action ${i + 1}: ${problem}`)
+          if (events !== null && !Array.isArray(events)) throw new Refusal(`${trigger}: expected a list of events`)
+
+          events?.forEach(({ conditions, actions }: { conditions?: RawCondition[], actions: RawAction[] }, n: number) => {
+            const which = events.length > 1 ? `${trigger}, event ${n + 1}` : trigger
+            const unusable = conditionsProblem(conditions)
+            if (unusable) throw new Refusal(`${which}: ${unusable}`)
+            if (conditions?.some(c => (c.type ?? 'step') === 'step' && (c as StepCondition).quest === undefined))
+              throw new Refusal(`${which}: a step condition needs a quest`)
+
+            actions?.forEach((action: RawAction, i: number) => {
+              const problem = actionProblem(action)
+              if (problem) throw new Refusal(`${which}, action ${i + 1}: ${problem}`)
+            })
           })
-          text = setEvent(text, trigger, actions)
+          text = setEvents(text, trigger, events ?? [])
         }
 
         await writeFile(file, text)

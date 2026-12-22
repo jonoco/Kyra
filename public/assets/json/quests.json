@@ -350,7 +350,7 @@
             { "type": "wait", "value": 100 },
             { "type": "moveSprite", "value": { 
                 "sprite": "herman", 
-                "path": [[95, 26], [120, 26]], 
+                "path": [[253, 69], [320, 69]], 
                 "animName": "walk" } },
             { "type": "turn", "value": { "direction": "right" }},
             { "type": "wait", "value": 400 },

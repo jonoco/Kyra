@@ -111,7 +111,7 @@ export default class Game extends Phaser.State {
     this.player;
     this.tween;
     this.between;
-    this.speed = 40; // lower is faster tweening
+    this.speed = 15; // ms to travel one art pixel; lower is faster
     this.direction;
     this.speech;
     this.animation;
@@ -1324,34 +1324,14 @@ export default class Game extends Phaser.State {
     const tween = this.add.tween(sprite);
     tween.onComplete.addOnce(() => done('moved'));
 
-    var prevX = sprite.position.x/this.pathing.tileSize;
-    var prevY = sprite.position.y/this.pathing.tileSize;
-    var x;
-    var y;
-    var dist;
-
-    for ( var i = 0; i < path.length ; i++ ) {
-      x = path[i][0];
-      y = path[i][1];
-      dist = this.physics.arcade.distanceBetween({x: x, y: y}, {x: prevX, y: prevY});
-
-      if (i == path.length - 1) {
-        tween.to( { x: x*this.pathing.tileSize, y: y*this.pathing.tileSize }, dist*this.speed);
-      } else if (x == prevX || y == prevY && i%3) {
-        // pass
-      }  else {
-        tween.to( { x: x*this.pathing.tileSize, y: y*this.pathing.tileSize }, dist*this.speed);
-        prevX = x;
-        prevY = y;
-      }
-    }
+    this.addWaypoints(tween, sprite.position, path);
 
     tween.start();
   }
 
 
   // Move player along path
-  tweenPath (path: [[number, number]], onArrive: () => void = null) {
+  tweenPath (path: [number, number][], onArrive: () => void = null) {
     if (!path) {
       log(`null path, cannot tween path`, LOG_LEVEL.ERROR)
       return
@@ -1360,26 +1340,27 @@ export default class Game extends Phaser.State {
     this.tween = this.add.tween(this.player);
     if (onArrive) this.tween.onComplete.addOnce(() => onArrive());
 
-    var prevX = this.player.position.x/this.pathing.tileSize;
-    var prevY = this.player.position.y/this.pathing.tileSize;
-
-    for ( var i = 0; i < path.length ; i++ ) {
-      var x = path[i][0];
-      var y = path[i][1];
-      var dist = this.physics.arcade.distanceBetween({x: x, y: y}, {x: prevX, y: prevY});
-
-      if (i == path.length - 1) {
-        this.tween.to( { x: x*this.pathing.tileSize, y: y*this.pathing.tileSize }, dist*this.speed);
-      } else if (x == prevX || y == prevY && i%3) {
-        // pass
-      }  else {
-        this.tween.to( { x: x*this.pathing.tileSize, y: y*this.pathing.tileSize }, dist*this.speed);
-        prevX = x;
-        prevY = y;
-      }
-    }
+    // the first waypoint is the cell the player is already in
+    this.addWaypoints(this.tween, this.player.position, path.slice(1));
 
     this.tween.start();
+  }
+
+
+  /** Add a leg to a tween for each grid cell in a path, at a steady speed */
+  addWaypoints (tween: Phaser.Tween, start: Point, path: number[][]) {
+    let previous = { x: start.x, y: start.y }
+
+    for (const [x, y] of path) {
+      const next = { x: x * this.pathing.tileSize, y: y * this.pathing.tileSize }
+      const dist = this.physics.arcade.distanceBetween(previous, next) / this.pathing.tileSize
+
+      // a tween leg with no duration would break the position
+      if (dist == 0) continue
+
+      tween.to(next, dist * this.speed)
+      previous = next
+    }
   }
 
 

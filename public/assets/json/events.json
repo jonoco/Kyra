@@ -67,7 +67,7 @@
       "actions": [
         { "type": "putSprite", "value": { "sprite": "sorrow_rock_glyph", "x": 50, "y": 50, "layer": "midground" } },
         { "type": "modAttr", "value": { "sprite": "saw_holder_empty", "attr": "alpha", "value": 1 } },
-        { "type": "moveSprite", "value": { "sprite": "sorrow_rock_glyph", "path": [[50,5], [50, 50]] }},
+        { "type": "moveSprite", "value": { "sprite": "sorrow_rock_glyph", "path": [[133, 13], [133, 133]] }},
         { "type": "modAttr", "value": { "sprite": "sorrow_rock_glyph", "attr": "alpha", "value": 0 } }
       ]
     },

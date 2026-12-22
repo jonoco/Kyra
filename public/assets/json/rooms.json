@@ -23,6 +23,7 @@
 			],
 			"entities": [],
 			"grid": "assets/json/room01.json",
+			"priority": "assets/json/room01-priority.json",
 			"path": "assets/screens/home.png",
 			"doors": [
 				{
@@ -233,6 +234,7 @@
 			],
 			"entities": [],
 			"grid": "assets/json/room07.json",
+			"priority": "assets/json/room07-priority.json",
 			"path": "assets/screens/home_ext.png",
 			"doors": [
 				{

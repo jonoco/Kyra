@@ -1,4 +1,9 @@
-import type { PathGrid } from '../pathgrid'
+/** A path grid or a priority map: one value per art pixel, row by row */
+export interface Layer {
+  width: number
+  height: number
+  cells: Uint8Array
+}
 
 export type BrushShape = 'round' | 'square'
 
@@ -27,7 +32,7 @@ export const brushCells = (size: number, shape: BrushShape): Cell[] => {
  *
  * @returns true if any cell changed
  */
-export const paintLine = (grid: PathGrid, from: Cell, to: Cell, brush: Cell[], value: 0 | 1) => {
+export const paintLine = (grid: Layer, from: Cell, to: Cell, brush: Cell[], value: number) => {
   const steps = Math.max(Math.abs(to.x - from.x), Math.abs(to.y - from.y))
   let changed = false
 
@@ -58,7 +63,7 @@ export const paintLine = (grid: PathGrid, from: Cell, to: Cell, brush: Cell[], v
  *
  * @returns true if any cell changed
  */
-export const floodFill = (grid: PathGrid, start: Cell, value: 0 | 1) => {
+export const floodFill = (grid: Layer, start: Cell, value: number) => {
   const { width, height, cells } = grid
   if (start.x < 0 || start.y < 0 || start.x >= width || start.y >= height) return false
 
@@ -87,7 +92,7 @@ export const floodFill = (grid: PathGrid, start: Cell, value: 0 | 1) => {
   return true
 }
 
-/** Undo and redo over whole-grid snapshots, which are small enough to keep */
+/** Undo and redo over whole-layer snapshots, which are small enough to keep */
 export class History {
   private past: Uint8Array[] = []
   private future: Uint8Array[] = []

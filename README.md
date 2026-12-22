@@ -24,9 +24,19 @@ npm run typecheck
 npm run lint
 ```
 
-#### Path editor
+#### Room editor
 
-With the dev server running, open http://localhost:3000/editor.html to paint the walkable areas of each room. Red cells are blocked. Left-drag paints with the selected colour and right-drag paints the opposite; the flood fill tool fills a connected area the same way. Saving writes the room's grid file in `public/assets/json/`; reload the game to try it.
+With the dev server running, open http://localhost:3000/editor.html to edit each room's two layers, switching between them with the Path and Priority buttons (or `1` and `2`). Left-drag paints and right-drag does the opposite; the flood fill tool fills a connected area the same way. Saving writes the current layer's file in `public/assets/json/`; reload the game to try it.
+
+**Path** marks where the player can walk. Red cells are blocked.
+
+**Priority** marks the parts of the room art that can hide the player, such as trees and boulders. Each region has a baseline: the row where the object meets the ground. The player is hidden while their feet are above it, and 199 keeps the region always in front.
+
+- Set the baseline with the number field, or press `L` and click where the object meets the ground.
+- Paint the object with it. To change the baseline of an existing region, set the new number and flood fill the region.
+- Alt-click a region, or use the Regions buttons, to paint with its baseline again.
+
+Saving a room's first priority map also adds its `"priority"` entry to `rooms.json`.
 
 Game assets are in `public/assets/`. In game, `1` toggles music and `~` cycles the debug views.
 

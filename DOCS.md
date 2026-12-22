@@ -25,6 +25,7 @@ Events and quest steps may have a `conditions` list; all must hold when the even
 -	`{ "type": "item", "item": "garnet", "has": true }` - the item is in the inventory or held
 -	`{ "type": "step", "quest": "willow", "step": "active", "complete": false }` - a quest step; `quest` and `type` may be left out in a quest step's own conditions, meaning that quest (the original `{ "step", "complete" }` form)
 Code: `src/conditions.ts`; checked for quests in `src/questSchema.ts`.
+Something that should only happen the first time is an event with an event count condition on its own trigger (`room03 == 1`), rather than a quest step that tracks having been done. Quest steps are for progress that other steps or events depend on.
 
 #### 4. Magic
 ##### Magic are special player events which may trigger scenes in certain rooms.

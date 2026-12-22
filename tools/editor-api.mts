@@ -6,6 +6,8 @@ import { actionProblem, RawAction } from '../src/actionSchema'
 import { stepProblems, RawStep } from '../src/questSchema'
 import { conditionsProblem } from '../src/conditions'
 import itemNames from '../src/items'
+import { atlasProblems, parseAtlas, pngSize, serializeAtlas } from '../src/atlas'
+import type { AtlasFrame } from '../src/atlas'
 import { spriteProblems } from '../src/spriteSchema'
 import type { RawSprite } from '../src/spriteSchema'
 import type { RawCondition, StepCondition } from '../src/conditions'
@@ -33,6 +35,8 @@ class Refusal extends Error {
  * POST /__editor/blocks       {changes: [{room, alternate, blocks}]}
  * POST /__editor/sprites      {changes: [{room, alternate, sprites}]}: the sprites placed in a room
  * POST /__editor/spritedefs   {changes: [{name, sprite}]}: replace a sprite's entry in sprites.json (or add it); sprite null removes it
+ * POST /__editor/frames       {atlases: [{path, frames}], sprites: [{name, sprite}]}: replace the frames of atlas files and the
+ *   sprites that use them, together, so that the frames the sprites name are the ones in the files
  * POST /__editor/items        {changes: [{room, alternate, items}]}: the items on a room's floor
  * POST /__editor/events       {changes: [{trigger, events: [{conditions?, actions}]}]}, events null to remove
  * POST /__editor/quests       {changes: [{quest, steps, from?}]}: replace a quest's steps, or add the
@@ -248,6 +252,62 @@ export default function editorApi (): Plugin {
         await writeFile(file, text)
       }
 
+      const saveFrames = async (req: IncomingMessage) => {
+        const { atlases, sprites } = await readJson(req)
+        const publicDir = server.config.publicDir
+        const sheets: { json?: string, png: string }[] = JSON.parse(await readFile(join(json, 'sprites.json'), 'utf8')).sprites
+        const writes: [string, string][] = []
+        const framesOf = new Map<string, string[]>()
+
+        for (const { path, frames } of atlases ?? []) {
+          // only atlases of the game's sprites, and ones that exist
+          if (typeof path !== 'string' || !/^assets\/sprites\/[\w -]+\.json$/.test(path)) throw new Refusal(`unusable atlas path "${path}"`)
+          if (!Array.isArray(frames)) throw new Refusal(`${path}: expected a list of frames`)
+
+          const file = join(publicDir, path)
+          const text = await readFile(file, 'utf8').catch(() => { throw new Refusal(`there is no atlas ${path}`) })
+          const doc = parseAtlas(JSON.parse(text))
+
+          // the size of the sheet, from a sprite that uses the atlas; frames already outside it are left to the one who made them
+          const user = sheets.find(s => s.json === path)
+          const size = user && pngSize(new Uint8Array(await readFile(join(publicDir, user.png)).catch(() => Buffer.alloc(0))))
+          const before = new Map(doc.frames.map(f => [f.filename, JSON.stringify(f)]))
+          const changed = (frames as AtlasFrame[]).filter(f => before.get(f?.filename) !== JSON.stringify(f))
+          const problems = [
+            ...atlasProblems(frames as AtlasFrame[]),
+            ...size ? atlasProblems(changed, size) : []
+          ]
+          if (problems.length) throw new Refusal(`${path}: ${problems[0]}`)
+
+          framesOf.set(path, (frames as AtlasFrame[]).map(f => f.filename))
+          writes.push([file, serializeAtlas({ ...doc, frames })])
+        }
+
+        // the sprites are checked against the frames as they will be
+        let text = await readFile(join(json, 'sprites.json'), 'utf8')
+        for (const { name, sprite } of sprites ?? []) {
+          if (sprite !== null) {
+            const known = sprite.json
+              ? framesOf.get(sprite.json) ?? parseAtlas(JSON.parse(await readFile(join(publicDir, sprite.json), 'utf8'))).frames.map(f => f.filename)
+              : undefined
+            const [problem] = spriteProblems(sprite as RawSprite, known)
+            if (problem) throw new Refusal(problem)
+          }
+          text = setSpriteDef(text, name, sprite)
+        }
+
+        // no sprite may be left naming a frame the atlas no longer has, even one not in this request
+        for (const s of JSON.parse(text).sprites as RawSprite[]) {
+          const known = s.json && framesOf.get(s.json)
+          const [problem] = known ? spriteProblems(s, known) : []
+          if (problem) throw new Refusal(problem)
+        }
+
+        // checked all: now write
+        for (const [file, contents] of writes) await writeFile(file, contents)
+        if (sprites?.length) await writeFile(join(json, 'sprites.json'), text)
+      }
+
       const saveEvents = async (req: IncomingMessage) => {
         const { changes } = await readJson(req)
         const file = join(json, 'events.json')
@@ -377,6 +437,7 @@ export default function editorApi (): Plugin {
       route('/__editor/blocks', saveBlocks)
       route('/__editor/sprites', saveSprites)
       route('/__editor/items', saveItems)
+      route('/__editor/frames', saveFrames)
       route('/__editor/spritedefs', saveSpriteDefs)
       route('/__editor/events', saveEvents)
       route('/__editor/quests', saveQuests)

@@ -7,6 +7,7 @@ import { layersChanged } from './controls'
 import { message } from './dom'
 import { dirtyEvents, eventsFor, markEventsSaved } from './events'
 import { spriteChanges, spritesSaved } from './animations'
+import { atlasesSaved, sheetChanges } from './frames'
 import { questChanges, questsSaved } from './quests'
 import type { Layer } from './paint'
 import type { Room } from './rooms'
@@ -124,16 +125,23 @@ const saveEventsOnly = async () => {
   message(written.length ? `Saved ${written.join(' and ')}.` : 'Nothing to save.')
 }
 
-/** Write the sprites whose animations changed */
+/** Write the sprites whose animations changed, and the sheets whose frames did, together */
 const saveSpriteDefs = async () => {
-  const changes = spriteChanges()
-  if (changes.length) {
-    await post('__editor/spritedefs', { changes })
-    spritesSaved(changes)
+  const { atlases, sprites } = sheetChanges()
+  if (atlases.length || sprites.length) {
+    // renaming a frame changes the animations that name it, wherever they are
+    if (state.mode === 'frames' && sprites.length &&
+      !confirm(`Saving also changes the sprites ${sprites.map(c => c.name).join(', ')} in sprites.json, which name frames of these sheets. Save?`)) return
+
+    if (atlases.length) await post('__editor/frames', { atlases, sprites })
+    else await post('__editor/spritedefs', { changes: sprites })
+    atlasesSaved(atlases)
+    spritesSaved(sprites)
   }
 
   layersChanged()
-  message(changes.length ? `Saved ${changes.map(c => c.name).join(', ')} to sprites.json.` : 'Nothing to save.')
+  const written = [...atlases.map(a => a.path), ...sprites.length ? ['sprites.json'] : []]
+  message(written.length ? `Saved ${written.join(' and ')}.` : 'Nothing to save.')
 }
 
 /** Sprites and items are saved together */
@@ -156,7 +164,7 @@ const saveLists = async (which: Kind) => {
 export const save = async (path?: string) => {
   if (kind()) return saveLists(kind())
   if (state.mode === 'sprites') return savePlaced()
-  if (state.mode === 'animations') return saveSpriteDefs()
+  if (state.mode === 'animations' || state.mode === 'frames') return saveSpriteDefs()
   if (state.mode === 'quests') return saveQuests()
   if (state.mode === 'events') return saveEventsOnly()
 

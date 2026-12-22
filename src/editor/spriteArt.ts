@@ -2,6 +2,8 @@
  * Showing sprites and items in the editor as the game does: their art, and
  * the frame they start on or the animation they play.
  */
+import { parseAtlas } from '../atlas'
+import type { AtlasDoc } from '../atlas'
 import { state } from './state'
 import type { SpriteDef } from './state'
 
@@ -27,7 +29,9 @@ export interface Art {
   order: string[]
 }
 
-const cache = new Map<string, Art | 'loading' | 'failed'>()
+const images = new Map<string, HTMLImageElement | 'loading' | 'failed'>()
+const atlasesLoading = new Set<string>()
+const atlasesFailed = new Set<string>()
 /** called when art arrives, to draw again */
 export let onArt: () => void = () => {}
 export const setOnArt = (callback: () => void) => { onArt = callback }
@@ -39,15 +43,11 @@ const loadImage = (src: string) => new Promise<HTMLImageElement>((resolve, rejec
   image.src = src
 })
 
-const readAtlas = (data: any): { frames: Record<string, Frame>, order: string[] } => {
+/** The frames of an atlas as they are now, which editing the atlas changes */
+export const framesOf = (doc: AtlasDoc): { frames: Record<string, Frame>, order: string[] } => {
   const frames: Record<string, Frame> = {}
   const order: string[] = []
-  // an atlas is a list of frames, or an object of them
-  const list: any[] = Array.isArray(data.frames)
-    ? data.frames
-    : Object.entries(data.frames).map(([filename, frame]: [string, any]) => ({ filename, ...frame }))
-
-  for (const f of list) {
+  for (const f of doc.frames) {
     const source = f.spriteSourceSize ?? { x: 0, y: 0, w: f.frame.w, h: f.frame.h }
     const size = f.sourceSize ?? { w: f.frame.w, h: f.frame.h }
     frames[f.filename] = { x: f.frame.x, y: f.frame.y, w: f.frame.w, h: f.frame.h, ox: source.x, oy: source.y, sw: size.w, sh: size.h }
@@ -56,26 +56,43 @@ const readAtlas = (data: any): { frames: Record<string, Frame>, order: string[] 
   return { frames, order }
 }
 
-const load = async (def: SpriteDef): Promise<Art> => {
-  const image = await loadImage(def.png)
-  if (!def.json) {
-    return { image, frames: { '': { x: 0, y: 0, w: image.width, h: image.height, ox: 0, oy: 0, sw: image.width, sh: image.height } }, order: [''] }
-  }
-  const response = await fetch(def.json, { cache: 'no-store' })
-  return { image, ...readAtlas(await response.json()) }
+/** The editable copy of an atlas file, once read. Sprites that share the file share the copy */
+const atlasOf = (path: string): AtlasDoc | undefined => {
+  if (state.atlases[path]) return state.atlases[path]
+  if (atlasesLoading.has(path) || atlasesFailed.has(path)) return undefined
+
+  atlasesLoading.add(path)
+  fetch(path, { cache: 'no-store' }).then(response => response.json()).then(data => {
+    const doc = parseAtlas(data)
+    state.atlases[path] ??= doc
+    state.savedAtlases[path] ??= JSON.stringify(state.atlases[path])
+    atlasesLoading.delete(path)
+    onArt()
+  }, () => { atlasesLoading.delete(path); atlasesFailed.add(path); onArt() })
+}
+
+const imageOf = (src: string) => {
+  const found = images.get(src)
+  if (found === 'loading' || found === 'failed') return undefined
+  if (found) return found
+
+  images.set(src, 'loading')
+  loadImage(src).then(image => { images.set(src, image); onArt() }, () => { images.set(src, 'failed'); onArt() })
 }
 
 /** A sprite's art, or nothing yet if it is still loading (it draws again when it arrives) */
 export const artOf = (def: SpriteDef): Art | undefined => {
-  const found = cache.get(def.name)
-  if (found === 'loading' || found === 'failed') return undefined
-  if (found) return found
+  const image = imageOf(def.png)
+  const doc = def.json ? atlasOf(def.json) : undefined
+  if (!image || (def.json && !doc)) return undefined
 
-  cache.set(def.name, 'loading')
-  load(def).then(art => { cache.set(def.name, art); onArt() }, () => { cache.set(def.name, 'failed'); onArt() })
+  if (!doc) {
+    return { image, frames: { '': { x: 0, y: 0, w: image.width, h: image.height, ox: 0, oy: 0, sw: image.width, sh: image.height } }, order: [''] }
+  }
+  return { image, ...framesOf(doc) }
 }
 
-export const artFailed = (name: string) => cache.get(name) === 'failed'
+export const artFailed = (def: SpriteDef) => images.get(def.png) === 'failed' || Boolean(def.json && atlasesFailed.has(def.json))
 
 
 // Items come from one sheet of 32 pixel frames, shown at half size

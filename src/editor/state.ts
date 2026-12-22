@@ -2,6 +2,7 @@
  * What the editor is working on and how, shared by its modules
  */
 import { createGrid, encodeGrid } from '../pathgrid'
+import type { AtlasDoc } from '../atlas'
 import type { RawCondition } from '../conditions'
 import type { RawStep } from '../questSchema'
 import { createPriorityMap, encodePriorityMap } from '../prioritymap'
@@ -29,7 +30,7 @@ export type LayerName = 'path' | 'priority'
 export type Kind = 'doors' | 'blocks' | 'sprites' | 'items'
 
 /** What is being edited: one of the painted layers, or a kind of rectangle */
-export type Mode = LayerName | 'doors' | 'blocks' | 'sprites' | 'animations' | 'quests' | 'events'
+export type Mode = LayerName | 'doors' | 'blocks' | 'sprites' | 'animations' | 'frames' | 'quests' | 'events'
 
 export type Tool = 'brush' | 'fill' | 'baseline'
 
@@ -67,6 +68,11 @@ export const state = {
   variant: 0,
   /** each trigger's events as they are in events.json */
   savedEvents: {} as Record<string, string>,
+  /** every atlas read, as an editable copy, and as each is in its file */
+  atlases: {} as Record<string, AtlasDoc>,
+  savedAtlases: {} as Record<string, string>,
+  /** in frames mode, the frame being edited (`selected` is its sprite) */
+  frame: null as string,
   /** in animations mode, the animation being edited (`selected` is its sprite) and how far the sheet is zoomed */
   animation: null as string,
   sheetZoom: 3,
@@ -103,7 +109,7 @@ export const isLayerMode = () => state.mode === 'path' || state.mode === 'priori
 
 /** Which history undo goes through: quests and events are edited along with blocks */
 export const historyKind = (): Kind =>
-  kind() ?? (state.mode === 'quests' || state.mode === 'events' || state.mode === 'animations' ? 'blocks' : state.mode === 'sprites' ? 'sprites' : null)
+  kind() ?? (state.mode === 'quests' || state.mode === 'events' || state.mode === 'animations' || state.mode === 'frames' ? 'blocks' : state.mode === 'sprites' ? 'sprites' : null)
 
 /** The layer on show; doors are placed over the path grid */
 export const layerName = (): LayerName => state.mode === 'priority' ? 'priority' : 'path'

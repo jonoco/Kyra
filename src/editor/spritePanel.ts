@@ -31,7 +31,7 @@ const listButton = (text: string, key: string, title = '') => {
 setOnArt(() => {
   if (state.mode === 'sprites' && state.room) drawCursor()
   // the frames of a sheet are known once it has loaded
-  else if (state.mode === 'animations') layersChanged()
+  else if (state.mode === 'animations' || state.mode === 'frames') layersChanged()
 })
 
 // the animation loop: sprites that move are drawn again as time passes

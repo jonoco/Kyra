@@ -17,6 +17,9 @@ import { listRooms, openRoom, roomSelect, switchRoom } from './roomList'
 import { HEIGHT, historyKind, isBlocked, isLayerMode, kind, layersDirty, Mode, state, WIDTH } from './state'
 import { redoList, undoList } from './store'
 import { cellAt, cursor, fitZoom, main, view, zoomStep } from './view'
+import { deleteFrame } from './framePanel'
+import { endNudge as endFrameNudge, nudgeFrame } from './frames'
+import { isDraggingFrame } from './sheetView'
 import { endDrag, endNudge, isDraggingPlaced, moveDrag, nudge, removeSelected, startDrag } from './sprites'
 import './resizer'
 
@@ -29,11 +32,13 @@ let spaceHeld = false
 // doors and blocks have histories of their own, and quests share the blocks'
 const undo = () => {
   endNudge()
+  endFrameNudge()
   if (!historyKind()) undoPaint()
   else if (undoList(historyKind())) layersChanged()
 }
 const redo = () => {
   endNudge()
+  endFrameNudge()
   if (!historyKind()) redoPaint()
   else if (redoList(historyKind())) layersChanged()
 }
@@ -114,7 +119,7 @@ document.addEventListener('keydown', event => {
   // the shortcuts are not for typing in a dialog
   if (document.querySelector('dialog[open]')) return
   // switching layers or undoing part way through a stroke would mix them up
-  if (isPainting() || isDraggingRegion() || isDraggingPlaced()) return
+  if (isPainting() || isDraggingRegion() || isDraggingPlaced() || isDraggingFrame()) return
   // text fields keep their own undo and letters, but can still be saved
   const typing = event.target instanceof HTMLTextAreaElement ||
     (event.target instanceof HTMLInputElement && ['number', 'text'].includes(event.target.type))
@@ -143,6 +148,14 @@ document.addEventListener('keydown', event => {
     else if (key === '6') setMode('events')
     else if (key === '7') setMode('sprites')
     else if (key === '8') setMode('animations')
+    else if (key === '9') setMode('frames')
+    else if (key.startsWith('arrow') && state.mode === 'frames' && !(event.target instanceof HTMLSelectElement)) {
+      const step = event.shiftKey ? 10 : 1
+      const by = { arrowleft: [-step, 0], arrowright: [step, 0], arrowup: [0, -step], arrowdown: [0, step] }[key]
+      if (!by || !nudgeFrame(by[0], by[1], event.altKey)) return
+      layersChanged()
+    }
+    else if ((key === 'delete' || key === 'backspace') && state.mode === 'frames') deleteFrame()
     else if (key.startsWith('arrow') && state.mode === 'sprites' && !(event.target instanceof HTMLSelectElement)) {
       const step = event.shiftKey ? 10 : 1
       const by = { arrowleft: [-step, 0], arrowright: [step, 0], arrowup: [0, -step], arrowdown: [0, step] }[key]

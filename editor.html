@@ -19,7 +19,7 @@
 
             <section>
                 <h2>Edit</h2>
-                <select id="mode" aria-label="Edit mode" title="What to edit. Path: where the player can walk. Priority: what can hide the player. Doors: the ways between rooms. Blocks: the areas that raise events. Quests: steps and what they do. Events: everything set off by a trigger. Sprites: the sprites and items in the room. Animations: the frames, speed and looping of a sprite's animations. Keys 1 to 8 switch">
+                <select id="mode" aria-label="Edit mode" title="What to edit. Path: where the player can walk. Priority: what can hide the player. Doors: the ways between rooms. Blocks: the areas that raise events. Quests: steps and what they do. Events: everything set off by a trigger. Sprites: the sprites and items in the room. Animations: the frames, speed and looping of a sprite's animations. Frames: where each frame of a sprite is on its sheet. Keys 1 to 9 switch">
                     <option value="path">Path (1)</option>
                     <option value="priority">Priority (2)</option>
                     <option value="doors">Doors (3)</option>
@@ -28,6 +28,7 @@
                     <option value="events">Events (6)</option>
                     <option value="sprites">Sprites &amp; items (7)</option>
                     <option value="animations">Animations (8)</option>
+                    <option value="frames">Frames (9)</option>
                 </select>
             </section>
 
@@ -163,7 +164,36 @@
                     <button id="animAdd">Add</button>
                 </div>
                 <button id="animDelete" title="Delete the animation">Delete animation</button>
-                <label class="field">Sheet zoom <select id="sheetZoom">
+            </section>
+
+            <section class="frames">
+                <h2>Sheet of</h2>
+                <select id="frameSprite" aria-label="Sprite"></select>
+                <small id="frameShared" class="warning"></small>
+                <h2>Frames <small id="frameCount"></small></h2>
+                <div id="frameList" class="list scroll"></div>
+                <small>Drag on the sheet to draw a frame. Drag a frame to move it, or its corners to resize.</small>
+                <div id="frameDetails" class="group">
+                    <h2>Selected frame</h2>
+                    <label class="field">Name <input id="frameName" type="text" maxlength="40" spellcheck="false"></label>
+                    <div class="field">Corner
+                        <input id="frameX" type="number" aria-label="Corner x" title="x">
+                        <input id="frameY" type="number" aria-label="Corner y" title="y">
+                    </div>
+                    <div class="field">Size
+                        <input id="frameW" type="number" aria-label="Size width" title="width">
+                        <input id="frameH" type="number" aria-label="Size height" title="height">
+                    </div>
+                    <small id="frameUses"></small>
+                    <small id="frameTrim"></small>
+                    <button id="frameDelete" title="Delete the frame (Delete). Refused if an animation uses it">Delete frame</button>
+                </div>
+                <small>Arrow keys move the frame a pixel (Shift for 10); Alt with the arrows changes its size.</small>
+            </section>
+
+            <section class="sheets">
+                <h2>Sheet view</h2>
+                <label class="field">Zoom <select id="sheetZoom">
                     <option value="1">1×</option><option value="2">2×</option><option value="3" selected>3×</option>
                     <option value="4">4×</option><option value="6">6×</option><option value="8">8×</option>
                 </select></label>

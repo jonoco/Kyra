@@ -9,7 +9,7 @@ import { dirtyEvents, eventFor, markEventsSaved } from './events'
 import { questChanges, questsSaved } from './quests'
 import type { Layer } from './paint'
 import type { Room } from './rooms'
-import { createDocument, encode, filePath, HEIGHT, kind, Kind, layerName, LayerName, state, WIDTH } from './state'
+import { createDocument, encode, filePath, HEIGHT, isLayerMode, kind, Kind, layerName, LayerName, state, WIDTH } from './state'
 import { dirtyKeys } from './store'
 import { art } from './view'
 
@@ -113,6 +113,13 @@ const saveQuests = async () => {
   message(changes.length ? `Saved ${changes.map(c => c.quest).join(', ')} to quests.json.` : 'Nothing to save.')
 }
 
+const saveEventsOnly = async () => {
+  const written = await saveEvents()
+
+  layersChanged()
+  message(written.length ? `Saved ${written.join(' and ')}.` : 'Nothing to save.')
+}
+
 const saveLists = async (which: Kind) => {
   // events first: they are the likelier to be refused, and then nothing is written
   const written = which === 'blocks' ? await saveEvents() : []
@@ -125,6 +132,7 @@ const saveLists = async (which: Kind) => {
 export const save = async (path?: string) => {
   if (kind()) return saveLists(kind())
   if (state.mode === 'quests') return saveQuests()
+  if (state.mode === 'events') return saveEventsOnly()
 
   // the mode may change while the request is in flight
   const which = layerName()
@@ -162,7 +170,7 @@ export const save = async (path?: string) => {
 }
 
 export const saveAs = async () => {
-  if (kind() || state.mode === 'quests') return
+  if (!isLayerMode()) return
 
   const which = layerName()
   const previous = filePath()

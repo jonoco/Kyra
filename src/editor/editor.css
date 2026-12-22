@@ -189,3 +189,10 @@ textarea.raw { font: 12px ui-monospace, monospace; }
 .condition select:last-of-type { flex: none; width: auto; }
 #stepList { flex-direction: column; }
 #stepList button { text-align: left; }
+
+/* every event, and what an event is linked to */
+.list.scroll { flex-direction: column; flex-wrap: nowrap; max-height: 40vh; overflow-y: auto; }
+.list.scroll button { text-align: left; flex: none; }
+#inspector .links { flex-direction: row; flex-wrap: wrap; }
+#inspector .links h2 { width: 100%; }
+#inspector .links small { width: 100%; }

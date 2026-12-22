@@ -16,7 +16,7 @@ export type LayerName = 'path' | 'priority'
 export type Kind = 'doors' | 'blocks'
 
 /** What is being edited: one of the painted layers, or a kind of rectangle */
-export type Mode = LayerName | Kind | 'quests'
+export type Mode = LayerName | Kind | 'quests' | 'events'
 
 export type Tool = 'brush' | 'fill' | 'baseline'
 
@@ -60,7 +60,7 @@ export const state = {
   quests: [] as { name: string, steps: RawStep[] }[],
   /** each quest's steps as they are in quests.json */
   savedQuests: {} as Record<string, string>,
-  /** the quest being edited is `selected`; this is the index of its step being edited */
+  /** in quests mode the quest being edited is `selected`; in events mode it is the event's trigger; this is the index of its step being edited */
   step: null as number,
   mode: 'path' as Mode,
   tool: 'brush' as Tool,
@@ -79,8 +79,8 @@ export const kind = (): Kind => state.mode === 'doors' || state.mode === 'blocks
 /** Painting a layer, rather than editing doors, blocks or quests */
 export const isLayerMode = () => state.mode === 'path' || state.mode === 'priority'
 
-/** Which history undo goes through: quests are edited along with blocks and events */
-export const historyKind = (): Kind => kind() ?? (state.mode === 'quests' ? 'blocks' : null)
+/** Which history undo goes through: quests and events are edited along with blocks */
+export const historyKind = (): Kind => kind() ?? (state.mode === 'quests' || state.mode === 'events' ? 'blocks' : null)
 
 /** The layer on show; doors are placed over the path grid */
 export const layerName = (): LayerName => state.mode === 'priority' ? 'priority' : 'path'

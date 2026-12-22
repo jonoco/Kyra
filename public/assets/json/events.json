@@ -93,7 +93,8 @@
     {
       "trigger": "pickup-garnet",
       "actions": [
-        { "type": "say", "value": { "text": "That's heavier than I expected." }}
+        { "type": "say", "value": { "text": "That's heavier than I expected." }},
+        { "type": "say", "value": { "text": "Like Rocky Balboa." }}
       ]
     }
   ]

@@ -6,8 +6,9 @@ import { listBlocks } from './blockPanel'
 import { blockWarnings } from './blocks'
 import { listDoors } from './doorPanel'
 import { doorWarnings, MARGIN } from './doors'
-import { dirtyEvents } from './events'
+import { allEventWarnings, dirtyEvents } from './events'
 import { dirtyQuests, questWarnings, selectQuest } from './quests'
+import { listEvents } from './eventBrowser'
 import { listQuests } from './questPanel'
 import { element } from './dom'
 import { brushCells, BrushShape } from './paint'
@@ -39,30 +40,31 @@ const describeFiles = () => {
   const editing = kind()
   const layers: LayerName[] = ['path', 'priority']
   const kinds: Kind[] = ['doors', 'blocks']
+  const unsaved = (names: string[]) => names.length ? ` (unsaved: ${names.join(', ')})` : ''
 
   let text: string
   if (editing) {
-    const keys = dirtyKeys(editing)
-    text = `${editing === 'doors' ? 'Doors' : 'Blocks'} in rooms.json${keys.length ? ` (unsaved: ${keys.join(', ')})` : ''}`
+    text = `${editing === 'doors' ? 'Doors' : 'Blocks'} in rooms.json${unsaved(dirtyKeys(editing))}`
+  } else if (state.mode === 'quests') {
+    text = `Quests in quests.json${unsaved(dirtyQuests())}`
+  } else if (state.mode === 'events') {
+    text = `Events in events.json${unsaved(dirtyEvents())}`
   } else {
     text = `${filePath()}${isDirty(layer) ? ' (unsaved)' : ''}`
   }
 
-  if (editing === 'blocks' && dirtyEvents().length) text += `, events.json (unsaved: ${dirtyEvents().join(', ')})`
-  if (state.mode === 'quests') {
-    const dirty = dirtyQuests()
-    text = `Quests in quests.json${dirty.length ? ` (unsaved: ${dirty.join(', ')})` : ''}`
-  } else if (dirtyQuests().length) text += `, quests also unsaved (${dirtyQuests().join(', ')})`
+  // events are saved along with the blocks that raise them
+  if (editing === 'blocks' && dirtyEvents().length) text += `, events.json${unsaved(dirtyEvents())}`
+  if (state.mode !== 'quests' && dirtyQuests().length) text += `, quests also unsaved (${dirtyQuests().join(', ')})`
+  if (state.mode !== 'events' && editing !== 'blocks' && dirtyEvents().length) text += ', events also unsaved'
 
   // a layer is not on show while editing something else
-  const elsewhere = Boolean(editing) || state.mode === 'quests'
   for (const name of layers) {
-    if ((elsewhere || name !== layer) && isDirty(name)) text += `, ${name} layer also unsaved`
+    if ((!isLayerMode() || name !== layer) && isDirty(name)) text += `, ${name} layer also unsaved`
   }
   for (const name of kinds) {
     if (name !== editing && dirtyKeys(name).length) text += `, ${name} also unsaved`
   }
-  if (editing !== 'blocks' && dirtyEvents().length) text += ', events also unsaved'
   return text
 }
 
@@ -75,12 +77,13 @@ export const layersChanged = () => {
   drawOverlay()
   drawCursor()
 
-  element('warnings').textContent = (state.mode === 'blocks' ? blockWarnings() : state.mode === 'quests' ? questWarnings() : doorWarnings()).join(' ')
+  element('warnings').textContent = ({ blocks: blockWarnings, quests: questWarnings, events: allEventWarnings }[state.mode] ?? doorWarnings)().join(' ')
 
   listRegions()
   listDoors()
   listBlocks()
   listQuests()
+  listEvents()
 
   document.title = `${layersDirty() || regionsDirty() ? '• ' : ''}Kyra room editor`
   element('file').textContent = describeFiles()
@@ -126,7 +129,7 @@ export const setBaseline = (next: number) => {
 
 export const setMode = (next: Mode) => {
   // the right hand panel takes room from the view
-  const hasPanel = (mode: Mode) => mode === 'blocks' || mode === 'quests'
+  const hasPanel = (mode: Mode) => mode === 'blocks' || mode === 'quests' || mode === 'events'
   const resized = hasPanel(state.mode) !== hasPanel(next)
   state.mode = next
   state.picking = null
@@ -138,6 +141,7 @@ export const setMode = (next: Mode) => {
   show('.priority', next === 'priority')
   show('.painting', isLayerMode())
   show('.quests', next === 'quests')
+  show('.events', next === 'events')
   show('#inspector', hasPanel(next))
   show('.doors', isDoors)
   show('.blocks', next === 'blocks')
@@ -146,6 +150,7 @@ export const setMode = (next: Mode) => {
   state.step = null
   state.drawing = null
   if (next === 'quests') selectQuest(state.quests[0]?.name)
+  if (next === 'events') state.selected = state.events[0]?.trigger ?? null
   // doors have points outside the room
   setMargin(isDoors ? MARGIN : 0)
   if (resized) fitZoom()

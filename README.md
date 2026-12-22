@@ -42,6 +42,8 @@ With the dev server running, open http://localhost:3000/editor.html to edit each
 
 **Blocks** (the Edit mode dropdown, or `4`) are invisible areas that raise events. Press "Add block", drag out the area and name it. The name is the connection: clicking the block raises `name`, and dropping an item on it raises `name-item`, which events in `events.json` and quest steps in `quests.json` listen for. The right hand panel edits the selected block's events in `events.json`: add, reorder and remove actions for a click or for a dropped item. `say`, `wait`, `addItem`, `removeItem`, `killBlock` and `move` have their own fields, and other actions are edited as JSON. With no block selected, the panel edits the events for picking up an item from the floor of a room, named `pickup-item` (so a block cannot be named `pickup`); quest steps can use the same trigger. Quest steps are listed there, and edited in Quests mode.
 
+**Events** (the Edit mode dropdown, or `6`) lists every event in `events.json`, wherever it is raised, and edits its actions. Events can be added for any trigger, such as a sprite's name or a room's. An event shows the blocks that raise it and the quest steps that also run on its trigger, as links to those blocks and steps. Blocks and quest steps are edited in their own modes, though a block's events are edited here or with the block.
+
 Saving a room's first priority map also adds its `"priority"` entry to `rooms.json`.
 
 Game assets are in `public/assets/`. In game, `1` toggles music and `~` cycles the debug views.

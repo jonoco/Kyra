@@ -127,6 +127,7 @@ document.addEventListener('keydown', event => {
     else if (key === '3') setMode('doors')
     else if (key === '4') setMode('blocks')
     else if (key === '5') setMode('quests')
+    else if (key === '6') setMode('events')
     else if ((key === 'delete' || key === 'backspace') && state.mode === 'doors') deleteSelectedDoor()
     else if ((key === 'delete' || key === 'backspace') && state.mode === 'blocks') deleteSelectedBlock()
     else if (key === 'l' && state.mode === 'priority') setTool('baseline')

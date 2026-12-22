@@ -10,6 +10,26 @@ This project also uses the original Roland MT-32 soundtrack, rather than the com
 
 [Hosted here on github page](http://jonoco.github.io/Kyra/)
 
+### Development
+
+Requires Node 22.12 or newer (the version in `.nvmrc` is recommended).
+
+```sh
+npm install
+npm run dev        # dev server at http://localhost:3000
+npm run debug      # dev server with debug logging
+npm run build      # type-check and build into dist/
+npm run preview    # serve the built site
+npm run typecheck
+npm run lint
+```
+
+Game assets are in `public/assets/`. In game, `1` toggles music and `~` cycles the debug views.
+
+### Deployment
+
+Pushing to `master` builds the game and publishes it to GitHub Pages (see `.github/workflows/deploy.yml`). The repository's Pages source must be set to "GitHub Actions" under Settings → Pages.
+
 ### Version changes
 
 #### v0.2.0

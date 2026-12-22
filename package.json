@@ -13,14 +13,12 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "typecheck": "tsc",
-    "deploy": "npm run build && gh-pages -d dist",
     "lint": "eslint ."
   },
   "license": "MIT",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
-    "gh-pages": "1.2.0",
     "globals": "^17.15.1",
     "phaser-ce": "^2.23.0",
     "typescript": "~6.0.3",

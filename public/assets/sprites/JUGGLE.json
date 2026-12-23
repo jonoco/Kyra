@@ -1,0 +1,378 @@
+{
+  "frames": [
+    {
+      "filename": "JUGGLE 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 1",
+      "frame": {
+        "x": 56,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 2",
+      "frame": {
+        "x": 112,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 3",
+      "frame": {
+        "x": 168,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 4",
+      "frame": {
+        "x": 224,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 5",
+      "frame": {
+        "x": 0,
+        "y": 63,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 6",
+      "frame": {
+        "x": 56,
+        "y": 63,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 7",
+      "frame": {
+        "x": 112,
+        "y": 63,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 8",
+      "frame": {
+        "x": 168,
+        "y": 63,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 9",
+      "frame": {
+        "x": 224,
+        "y": 63,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 10",
+      "frame": {
+        "x": 0,
+        "y": 126,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 11",
+      "frame": {
+        "x": 56,
+        "y": 126,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 12",
+      "frame": {
+        "x": 112,
+        "y": 126,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 13",
+      "frame": {
+        "x": 168,
+        "y": 126,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 14",
+      "frame": {
+        "x": 224,
+        "y": 126,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JUGGLE 15",
+      "frame": {
+        "x": 0,
+        "y": 189,
+        "w": 56,
+        "h": 63
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 63
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "JUGGLE.png",
+    "format": "I8",
+    "size": {
+      "w": 280,
+      "h": 252
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "JUGGLE",
+        "from": 0,
+        "to": 15,
+        "direction": "forward"
+      }
+    ],
+    "columns": 5,
+    "loops": true,
+    "palette": "DRAGON room"
+  }
+}

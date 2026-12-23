@@ -1,0 +1,686 @@
+{
+  "frames": [
+    {
+      "filename": "CHALICE1 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 1",
+      "frame": {
+        "x": 40,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 2",
+      "frame": {
+        "x": 80,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 3",
+      "frame": {
+        "x": 120,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 4",
+      "frame": {
+        "x": 160,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 5",
+      "frame": {
+        "x": 200,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 6",
+      "frame": {
+        "x": 240,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 7",
+      "frame": {
+        "x": 280,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 8",
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 9",
+      "frame": {
+        "x": 0,
+        "y": 96,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 10",
+      "frame": {
+        "x": 40,
+        "y": 96,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 11",
+      "frame": {
+        "x": 80,
+        "y": 96,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 12",
+      "frame": {
+        "x": 120,
+        "y": 96,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 13",
+      "frame": {
+        "x": 160,
+        "y": 96,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 14",
+      "frame": {
+        "x": 200,
+        "y": 96,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 15",
+      "frame": {
+        "x": 240,
+        "y": 96,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 16",
+      "frame": {
+        "x": 280,
+        "y": 96,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 17",
+      "frame": {
+        "x": 320,
+        "y": 96,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 18",
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 19",
+      "frame": {
+        "x": 40,
+        "y": 192,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 20",
+      "frame": {
+        "x": 80,
+        "y": 192,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 21",
+      "frame": {
+        "x": 120,
+        "y": 192,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 22",
+      "frame": {
+        "x": 160,
+        "y": 192,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 23",
+      "frame": {
+        "x": 200,
+        "y": 192,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 24",
+      "frame": {
+        "x": 240,
+        "y": 192,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 25",
+      "frame": {
+        "x": 280,
+        "y": 192,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 26",
+      "frame": {
+        "x": 320,
+        "y": 192,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 27",
+      "frame": {
+        "x": 0,
+        "y": 288,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 28",
+      "frame": {
+        "x": 40,
+        "y": 288,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "CHALICE1 29",
+      "frame": {
+        "x": 80,
+        "y": 288,
+        "w": 40,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 96
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "CHALICE1.png",
+    "format": "I8",
+    "size": {
+      "w": 360,
+      "h": 384
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "CHALICE1",
+        "from": 0,
+        "to": 29,
+        "direction": "forward"
+      }
+    ],
+    "columns": 9,
+    "loops": true,
+    "palette": "FORESTA room"
+  }
+}

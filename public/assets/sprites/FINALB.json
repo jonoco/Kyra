@@ -1,0 +1,202 @@
+{
+  "frames": [
+    {
+      "filename": "FINALB 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 99
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALB 1",
+      "frame": {
+        "x": 88,
+        "y": 0,
+        "w": 88,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 99
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALB 2",
+      "frame": {
+        "x": 176,
+        "y": 0,
+        "w": 88,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 99
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALB 3",
+      "frame": {
+        "x": 0,
+        "y": 99,
+        "w": 88,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 99
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALB 4",
+      "frame": {
+        "x": 88,
+        "y": 99,
+        "w": 88,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 99
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALB 5",
+      "frame": {
+        "x": 176,
+        "y": 99,
+        "w": 88,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 99
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALB 6",
+      "frame": {
+        "x": 0,
+        "y": 198,
+        "w": 88,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 99
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALB 7",
+      "frame": {
+        "x": 88,
+        "y": 198,
+        "w": 88,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 99
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "FINALB.png",
+    "format": "I8",
+    "size": {
+      "w": 264,
+      "h": 297
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "FINALB",
+        "from": 0,
+        "to": 7,
+        "direction": "forward"
+      }
+    ],
+    "columns": 3,
+    "loops": true,
+    "palette": "PALETTE.COL"
+  }
+}

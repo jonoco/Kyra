@@ -1,0 +1,752 @@
+{
+  "frames": [
+    {
+      "filename": "ALTER 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 1",
+      "frame": {
+        "x": 40,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 2",
+      "frame": {
+        "x": 80,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 3",
+      "frame": {
+        "x": 120,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 4",
+      "frame": {
+        "x": 160,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 5",
+      "frame": {
+        "x": 0,
+        "y": 30,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 6",
+      "frame": {
+        "x": 40,
+        "y": 30,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 7",
+      "frame": {
+        "x": 80,
+        "y": 30,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 8",
+      "frame": {
+        "x": 120,
+        "y": 30,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 9",
+      "frame": {
+        "x": 160,
+        "y": 30,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 10",
+      "frame": {
+        "x": 0,
+        "y": 60,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 11",
+      "frame": {
+        "x": 40,
+        "y": 60,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 12",
+      "frame": {
+        "x": 80,
+        "y": 60,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 13",
+      "frame": {
+        "x": 120,
+        "y": 60,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 14",
+      "frame": {
+        "x": 160,
+        "y": 60,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 15",
+      "frame": {
+        "x": 0,
+        "y": 90,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 16",
+      "frame": {
+        "x": 40,
+        "y": 90,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 17",
+      "frame": {
+        "x": 80,
+        "y": 90,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 18",
+      "frame": {
+        "x": 120,
+        "y": 90,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 19",
+      "frame": {
+        "x": 160,
+        "y": 90,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 20",
+      "frame": {
+        "x": 0,
+        "y": 120,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 21",
+      "frame": {
+        "x": 40,
+        "y": 120,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 22",
+      "frame": {
+        "x": 80,
+        "y": 120,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 23",
+      "frame": {
+        "x": 120,
+        "y": 120,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 24",
+      "frame": {
+        "x": 160,
+        "y": 120,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 25",
+      "frame": {
+        "x": 0,
+        "y": 150,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 26",
+      "frame": {
+        "x": 40,
+        "y": 150,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 27",
+      "frame": {
+        "x": 80,
+        "y": 150,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 28",
+      "frame": {
+        "x": 120,
+        "y": 150,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 29",
+      "frame": {
+        "x": 160,
+        "y": 150,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 30",
+      "frame": {
+        "x": 0,
+        "y": 180,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 31",
+      "frame": {
+        "x": 40,
+        "y": 180,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    },
+    {
+      "filename": "ALTER 32",
+      "frame": {
+        "x": 80,
+        "y": 180,
+        "w": 40,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 30
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "ALTER.png",
+    "format": "I8",
+    "size": {
+      "w": 200,
+      "h": 210
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "ALTER",
+        "from": 0,
+        "to": 32,
+        "direction": "forward"
+      }
+    ],
+    "columns": 5,
+    "loops": true,
+    "palette": "TEMPLE room"
+  }
+}

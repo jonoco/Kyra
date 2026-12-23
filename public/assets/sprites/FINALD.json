@@ -1,0 +1,510 @@
+{
+  "frames": [
+    {
+      "filename": "FINALD 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 1",
+      "frame": {
+        "x": 88,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 2",
+      "frame": {
+        "x": 176,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 3",
+      "frame": {
+        "x": 264,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 4",
+      "frame": {
+        "x": 352,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 5",
+      "frame": {
+        "x": 440,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 6",
+      "frame": {
+        "x": 0,
+        "y": 107,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 7",
+      "frame": {
+        "x": 88,
+        "y": 107,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 8",
+      "frame": {
+        "x": 176,
+        "y": 107,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 9",
+      "frame": {
+        "x": 264,
+        "y": 107,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 10",
+      "frame": {
+        "x": 352,
+        "y": 107,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 11",
+      "frame": {
+        "x": 440,
+        "y": 107,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 12",
+      "frame": {
+        "x": 0,
+        "y": 214,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 13",
+      "frame": {
+        "x": 88,
+        "y": 214,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 14",
+      "frame": {
+        "x": 176,
+        "y": 214,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 15",
+      "frame": {
+        "x": 264,
+        "y": 214,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 16",
+      "frame": {
+        "x": 352,
+        "y": 214,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 17",
+      "frame": {
+        "x": 440,
+        "y": 214,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 18",
+      "frame": {
+        "x": 0,
+        "y": 321,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 19",
+      "frame": {
+        "x": 88,
+        "y": 321,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 20",
+      "frame": {
+        "x": 176,
+        "y": 321,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FINALD 21",
+      "frame": {
+        "x": 264,
+        "y": 321,
+        "w": 88,
+        "h": 107
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 107
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "FINALD.png",
+    "format": "I8",
+    "size": {
+      "w": 528,
+      "h": 428
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "FINALD",
+        "from": 0,
+        "to": 21,
+        "direction": "forward"
+      }
+    ],
+    "columns": 6,
+    "loops": true,
+    "palette": "PALETTE.COL"
+  }
+}

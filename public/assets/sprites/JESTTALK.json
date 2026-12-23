@@ -1,0 +1,180 @@
+{
+  "frames": [
+    {
+      "filename": "JESTTALK 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JESTTALK 1",
+      "frame": {
+        "x": 56,
+        "y": 0,
+        "w": 56,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JESTTALK 2",
+      "frame": {
+        "x": 112,
+        "y": 0,
+        "w": 56,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JESTTALK 3",
+      "frame": {
+        "x": 0,
+        "y": 52,
+        "w": 56,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JESTTALK 4",
+      "frame": {
+        "x": 56,
+        "y": 52,
+        "w": 56,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JESTTALK 5",
+      "frame": {
+        "x": 112,
+        "y": 52,
+        "w": 56,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "JESTTALK 6",
+      "frame": {
+        "x": 0,
+        "y": 104,
+        "w": 56,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 52
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "JESTTALK.png",
+    "format": "I8",
+    "size": {
+      "w": 168,
+      "h": 156
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "JESTTALK",
+        "from": 0,
+        "to": 6,
+        "direction": "forward"
+      }
+    ],
+    "columns": 3,
+    "loops": true,
+    "palette": "DRAGON room"
+  }
+}

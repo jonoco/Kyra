@@ -1,0 +1,488 @@
+{
+  "frames": [
+    {
+      "filename": "DROPUP 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 1",
+      "frame": {
+        "x": 72,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 2",
+      "frame": {
+        "x": 144,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 3",
+      "frame": {
+        "x": 216,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 4",
+      "frame": {
+        "x": 288,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 5",
+      "frame": {
+        "x": 360,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 6",
+      "frame": {
+        "x": 0,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 7",
+      "frame": {
+        "x": 72,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 8",
+      "frame": {
+        "x": 144,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 9",
+      "frame": {
+        "x": 216,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 10",
+      "frame": {
+        "x": 288,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 11",
+      "frame": {
+        "x": 360,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 12",
+      "frame": {
+        "x": 0,
+        "y": 240,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 13",
+      "frame": {
+        "x": 72,
+        "y": 240,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 14",
+      "frame": {
+        "x": 144,
+        "y": 240,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 15",
+      "frame": {
+        "x": 216,
+        "y": 240,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 16",
+      "frame": {
+        "x": 288,
+        "y": 240,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 17",
+      "frame": {
+        "x": 360,
+        "y": 240,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 18",
+      "frame": {
+        "x": 0,
+        "y": 360,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 19",
+      "frame": {
+        "x": 72,
+        "y": 360,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPUP 20",
+      "frame": {
+        "x": 144,
+        "y": 360,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "DROPUP.png",
+    "format": "I8",
+    "size": {
+      "w": 432,
+      "h": 480
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "DROPUP",
+        "from": 0,
+        "to": 20,
+        "direction": "forward"
+      }
+    ],
+    "columns": 6,
+    "loops": true,
+    "palette": "TRUNK room"
+  }
+}

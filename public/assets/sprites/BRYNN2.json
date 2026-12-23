@@ -1,0 +1,1654 @@
+{
+  "frames": [
+    {
+      "filename": "BRYNN2 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 1",
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 2",
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 3",
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 4",
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 5",
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 6",
+      "frame": {
+        "x": 384,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 7",
+      "frame": {
+        "x": 448,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 8",
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 9",
+      "frame": {
+        "x": 576,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 10",
+      "frame": {
+        "x": 0,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 11",
+      "frame": {
+        "x": 64,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 12",
+      "frame": {
+        "x": 128,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 13",
+      "frame": {
+        "x": 192,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 14",
+      "frame": {
+        "x": 256,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 15",
+      "frame": {
+        "x": 320,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 16",
+      "frame": {
+        "x": 384,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 17",
+      "frame": {
+        "x": 448,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 18",
+      "frame": {
+        "x": 512,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 19",
+      "frame": {
+        "x": 576,
+        "y": 77,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 20",
+      "frame": {
+        "x": 0,
+        "y": 154,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 21",
+      "frame": {
+        "x": 64,
+        "y": 154,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 22",
+      "frame": {
+        "x": 128,
+        "y": 154,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 23",
+      "frame": {
+        "x": 192,
+        "y": 154,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 24",
+      "frame": {
+        "x": 256,
+        "y": 154,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 25",
+      "frame": {
+        "x": 320,
+        "y": 154,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 26",
+      "frame": {
+        "x": 384,
+        "y": 154,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 27",
+      "frame": {
+        "x": 448,
+        "y": 154,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 28",
+      "frame": {
+        "x": 512,
+        "y": 154,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 29",
+      "frame": {
+        "x": 576,
+        "y": 154,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 30",
+      "frame": {
+        "x": 0,
+        "y": 231,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 31",
+      "frame": {
+        "x": 64,
+        "y": 231,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 32",
+      "frame": {
+        "x": 128,
+        "y": 231,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 33",
+      "frame": {
+        "x": 192,
+        "y": 231,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 34",
+      "frame": {
+        "x": 256,
+        "y": 231,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 35",
+      "frame": {
+        "x": 320,
+        "y": 231,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 36",
+      "frame": {
+        "x": 384,
+        "y": 231,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 37",
+      "frame": {
+        "x": 448,
+        "y": 231,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 38",
+      "frame": {
+        "x": 512,
+        "y": 231,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 39",
+      "frame": {
+        "x": 576,
+        "y": 231,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 40",
+      "frame": {
+        "x": 0,
+        "y": 308,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 41",
+      "frame": {
+        "x": 64,
+        "y": 308,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 42",
+      "frame": {
+        "x": 128,
+        "y": 308,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 43",
+      "frame": {
+        "x": 192,
+        "y": 308,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 44",
+      "frame": {
+        "x": 256,
+        "y": 308,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 45",
+      "frame": {
+        "x": 320,
+        "y": 308,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 46",
+      "frame": {
+        "x": 384,
+        "y": 308,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 47",
+      "frame": {
+        "x": 448,
+        "y": 308,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 48",
+      "frame": {
+        "x": 512,
+        "y": 308,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 49",
+      "frame": {
+        "x": 576,
+        "y": 308,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 50",
+      "frame": {
+        "x": 0,
+        "y": 385,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 51",
+      "frame": {
+        "x": 64,
+        "y": 385,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 52",
+      "frame": {
+        "x": 128,
+        "y": 385,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 53",
+      "frame": {
+        "x": 192,
+        "y": 385,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 54",
+      "frame": {
+        "x": 256,
+        "y": 385,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 55",
+      "frame": {
+        "x": 320,
+        "y": 385,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 56",
+      "frame": {
+        "x": 384,
+        "y": 385,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 57",
+      "frame": {
+        "x": 448,
+        "y": 385,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 58",
+      "frame": {
+        "x": 512,
+        "y": 385,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 59",
+      "frame": {
+        "x": 576,
+        "y": 385,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 60",
+      "frame": {
+        "x": 0,
+        "y": 462,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 61",
+      "frame": {
+        "x": 64,
+        "y": 462,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 62",
+      "frame": {
+        "x": 128,
+        "y": 462,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 63",
+      "frame": {
+        "x": 192,
+        "y": 462,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 64",
+      "frame": {
+        "x": 256,
+        "y": 462,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 65",
+      "frame": {
+        "x": 320,
+        "y": 462,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 66",
+      "frame": {
+        "x": 384,
+        "y": 462,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 67",
+      "frame": {
+        "x": 448,
+        "y": 462,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 68",
+      "frame": {
+        "x": 512,
+        "y": 462,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 69",
+      "frame": {
+        "x": 576,
+        "y": 462,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 70",
+      "frame": {
+        "x": 0,
+        "y": 539,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 71",
+      "frame": {
+        "x": 64,
+        "y": 539,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 72",
+      "frame": {
+        "x": 128,
+        "y": 539,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRYNN2 73",
+      "frame": {
+        "x": 192,
+        "y": 539,
+        "w": 64,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 77
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "BRYNN2.png",
+    "format": "I8",
+    "size": {
+      "w": 640,
+      "h": 616
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "BRYNN2",
+        "from": 0,
+        "to": 73,
+        "direction": "forward"
+      }
+    ],
+    "columns": 10,
+    "loops": false,
+    "palette": "HEALER.pal"
+  }
+}

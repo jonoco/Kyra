@@ -1,0 +1,466 @@
+{
+  "frames": [
+    {
+      "filename": "DROPDOWN 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 1",
+      "frame": {
+        "x": 72,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 2",
+      "frame": {
+        "x": 144,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 3",
+      "frame": {
+        "x": 216,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 4",
+      "frame": {
+        "x": 288,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 5",
+      "frame": {
+        "x": 360,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 6",
+      "frame": {
+        "x": 0,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 7",
+      "frame": {
+        "x": 72,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 8",
+      "frame": {
+        "x": 144,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 9",
+      "frame": {
+        "x": 216,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 10",
+      "frame": {
+        "x": 288,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 11",
+      "frame": {
+        "x": 360,
+        "y": 120,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 12",
+      "frame": {
+        "x": 0,
+        "y": 240,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 13",
+      "frame": {
+        "x": 72,
+        "y": 240,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 14",
+      "frame": {
+        "x": 144,
+        "y": 240,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 15",
+      "frame": {
+        "x": 216,
+        "y": 240,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 16",
+      "frame": {
+        "x": 288,
+        "y": 240,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 17",
+      "frame": {
+        "x": 360,
+        "y": 240,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 18",
+      "frame": {
+        "x": 0,
+        "y": 360,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DROPDOWN 19",
+      "frame": {
+        "x": 72,
+        "y": 360,
+        "w": 72,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 120
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "DROPDOWN.png",
+    "format": "I8",
+    "size": {
+      "w": 432,
+      "h": 480
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "DROPDOWN",
+        "from": 0,
+        "to": 19,
+        "direction": "forward"
+      }
+    ],
+    "columns": 6,
+    "loops": true,
+    "palette": "TRUNK room"
+  }
+}

@@ -1,0 +1,2116 @@
+{
+  "frames": [
+    {
+      "filename": "SHUFFLE2 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 1",
+      "frame": {
+        "x": 160,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 2",
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 3",
+      "frame": {
+        "x": 480,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 4",
+      "frame": {
+        "x": 640,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 5",
+      "frame": {
+        "x": 800,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 6",
+      "frame": {
+        "x": 960,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 7",
+      "frame": {
+        "x": 0,
+        "y": 62,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 8",
+      "frame": {
+        "x": 160,
+        "y": 62,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 9",
+      "frame": {
+        "x": 320,
+        "y": 62,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 10",
+      "frame": {
+        "x": 480,
+        "y": 62,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 11",
+      "frame": {
+        "x": 640,
+        "y": 62,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 12",
+      "frame": {
+        "x": 800,
+        "y": 62,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 13",
+      "frame": {
+        "x": 960,
+        "y": 62,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 14",
+      "frame": {
+        "x": 0,
+        "y": 124,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 15",
+      "frame": {
+        "x": 160,
+        "y": 124,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 16",
+      "frame": {
+        "x": 320,
+        "y": 124,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 17",
+      "frame": {
+        "x": 480,
+        "y": 124,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 18",
+      "frame": {
+        "x": 640,
+        "y": 124,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 19",
+      "frame": {
+        "x": 800,
+        "y": 124,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 20",
+      "frame": {
+        "x": 960,
+        "y": 124,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 21",
+      "frame": {
+        "x": 0,
+        "y": 186,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 22",
+      "frame": {
+        "x": 160,
+        "y": 186,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 23",
+      "frame": {
+        "x": 320,
+        "y": 186,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 24",
+      "frame": {
+        "x": 480,
+        "y": 186,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 25",
+      "frame": {
+        "x": 640,
+        "y": 186,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 26",
+      "frame": {
+        "x": 800,
+        "y": 186,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 27",
+      "frame": {
+        "x": 960,
+        "y": 186,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 28",
+      "frame": {
+        "x": 0,
+        "y": 248,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 29",
+      "frame": {
+        "x": 160,
+        "y": 248,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 30",
+      "frame": {
+        "x": 320,
+        "y": 248,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 31",
+      "frame": {
+        "x": 480,
+        "y": 248,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 32",
+      "frame": {
+        "x": 640,
+        "y": 248,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 33",
+      "frame": {
+        "x": 800,
+        "y": 248,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 34",
+      "frame": {
+        "x": 960,
+        "y": 248,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 35",
+      "frame": {
+        "x": 0,
+        "y": 310,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 36",
+      "frame": {
+        "x": 160,
+        "y": 310,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 37",
+      "frame": {
+        "x": 320,
+        "y": 310,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 38",
+      "frame": {
+        "x": 480,
+        "y": 310,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 39",
+      "frame": {
+        "x": 640,
+        "y": 310,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 40",
+      "frame": {
+        "x": 800,
+        "y": 310,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 41",
+      "frame": {
+        "x": 960,
+        "y": 310,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 42",
+      "frame": {
+        "x": 0,
+        "y": 372,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 43",
+      "frame": {
+        "x": 160,
+        "y": 372,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 44",
+      "frame": {
+        "x": 320,
+        "y": 372,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 45",
+      "frame": {
+        "x": 480,
+        "y": 372,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 46",
+      "frame": {
+        "x": 640,
+        "y": 372,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 47",
+      "frame": {
+        "x": 800,
+        "y": 372,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 48",
+      "frame": {
+        "x": 960,
+        "y": 372,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 49",
+      "frame": {
+        "x": 0,
+        "y": 434,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 50",
+      "frame": {
+        "x": 160,
+        "y": 434,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 51",
+      "frame": {
+        "x": 320,
+        "y": 434,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 52",
+      "frame": {
+        "x": 480,
+        "y": 434,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 53",
+      "frame": {
+        "x": 640,
+        "y": 434,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 54",
+      "frame": {
+        "x": 800,
+        "y": 434,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 55",
+      "frame": {
+        "x": 960,
+        "y": 434,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 56",
+      "frame": {
+        "x": 0,
+        "y": 496,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 57",
+      "frame": {
+        "x": 160,
+        "y": 496,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 58",
+      "frame": {
+        "x": 320,
+        "y": 496,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 59",
+      "frame": {
+        "x": 480,
+        "y": 496,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 60",
+      "frame": {
+        "x": 640,
+        "y": 496,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 61",
+      "frame": {
+        "x": 800,
+        "y": 496,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 62",
+      "frame": {
+        "x": 960,
+        "y": 496,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 63",
+      "frame": {
+        "x": 0,
+        "y": 558,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 64",
+      "frame": {
+        "x": 160,
+        "y": 558,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 65",
+      "frame": {
+        "x": 320,
+        "y": 558,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 66",
+      "frame": {
+        "x": 480,
+        "y": 558,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 67",
+      "frame": {
+        "x": 640,
+        "y": 558,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 68",
+      "frame": {
+        "x": 800,
+        "y": 558,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 69",
+      "frame": {
+        "x": 960,
+        "y": 558,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 70",
+      "frame": {
+        "x": 0,
+        "y": 620,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 71",
+      "frame": {
+        "x": 160,
+        "y": 620,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 72",
+      "frame": {
+        "x": 320,
+        "y": 620,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 73",
+      "frame": {
+        "x": 480,
+        "y": 620,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 74",
+      "frame": {
+        "x": 640,
+        "y": 620,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 75",
+      "frame": {
+        "x": 800,
+        "y": 620,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 76",
+      "frame": {
+        "x": 960,
+        "y": 620,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 77",
+      "frame": {
+        "x": 0,
+        "y": 682,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 78",
+      "frame": {
+        "x": 160,
+        "y": 682,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 79",
+      "frame": {
+        "x": 320,
+        "y": 682,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 80",
+      "frame": {
+        "x": 480,
+        "y": 682,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 81",
+      "frame": {
+        "x": 640,
+        "y": 682,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 82",
+      "frame": {
+        "x": 800,
+        "y": 682,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 83",
+      "frame": {
+        "x": 960,
+        "y": 682,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 84",
+      "frame": {
+        "x": 0,
+        "y": 744,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 85",
+      "frame": {
+        "x": 160,
+        "y": 744,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 86",
+      "frame": {
+        "x": 320,
+        "y": 744,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 87",
+      "frame": {
+        "x": 480,
+        "y": 744,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 88",
+      "frame": {
+        "x": 640,
+        "y": 744,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 89",
+      "frame": {
+        "x": 800,
+        "y": 744,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 90",
+      "frame": {
+        "x": 960,
+        "y": 744,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 91",
+      "frame": {
+        "x": 0,
+        "y": 806,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 92",
+      "frame": {
+        "x": 160,
+        "y": 806,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 93",
+      "frame": {
+        "x": 320,
+        "y": 806,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHUFFLE2 94",
+      "frame": {
+        "x": 480,
+        "y": 806,
+        "w": 160,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 62
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "SHUFFLE2.png",
+    "format": "I8",
+    "size": {
+      "w": 1120,
+      "h": 868
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "SHUFFLE2",
+        "from": 0,
+        "to": 94,
+        "direction": "forward"
+      }
+    ],
+    "columns": 7,
+    "loops": true,
+    "palette": "DRAGON room"
+  }
+}

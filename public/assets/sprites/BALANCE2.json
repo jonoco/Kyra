@@ -1,0 +1,2512 @@
+{
+  "frames": [
+    {
+      "filename": "BALANCE2 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 1",
+      "frame": {
+        "x": 136,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 2",
+      "frame": {
+        "x": 272,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 3",
+      "frame": {
+        "x": 408,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 4",
+      "frame": {
+        "x": 544,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 5",
+      "frame": {
+        "x": 680,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 6",
+      "frame": {
+        "x": 816,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 7",
+      "frame": {
+        "x": 952,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 8",
+      "frame": {
+        "x": 1088,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 9",
+      "frame": {
+        "x": 0,
+        "y": 96,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 10",
+      "frame": {
+        "x": 136,
+        "y": 96,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 11",
+      "frame": {
+        "x": 272,
+        "y": 96,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 12",
+      "frame": {
+        "x": 408,
+        "y": 96,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 13",
+      "frame": {
+        "x": 544,
+        "y": 96,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 14",
+      "frame": {
+        "x": 680,
+        "y": 96,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 15",
+      "frame": {
+        "x": 816,
+        "y": 96,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 16",
+      "frame": {
+        "x": 952,
+        "y": 96,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 17",
+      "frame": {
+        "x": 1088,
+        "y": 96,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 18",
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 19",
+      "frame": {
+        "x": 136,
+        "y": 192,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 20",
+      "frame": {
+        "x": 272,
+        "y": 192,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 21",
+      "frame": {
+        "x": 408,
+        "y": 192,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 22",
+      "frame": {
+        "x": 544,
+        "y": 192,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 23",
+      "frame": {
+        "x": 680,
+        "y": 192,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 24",
+      "frame": {
+        "x": 816,
+        "y": 192,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 25",
+      "frame": {
+        "x": 952,
+        "y": 192,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 26",
+      "frame": {
+        "x": 1088,
+        "y": 192,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 27",
+      "frame": {
+        "x": 0,
+        "y": 288,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 28",
+      "frame": {
+        "x": 136,
+        "y": 288,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 29",
+      "frame": {
+        "x": 272,
+        "y": 288,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 30",
+      "frame": {
+        "x": 408,
+        "y": 288,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 31",
+      "frame": {
+        "x": 544,
+        "y": 288,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 32",
+      "frame": {
+        "x": 680,
+        "y": 288,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 33",
+      "frame": {
+        "x": 816,
+        "y": 288,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 34",
+      "frame": {
+        "x": 952,
+        "y": 288,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 35",
+      "frame": {
+        "x": 1088,
+        "y": 288,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 36",
+      "frame": {
+        "x": 0,
+        "y": 384,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 37",
+      "frame": {
+        "x": 136,
+        "y": 384,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 38",
+      "frame": {
+        "x": 272,
+        "y": 384,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 39",
+      "frame": {
+        "x": 408,
+        "y": 384,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 40",
+      "frame": {
+        "x": 544,
+        "y": 384,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 41",
+      "frame": {
+        "x": 680,
+        "y": 384,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 42",
+      "frame": {
+        "x": 816,
+        "y": 384,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 43",
+      "frame": {
+        "x": 952,
+        "y": 384,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 44",
+      "frame": {
+        "x": 1088,
+        "y": 384,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 45",
+      "frame": {
+        "x": 0,
+        "y": 480,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 46",
+      "frame": {
+        "x": 136,
+        "y": 480,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 47",
+      "frame": {
+        "x": 272,
+        "y": 480,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 48",
+      "frame": {
+        "x": 408,
+        "y": 480,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 49",
+      "frame": {
+        "x": 544,
+        "y": 480,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 50",
+      "frame": {
+        "x": 680,
+        "y": 480,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 51",
+      "frame": {
+        "x": 816,
+        "y": 480,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 52",
+      "frame": {
+        "x": 952,
+        "y": 480,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 53",
+      "frame": {
+        "x": 1088,
+        "y": 480,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 54",
+      "frame": {
+        "x": 0,
+        "y": 576,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 55",
+      "frame": {
+        "x": 136,
+        "y": 576,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 56",
+      "frame": {
+        "x": 272,
+        "y": 576,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 57",
+      "frame": {
+        "x": 408,
+        "y": 576,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 58",
+      "frame": {
+        "x": 544,
+        "y": 576,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 59",
+      "frame": {
+        "x": 680,
+        "y": 576,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 60",
+      "frame": {
+        "x": 816,
+        "y": 576,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 61",
+      "frame": {
+        "x": 952,
+        "y": 576,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 62",
+      "frame": {
+        "x": 1088,
+        "y": 576,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 63",
+      "frame": {
+        "x": 0,
+        "y": 672,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 64",
+      "frame": {
+        "x": 136,
+        "y": 672,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 65",
+      "frame": {
+        "x": 272,
+        "y": 672,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 66",
+      "frame": {
+        "x": 408,
+        "y": 672,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 67",
+      "frame": {
+        "x": 544,
+        "y": 672,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 68",
+      "frame": {
+        "x": 680,
+        "y": 672,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 69",
+      "frame": {
+        "x": 816,
+        "y": 672,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 70",
+      "frame": {
+        "x": 952,
+        "y": 672,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 71",
+      "frame": {
+        "x": 1088,
+        "y": 672,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 72",
+      "frame": {
+        "x": 0,
+        "y": 768,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 73",
+      "frame": {
+        "x": 136,
+        "y": 768,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 74",
+      "frame": {
+        "x": 272,
+        "y": 768,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 75",
+      "frame": {
+        "x": 408,
+        "y": 768,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 76",
+      "frame": {
+        "x": 544,
+        "y": 768,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 77",
+      "frame": {
+        "x": 680,
+        "y": 768,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 78",
+      "frame": {
+        "x": 816,
+        "y": 768,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 79",
+      "frame": {
+        "x": 952,
+        "y": 768,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 80",
+      "frame": {
+        "x": 1088,
+        "y": 768,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 81",
+      "frame": {
+        "x": 0,
+        "y": 864,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 82",
+      "frame": {
+        "x": 136,
+        "y": 864,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 83",
+      "frame": {
+        "x": 272,
+        "y": 864,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 84",
+      "frame": {
+        "x": 408,
+        "y": 864,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 85",
+      "frame": {
+        "x": 544,
+        "y": 864,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 86",
+      "frame": {
+        "x": 680,
+        "y": 864,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 87",
+      "frame": {
+        "x": 816,
+        "y": 864,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 88",
+      "frame": {
+        "x": 952,
+        "y": 864,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 89",
+      "frame": {
+        "x": 1088,
+        "y": 864,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 90",
+      "frame": {
+        "x": 0,
+        "y": 960,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 91",
+      "frame": {
+        "x": 136,
+        "y": 960,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 92",
+      "frame": {
+        "x": 272,
+        "y": 960,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 93",
+      "frame": {
+        "x": 408,
+        "y": 960,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 94",
+      "frame": {
+        "x": 544,
+        "y": 960,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 95",
+      "frame": {
+        "x": 680,
+        "y": 960,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 96",
+      "frame": {
+        "x": 816,
+        "y": 960,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 97",
+      "frame": {
+        "x": 952,
+        "y": 960,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 98",
+      "frame": {
+        "x": 1088,
+        "y": 960,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 99",
+      "frame": {
+        "x": 0,
+        "y": 1056,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 100",
+      "frame": {
+        "x": 136,
+        "y": 1056,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 101",
+      "frame": {
+        "x": 272,
+        "y": 1056,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 102",
+      "frame": {
+        "x": 408,
+        "y": 1056,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 103",
+      "frame": {
+        "x": 544,
+        "y": 1056,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 104",
+      "frame": {
+        "x": 680,
+        "y": 1056,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 105",
+      "frame": {
+        "x": 816,
+        "y": 1056,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 106",
+      "frame": {
+        "x": 952,
+        "y": 1056,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 107",
+      "frame": {
+        "x": 1088,
+        "y": 1056,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 108",
+      "frame": {
+        "x": 0,
+        "y": 1152,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 109",
+      "frame": {
+        "x": 136,
+        "y": 1152,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 110",
+      "frame": {
+        "x": 272,
+        "y": 1152,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 111",
+      "frame": {
+        "x": 408,
+        "y": 1152,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BALANCE2 112",
+      "frame": {
+        "x": 544,
+        "y": 1152,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "BALANCE2.png",
+    "format": "I8",
+    "size": {
+      "w": 1224,
+      "h": 1248
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "BALANCE2",
+        "from": 0,
+        "to": 112,
+        "direction": "forward"
+      }
+    ],
+    "columns": 9,
+    "loops": true,
+    "palette": "BROKEN room"
+  }
+}

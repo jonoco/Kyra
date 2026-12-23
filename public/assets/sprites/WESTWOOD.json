@@ -1,0 +1,532 @@
+{
+  "frames": [
+    {
+      "filename": "WESTWOOD 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 1",
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 2",
+      "frame": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 3",
+      "frame": {
+        "x": 0,
+        "y": 56,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 4",
+      "frame": {
+        "x": 320,
+        "y": 56,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 5",
+      "frame": {
+        "x": 640,
+        "y": 56,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 6",
+      "frame": {
+        "x": 0,
+        "y": 112,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 7",
+      "frame": {
+        "x": 320,
+        "y": 112,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 8",
+      "frame": {
+        "x": 640,
+        "y": 112,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 9",
+      "frame": {
+        "x": 0,
+        "y": 168,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 10",
+      "frame": {
+        "x": 320,
+        "y": 168,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 11",
+      "frame": {
+        "x": 640,
+        "y": 168,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 12",
+      "frame": {
+        "x": 0,
+        "y": 224,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 13",
+      "frame": {
+        "x": 320,
+        "y": 224,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 14",
+      "frame": {
+        "x": 640,
+        "y": 224,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 15",
+      "frame": {
+        "x": 0,
+        "y": 280,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 16",
+      "frame": {
+        "x": 320,
+        "y": 280,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 17",
+      "frame": {
+        "x": 640,
+        "y": 280,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 18",
+      "frame": {
+        "x": 0,
+        "y": 336,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 19",
+      "frame": {
+        "x": 320,
+        "y": 336,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 20",
+      "frame": {
+        "x": 640,
+        "y": 336,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 21",
+      "frame": {
+        "x": 0,
+        "y": 392,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    },
+    {
+      "filename": "WESTWOOD 22",
+      "frame": {
+        "x": 320,
+        "y": 392,
+        "w": 320,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 56
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "WESTWOOD.png",
+    "format": "I8",
+    "size": {
+      "w": 960,
+      "h": 448
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "WESTWOOD",
+        "from": 0,
+        "to": 22,
+        "direction": "forward"
+      }
+    ],
+    "columns": 3,
+    "loops": true,
+    "palette": "WW.COL"
+  }
+}

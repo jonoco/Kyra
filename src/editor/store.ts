@@ -37,9 +37,14 @@ export const selectedRegion = (kind: Kind) => regions(kind).find(r => r.name ===
 export const dirtyKeys = (kind: Kind) =>
   Object.keys(state.lists[kind]).filter(key => JSON.stringify(state.lists[kind][key]) !== state.saved[kind][key])
 
-/** Events and quests are edited along with blocks, so they share a history */
+/** Events, quests and sprites' animations are edited along with blocks, so they share a history */
 const snapshot = (kind: Kind) => JSON.stringify({
   lists: state.lists[kind],
+  // sprites and items are edited together, in one mode
+  items: kind === 'sprites' ? state.lists.items : undefined,
+  // and the sprites' animations, which are edited along with the actions that play them
+  defs: kind === 'blocks' ? state.sprites : undefined,
+  atlases: kind === 'blocks' ? state.atlases : undefined,
   events: kind === 'blocks' ? state.events : undefined,
   quests: kind === 'blocks' ? state.quests : undefined
 })
@@ -61,8 +66,12 @@ const step = (kind: Kind, from: string[], to: string[]) => {
   if (!next) return false
 
   to.push(snapshot(kind))
-  const { lists, events, quests } = JSON.parse(next)
+  const { lists, items, defs, atlases, events, quests } = JSON.parse(next)
   state.lists[kind] = lists
+  if (items) state.lists.items = items
+  if (defs) state.sprites = defs
+  // atlases read since are kept: they are as the file has them
+  if (atlases) state.atlases = { ...state.atlases, ...atlases }
   if (events) state.events = events
   if (quests) state.quests = quests
   return true

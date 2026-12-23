@@ -3,6 +3,7 @@ import { roomDoors } from './doors'
 import { element } from './dom'
 import { HEIGHT, isBlocked, layerName, state, WIDTH } from './state'
 import { between, Rect } from './store'
+import { drawPlaced } from './spriteRender'
 import { cursor, overlay, view } from './view'
 
 const opacitySlider = element<HTMLInputElement>('opacity')
@@ -150,6 +151,10 @@ export const drawCursor = () => {
   }
   if (room && mode === 'blocks') {
     drawBlocks(context)
+    return
+  }
+  if (room && mode === 'sprites') {
+    drawPlaced(context)
     return
   }
 

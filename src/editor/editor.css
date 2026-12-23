@@ -229,6 +229,14 @@ textarea.raw { font: 12px ui-monospace, monospace; }
 .warning { color: #ff8a80; }
 #inspector small.warning, aside small.warning { color: #ff8a80; }
 
+/* the sheet of the sprite whose animations are edited */
+#sheet { margin: 0 auto; width: max-content; background: repeating-conic-gradient(#2a2a30 0 25%, #222228 0 50%) 0 0 / 16px 16px; }
+#sheetCanvas { display: block; image-rendering: pixelated; }
+.preview { align-self: center; background: repeating-conic-gradient(#2a2a30 0 25%, #222228 0 50%) 0 0 / 16px 16px; border: 1px solid #38383f; }
+.frame .thumb { flex: none; max-height: 44px; image-rendering: pixelated; background: #1f1f24; }
+.frame select { flex: 1; min-width: 0; }
+.frame > small { width: 18px; text-align: right; }
+
 /* drag bars between the panels and the room view */
 .resizer {
     flex: none;

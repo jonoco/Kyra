@@ -19,13 +19,16 @@
 
             <section>
                 <h2>Edit</h2>
-                <select id="mode" aria-label="Edit mode" title="What to edit. Path: where the player can walk. Priority: what can hide the player. Doors: the ways between rooms. Blocks: the areas that raise events. Quests: steps and what they do. Events: everything set off by a trigger. Keys 1 to 6 switch">
+                <select id="mode" aria-label="Edit mode" title="What to edit. Path: where the player can walk. Priority: what can hide the player. Doors: the ways between rooms. Blocks: the areas that raise events. Quests: steps and what they do. Events: everything set off by a trigger. Sprites: the sprites and items in the room. Animations: the frames, speed and looping of a sprite's animations. Frames: where each frame of a sprite is on its sheet. Keys 1 to 9 switch">
                     <option value="path">Path (1)</option>
                     <option value="priority">Priority (2)</option>
                     <option value="doors">Doors (3)</option>
                     <option value="blocks">Blocks (4)</option>
                     <option value="quests">Quests (5)</option>
                     <option value="events">Events (6)</option>
+                    <option value="sprites">Sprites &amp; items (7)</option>
+                    <option value="animations">Animations (8)</option>
+                    <option value="frames">Frames (9)</option>
                 </select>
             </section>
 
@@ -115,6 +118,95 @@
                 </div>
             </section>
 
+            <section class="sprites">
+                <h2>Sprites</h2>
+                <div id="spriteList" class="list scroll"></div>
+                <div class="row">
+                    <input id="spriteName" type="text" list="spriteNames" placeholder="Sprite to add…" spellcheck="false" autocomplete="off">
+                    <button id="spriteAdd" title="Put the sprite in the middle of the room, then drag it or use the arrow keys">Add</button>
+                </div>
+                <datalist id="spriteNames"></datalist>
+                <h2>Items on the floor</h2>
+                <div id="itemList" class="list scroll"></div>
+                <div class="row">
+                    <input id="itemName" type="text" list="itemNames" placeholder="Item to add…" spellcheck="false" autocomplete="off">
+                    <button id="itemAdd" title="Put the item in the middle of the room">Add</button>
+                </div>
+                <datalist id="itemNames"></datalist>
+                <div id="placedDetails" class="group">
+                    <h2 id="placedTitle"></h2>
+                    <div class="field">Position
+                        <input id="placedX" type="number" aria-label="x" title="x">
+                        <input id="placedY" type="number" aria-label="y" title="y">
+                    </div>
+                    <label class="field" id="placedLayerField">Layer <select id="placedLayer">
+                        <option value="">background (default)</option>
+                        <option value="background">background</option>
+                        <option value="midground">midground</option>
+                        <option value="foreground">foreground</option>
+                    </select></label>
+                    <label class="field" id="placedPreviewField" title="Only shown here, not saved">Preview
+                        <select id="placedPreview"></select></label>
+                    <small id="placedNote"></small>
+                    <button id="placedDelete">Remove from room</button>
+                </div>
+                <small>Drag in the room, or use the arrow keys (Shift for 10 pixels). Delete removes.</small>
+            </section>
+
+            <section class="animations">
+                <h2>Sprite</h2>
+                <select id="animSprite" aria-label="Sprite"></select>
+                <small id="animShared" class="warning"></small>
+                <h2>Animations</h2>
+                <div id="animList" class="list scroll"></div>
+                <div class="row">
+                    <input id="animName" type="text" placeholder="New animation…" maxlength="40" spellcheck="false" autocomplete="off">
+                    <button id="animAdd">Add</button>
+                </div>
+                <button id="animDelete" title="Delete the animation">Delete animation</button>
+            </section>
+
+            <section class="frames">
+                <details id="newSprite" class="group">
+                    <summary title="Make a new sprite from a sprite sheet, or from a screen that has its art on it">New sprite…</summary>
+                    <label class="field">Sheet <select id="newSheet" aria-label="Sheet to cut the sprite from"></select></label>
+                    <small id="newSheetInfo"></small>
+                    <label class="field">Name <input id="newName" type="text" maxlength="40" spellcheck="false"></label>
+                    <label class="field"><input id="newWhole" type="checkbox"> Whole image, no frames</label>
+                    <button id="newCreate" title="Add the sprite. It is written to sprites.json when saved">Create sprite</button>
+                </details>
+                <h2>Sheet of</h2>
+                <select id="frameSprite" aria-label="Sprite"></select>
+                <small id="frameShared" class="warning"></small>
+                <h2>Frames <small id="frameCount"></small></h2>
+                <div id="frameList" class="list scroll"></div>
+                <small>Drag on the sheet to draw a frame. Drag a frame to move it, or its corners to resize.</small>
+                <div id="frameDetails" class="group">
+                    <h2>Selected frame</h2>
+                    <label class="field">Name <input id="frameName" type="text" maxlength="40" spellcheck="false"></label>
+                    <div class="field">Corner
+                        <input id="frameX" type="number" aria-label="Corner x" title="x">
+                        <input id="frameY" type="number" aria-label="Corner y" title="y">
+                    </div>
+                    <div class="field">Size
+                        <input id="frameW" type="number" aria-label="Size width" title="width">
+                        <input id="frameH" type="number" aria-label="Size height" title="height">
+                    </div>
+                    <small id="frameUses"></small>
+                    <small id="frameTrim"></small>
+                    <button id="frameDelete" title="Delete the frame (Delete). Refused if an animation uses it">Delete frame</button>
+                </div>
+                <small>Arrow keys move the frame a pixel (Shift for 10); Alt with the arrows changes its size.</small>
+            </section>
+
+            <section class="sheets">
+                <h2>Sheet view</h2>
+                <label class="field">Zoom <select id="sheetZoom">
+                    <option value="1">1×</option><option value="2">2×</option><option value="3" selected>3×</option>
+                    <option value="4">4×</option><option value="6">6×</option><option value="8">8×</option>
+                </select></label>
+            </section>
+
             <section class="events">
                 <h2>Events</h2>
                 <div id="eventList" class="list scroll"></div>
@@ -165,6 +257,7 @@
 
     <div id="workspace">
         <main>
+            <div id="sheet" hidden><canvas id="sheetCanvas"></canvas></div>
             <div id="stage">
                 <canvas id="art" width="320" height="200"></canvas>
                 <canvas id="overlay" width="320" height="200"></canvas>

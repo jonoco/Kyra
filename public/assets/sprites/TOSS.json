@@ -1,0 +1,642 @@
+{
+  "frames": [
+    {
+      "filename": "TOSS 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 1",
+      "frame": {
+        "x": 56,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 2",
+      "frame": {
+        "x": 112,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 3",
+      "frame": {
+        "x": 168,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 4",
+      "frame": {
+        "x": 224,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 5",
+      "frame": {
+        "x": 280,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 6",
+      "frame": {
+        "x": 336,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 7",
+      "frame": {
+        "x": 392,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 8",
+      "frame": {
+        "x": 0,
+        "y": 113,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 9",
+      "frame": {
+        "x": 56,
+        "y": 113,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 10",
+      "frame": {
+        "x": 112,
+        "y": 113,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 11",
+      "frame": {
+        "x": 168,
+        "y": 113,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 12",
+      "frame": {
+        "x": 224,
+        "y": 113,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 13",
+      "frame": {
+        "x": 280,
+        "y": 113,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 14",
+      "frame": {
+        "x": 336,
+        "y": 113,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 15",
+      "frame": {
+        "x": 392,
+        "y": 113,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 16",
+      "frame": {
+        "x": 0,
+        "y": 226,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 17",
+      "frame": {
+        "x": 56,
+        "y": 226,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 18",
+      "frame": {
+        "x": 112,
+        "y": 226,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 19",
+      "frame": {
+        "x": 168,
+        "y": 226,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 20",
+      "frame": {
+        "x": 224,
+        "y": 226,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 21",
+      "frame": {
+        "x": 280,
+        "y": 226,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 22",
+      "frame": {
+        "x": 336,
+        "y": 226,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 23",
+      "frame": {
+        "x": 392,
+        "y": 226,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 24",
+      "frame": {
+        "x": 0,
+        "y": 339,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 25",
+      "frame": {
+        "x": 56,
+        "y": 339,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 26",
+      "frame": {
+        "x": 112,
+        "y": 339,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TOSS 27",
+      "frame": {
+        "x": 168,
+        "y": 339,
+        "w": 56,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 113
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "TOSS.png",
+    "format": "I8",
+    "size": {
+      "w": 448,
+      "h": 452
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "TOSS",
+        "from": 0,
+        "to": 27,
+        "direction": "forward"
+      }
+    ],
+    "columns": 8,
+    "loops": true,
+    "palette": "DRAGON room"
+  }
+}

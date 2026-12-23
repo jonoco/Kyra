@@ -1,0 +1,466 @@
+{
+  "frames": [
+    {
+      "filename": "TREE2 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 1",
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 2",
+      "frame": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 3",
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 4",
+      "frame": {
+        "x": 320,
+        "y": 128,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 5",
+      "frame": {
+        "x": 640,
+        "y": 128,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 6",
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 7",
+      "frame": {
+        "x": 320,
+        "y": 256,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 8",
+      "frame": {
+        "x": 640,
+        "y": 256,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 9",
+      "frame": {
+        "x": 0,
+        "y": 384,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 10",
+      "frame": {
+        "x": 320,
+        "y": 384,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 11",
+      "frame": {
+        "x": 640,
+        "y": 384,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 12",
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 13",
+      "frame": {
+        "x": 320,
+        "y": 512,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 14",
+      "frame": {
+        "x": 640,
+        "y": 512,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 15",
+      "frame": {
+        "x": 0,
+        "y": 640,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 16",
+      "frame": {
+        "x": 320,
+        "y": 640,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 17",
+      "frame": {
+        "x": 640,
+        "y": 640,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 18",
+      "frame": {
+        "x": 0,
+        "y": 768,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "TREE2 19",
+      "frame": {
+        "x": 320,
+        "y": 768,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "TREE2.png",
+    "format": "I8",
+    "size": {
+      "w": 960,
+      "h": 896
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "TREE2",
+        "from": 0,
+        "to": 19,
+        "direction": "forward"
+      }
+    ],
+    "columns": 3,
+    "loops": true,
+    "palette": "TREE_EXP.COL"
+  }
+}

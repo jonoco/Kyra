@@ -1,0 +1,1280 @@
+{
+  "frames": [
+    {
+      "filename": "FROG 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 1",
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 2",
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 3",
+      "frame": {
+        "x": 384,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 4",
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 5",
+      "frame": {
+        "x": 640,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 6",
+      "frame": {
+        "x": 0,
+        "y": 73,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 7",
+      "frame": {
+        "x": 128,
+        "y": 73,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 8",
+      "frame": {
+        "x": 256,
+        "y": 73,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 9",
+      "frame": {
+        "x": 384,
+        "y": 73,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 10",
+      "frame": {
+        "x": 512,
+        "y": 73,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 11",
+      "frame": {
+        "x": 640,
+        "y": 73,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 12",
+      "frame": {
+        "x": 0,
+        "y": 146,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 13",
+      "frame": {
+        "x": 128,
+        "y": 146,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 14",
+      "frame": {
+        "x": 256,
+        "y": 146,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 15",
+      "frame": {
+        "x": 384,
+        "y": 146,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 16",
+      "frame": {
+        "x": 512,
+        "y": 146,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 17",
+      "frame": {
+        "x": 640,
+        "y": 146,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 18",
+      "frame": {
+        "x": 0,
+        "y": 219,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 19",
+      "frame": {
+        "x": 128,
+        "y": 219,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 20",
+      "frame": {
+        "x": 256,
+        "y": 219,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 21",
+      "frame": {
+        "x": 384,
+        "y": 219,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 22",
+      "frame": {
+        "x": 512,
+        "y": 219,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 23",
+      "frame": {
+        "x": 640,
+        "y": 219,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 24",
+      "frame": {
+        "x": 0,
+        "y": 292,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 25",
+      "frame": {
+        "x": 128,
+        "y": 292,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 26",
+      "frame": {
+        "x": 256,
+        "y": 292,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 27",
+      "frame": {
+        "x": 384,
+        "y": 292,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 28",
+      "frame": {
+        "x": 512,
+        "y": 292,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 29",
+      "frame": {
+        "x": 640,
+        "y": 292,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 30",
+      "frame": {
+        "x": 0,
+        "y": 365,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 31",
+      "frame": {
+        "x": 128,
+        "y": 365,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 32",
+      "frame": {
+        "x": 256,
+        "y": 365,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 33",
+      "frame": {
+        "x": 384,
+        "y": 365,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 34",
+      "frame": {
+        "x": 512,
+        "y": 365,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 35",
+      "frame": {
+        "x": 640,
+        "y": 365,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 36",
+      "frame": {
+        "x": 0,
+        "y": 438,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 37",
+      "frame": {
+        "x": 128,
+        "y": 438,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 38",
+      "frame": {
+        "x": 256,
+        "y": 438,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 39",
+      "frame": {
+        "x": 384,
+        "y": 438,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 40",
+      "frame": {
+        "x": 512,
+        "y": 438,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 41",
+      "frame": {
+        "x": 640,
+        "y": 438,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 42",
+      "frame": {
+        "x": 0,
+        "y": 511,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 43",
+      "frame": {
+        "x": 128,
+        "y": 511,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 44",
+      "frame": {
+        "x": 256,
+        "y": 511,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 45",
+      "frame": {
+        "x": 384,
+        "y": 511,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 46",
+      "frame": {
+        "x": 512,
+        "y": 511,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 47",
+      "frame": {
+        "x": 640,
+        "y": 511,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 48",
+      "frame": {
+        "x": 0,
+        "y": 584,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 49",
+      "frame": {
+        "x": 128,
+        "y": 584,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 50",
+      "frame": {
+        "x": 256,
+        "y": 584,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 51",
+      "frame": {
+        "x": 384,
+        "y": 584,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 52",
+      "frame": {
+        "x": 512,
+        "y": 584,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 53",
+      "frame": {
+        "x": 640,
+        "y": 584,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 54",
+      "frame": {
+        "x": 0,
+        "y": 657,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 55",
+      "frame": {
+        "x": 128,
+        "y": 657,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    },
+    {
+      "filename": "FROG 56",
+      "frame": {
+        "x": 256,
+        "y": 657,
+        "w": 128,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 73
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "FROG.png",
+    "format": "I8",
+    "size": {
+      "w": 768,
+      "h": 730
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "FROG",
+        "from": 0,
+        "to": 56,
+        "direction": "forward"
+      }
+    ],
+    "columns": 6,
+    "loops": true,
+    "palette": "EXTPOT room"
+  }
+}

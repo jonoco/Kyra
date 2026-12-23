@@ -1,0 +1,1170 @@
+{
+  "frames": [
+    {
+      "filename": "EYES 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 1",
+      "frame": {
+        "x": 240,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 2",
+      "frame": {
+        "x": 480,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 3",
+      "frame": {
+        "x": 720,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 4",
+      "frame": {
+        "x": 960,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 5",
+      "frame": {
+        "x": 0,
+        "y": 95,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 6",
+      "frame": {
+        "x": 240,
+        "y": 95,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 7",
+      "frame": {
+        "x": 480,
+        "y": 95,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 8",
+      "frame": {
+        "x": 720,
+        "y": 95,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 9",
+      "frame": {
+        "x": 960,
+        "y": 95,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 10",
+      "frame": {
+        "x": 0,
+        "y": 190,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 11",
+      "frame": {
+        "x": 240,
+        "y": 190,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 12",
+      "frame": {
+        "x": 480,
+        "y": 190,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 13",
+      "frame": {
+        "x": 720,
+        "y": 190,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 14",
+      "frame": {
+        "x": 960,
+        "y": 190,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 15",
+      "frame": {
+        "x": 0,
+        "y": 285,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 16",
+      "frame": {
+        "x": 240,
+        "y": 285,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 17",
+      "frame": {
+        "x": 480,
+        "y": 285,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 18",
+      "frame": {
+        "x": 720,
+        "y": 285,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 19",
+      "frame": {
+        "x": 960,
+        "y": 285,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 20",
+      "frame": {
+        "x": 0,
+        "y": 380,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 21",
+      "frame": {
+        "x": 240,
+        "y": 380,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 22",
+      "frame": {
+        "x": 480,
+        "y": 380,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 23",
+      "frame": {
+        "x": 720,
+        "y": 380,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 24",
+      "frame": {
+        "x": 960,
+        "y": 380,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 25",
+      "frame": {
+        "x": 0,
+        "y": 475,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 26",
+      "frame": {
+        "x": 240,
+        "y": 475,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 27",
+      "frame": {
+        "x": 480,
+        "y": 475,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 28",
+      "frame": {
+        "x": 720,
+        "y": 475,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 29",
+      "frame": {
+        "x": 960,
+        "y": 475,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 30",
+      "frame": {
+        "x": 0,
+        "y": 570,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 31",
+      "frame": {
+        "x": 240,
+        "y": 570,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 32",
+      "frame": {
+        "x": 480,
+        "y": 570,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 33",
+      "frame": {
+        "x": 720,
+        "y": 570,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 34",
+      "frame": {
+        "x": 960,
+        "y": 570,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 35",
+      "frame": {
+        "x": 0,
+        "y": 665,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 36",
+      "frame": {
+        "x": 240,
+        "y": 665,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 37",
+      "frame": {
+        "x": 480,
+        "y": 665,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 38",
+      "frame": {
+        "x": 720,
+        "y": 665,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 39",
+      "frame": {
+        "x": 960,
+        "y": 665,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 40",
+      "frame": {
+        "x": 0,
+        "y": 760,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 41",
+      "frame": {
+        "x": 240,
+        "y": 760,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 42",
+      "frame": {
+        "x": 480,
+        "y": 760,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 43",
+      "frame": {
+        "x": 720,
+        "y": 760,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 44",
+      "frame": {
+        "x": 960,
+        "y": 760,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 45",
+      "frame": {
+        "x": 0,
+        "y": 855,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 46",
+      "frame": {
+        "x": 240,
+        "y": 855,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 47",
+      "frame": {
+        "x": 480,
+        "y": 855,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 48",
+      "frame": {
+        "x": 720,
+        "y": 855,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 49",
+      "frame": {
+        "x": 960,
+        "y": 855,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 50",
+      "frame": {
+        "x": 0,
+        "y": 950,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    },
+    {
+      "filename": "EYES 51",
+      "frame": {
+        "x": 240,
+        "y": 950,
+        "w": 240,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 95
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "EYES.png",
+    "format": "I8",
+    "size": {
+      "w": 1200,
+      "h": 1045
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "EYES",
+        "from": 0,
+        "to": 51,
+        "direction": "forward"
+      }
+    ],
+    "columns": 5,
+    "loops": false,
+    "palette": "GENCAVB room"
+  }
+}

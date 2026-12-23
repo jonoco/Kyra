@@ -1,0 +1,400 @@
+{
+  "frames": [
+    {
+      "filename": "AGILE 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 1",
+      "frame": {
+        "x": 40,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 2",
+      "frame": {
+        "x": 80,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 3",
+      "frame": {
+        "x": 120,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 4",
+      "frame": {
+        "x": 160,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 5",
+      "frame": {
+        "x": 0,
+        "y": 52,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 6",
+      "frame": {
+        "x": 40,
+        "y": 52,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 7",
+      "frame": {
+        "x": 80,
+        "y": 52,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 8",
+      "frame": {
+        "x": 120,
+        "y": 52,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 9",
+      "frame": {
+        "x": 160,
+        "y": 52,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 10",
+      "frame": {
+        "x": 0,
+        "y": 104,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 11",
+      "frame": {
+        "x": 40,
+        "y": 104,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 12",
+      "frame": {
+        "x": 80,
+        "y": 104,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 13",
+      "frame": {
+        "x": 120,
+        "y": 104,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 14",
+      "frame": {
+        "x": 160,
+        "y": 104,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 15",
+      "frame": {
+        "x": 0,
+        "y": 156,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    },
+    {
+      "filename": "AGILE 16",
+      "frame": {
+        "x": 40,
+        "y": 156,
+        "w": 40,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 52
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "AGILE.png",
+    "format": "I8",
+    "size": {
+      "w": 200,
+      "h": 208
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "AGILE",
+        "from": 0,
+        "to": 16,
+        "direction": "forward"
+      }
+    ],
+    "columns": 5,
+    "loops": true,
+    "palette": "BROKEN room"
+  }
+}

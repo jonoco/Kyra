@@ -1,0 +1,290 @@
+{
+  "frames": [
+    {
+      "filename": "SHORE 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 168
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHORE 1",
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 168
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHORE 2",
+      "frame": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 168
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHORE 3",
+      "frame": {
+        "x": 0,
+        "y": 168,
+        "w": 320,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 168
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHORE 4",
+      "frame": {
+        "x": 320,
+        "y": 168,
+        "w": 320,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 168
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHORE 5",
+      "frame": {
+        "x": 640,
+        "y": 168,
+        "w": 320,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 168
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHORE 6",
+      "frame": {
+        "x": 0,
+        "y": 336,
+        "w": 320,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 168
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHORE 7",
+      "frame": {
+        "x": 320,
+        "y": 336,
+        "w": 320,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 168
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHORE 8",
+      "frame": {
+        "x": 640,
+        "y": 336,
+        "w": 320,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 168
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHORE 9",
+      "frame": {
+        "x": 0,
+        "y": 504,
+        "w": 320,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 168
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHORE 10",
+      "frame": {
+        "x": 320,
+        "y": 504,
+        "w": 320,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 168
+      },
+      "duration": 100
+    },
+    {
+      "filename": "SHORE 11",
+      "frame": {
+        "x": 640,
+        "y": 504,
+        "w": 320,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 168
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 168
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "SHORE.png",
+    "format": "I8",
+    "size": {
+      "w": 960,
+      "h": 672
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "SHORE",
+        "from": 0,
+        "to": 11,
+        "direction": "forward"
+      }
+    ],
+    "columns": 3,
+    "loops": true,
+    "palette": "SHORE.pal"
+  }
+}

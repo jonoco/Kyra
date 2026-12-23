@@ -1,0 +1,686 @@
+{
+  "frames": [
+    {
+      "filename": "KYRANDIA 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 1",
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 2",
+      "frame": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 3",
+      "frame": {
+        "x": 0,
+        "y": 77,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 4",
+      "frame": {
+        "x": 320,
+        "y": 77,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 5",
+      "frame": {
+        "x": 640,
+        "y": 77,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 6",
+      "frame": {
+        "x": 0,
+        "y": 154,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 7",
+      "frame": {
+        "x": 320,
+        "y": 154,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 8",
+      "frame": {
+        "x": 640,
+        "y": 154,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 9",
+      "frame": {
+        "x": 0,
+        "y": 231,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 10",
+      "frame": {
+        "x": 320,
+        "y": 231,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 11",
+      "frame": {
+        "x": 640,
+        "y": 231,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 12",
+      "frame": {
+        "x": 0,
+        "y": 308,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 13",
+      "frame": {
+        "x": 320,
+        "y": 308,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 14",
+      "frame": {
+        "x": 640,
+        "y": 308,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 15",
+      "frame": {
+        "x": 0,
+        "y": 385,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 16",
+      "frame": {
+        "x": 320,
+        "y": 385,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 17",
+      "frame": {
+        "x": 640,
+        "y": 385,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 18",
+      "frame": {
+        "x": 0,
+        "y": 462,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 19",
+      "frame": {
+        "x": 320,
+        "y": 462,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 20",
+      "frame": {
+        "x": 640,
+        "y": 462,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 21",
+      "frame": {
+        "x": 0,
+        "y": 539,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 22",
+      "frame": {
+        "x": 320,
+        "y": 539,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 23",
+      "frame": {
+        "x": 640,
+        "y": 539,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 24",
+      "frame": {
+        "x": 0,
+        "y": 616,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 25",
+      "frame": {
+        "x": 320,
+        "y": 616,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 26",
+      "frame": {
+        "x": 640,
+        "y": 616,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 27",
+      "frame": {
+        "x": 0,
+        "y": 693,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 28",
+      "frame": {
+        "x": 320,
+        "y": 693,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KYRANDIA 29",
+      "frame": {
+        "x": 640,
+        "y": 693,
+        "w": 320,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 77
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "KYRANDIA.png",
+    "format": "I8",
+    "size": {
+      "w": 960,
+      "h": 770
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "KYRANDIA",
+        "from": 0,
+        "to": 29,
+        "direction": "forward"
+      }
+    ],
+    "columns": 3,
+    "loops": false,
+    "palette": "top.pal"
+  }
+}

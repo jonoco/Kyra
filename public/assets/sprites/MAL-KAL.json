@@ -1,0 +1,7176 @@
+{
+  "frames": [
+    {
+      "filename": "MAL-KAL 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 1",
+      "frame": {
+        "x": 208,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 2",
+      "frame": {
+        "x": 416,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 3",
+      "frame": {
+        "x": 624,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 4",
+      "frame": {
+        "x": 832,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 5",
+      "frame": {
+        "x": 1040,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 6",
+      "frame": {
+        "x": 1248,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 7",
+      "frame": {
+        "x": 1456,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 8",
+      "frame": {
+        "x": 1664,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 9",
+      "frame": {
+        "x": 1872,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 10",
+      "frame": {
+        "x": 0,
+        "y": 60,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 11",
+      "frame": {
+        "x": 208,
+        "y": 60,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 12",
+      "frame": {
+        "x": 416,
+        "y": 60,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 13",
+      "frame": {
+        "x": 624,
+        "y": 60,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 14",
+      "frame": {
+        "x": 832,
+        "y": 60,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 15",
+      "frame": {
+        "x": 1040,
+        "y": 60,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 16",
+      "frame": {
+        "x": 1248,
+        "y": 60,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 17",
+      "frame": {
+        "x": 1456,
+        "y": 60,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 18",
+      "frame": {
+        "x": 1664,
+        "y": 60,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 19",
+      "frame": {
+        "x": 1872,
+        "y": 60,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 20",
+      "frame": {
+        "x": 0,
+        "y": 120,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 21",
+      "frame": {
+        "x": 208,
+        "y": 120,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 22",
+      "frame": {
+        "x": 416,
+        "y": 120,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 23",
+      "frame": {
+        "x": 624,
+        "y": 120,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 24",
+      "frame": {
+        "x": 832,
+        "y": 120,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 25",
+      "frame": {
+        "x": 1040,
+        "y": 120,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 26",
+      "frame": {
+        "x": 1248,
+        "y": 120,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 27",
+      "frame": {
+        "x": 1456,
+        "y": 120,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 28",
+      "frame": {
+        "x": 1664,
+        "y": 120,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 29",
+      "frame": {
+        "x": 1872,
+        "y": 120,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 30",
+      "frame": {
+        "x": 0,
+        "y": 180,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 31",
+      "frame": {
+        "x": 208,
+        "y": 180,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 32",
+      "frame": {
+        "x": 416,
+        "y": 180,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 33",
+      "frame": {
+        "x": 624,
+        "y": 180,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 34",
+      "frame": {
+        "x": 832,
+        "y": 180,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 35",
+      "frame": {
+        "x": 1040,
+        "y": 180,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 36",
+      "frame": {
+        "x": 1248,
+        "y": 180,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 37",
+      "frame": {
+        "x": 1456,
+        "y": 180,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 38",
+      "frame": {
+        "x": 1664,
+        "y": 180,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 39",
+      "frame": {
+        "x": 1872,
+        "y": 180,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 40",
+      "frame": {
+        "x": 0,
+        "y": 240,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 41",
+      "frame": {
+        "x": 208,
+        "y": 240,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 42",
+      "frame": {
+        "x": 416,
+        "y": 240,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 43",
+      "frame": {
+        "x": 624,
+        "y": 240,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 44",
+      "frame": {
+        "x": 832,
+        "y": 240,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 45",
+      "frame": {
+        "x": 1040,
+        "y": 240,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 46",
+      "frame": {
+        "x": 1248,
+        "y": 240,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 47",
+      "frame": {
+        "x": 1456,
+        "y": 240,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 48",
+      "frame": {
+        "x": 1664,
+        "y": 240,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 49",
+      "frame": {
+        "x": 1872,
+        "y": 240,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 50",
+      "frame": {
+        "x": 0,
+        "y": 300,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 51",
+      "frame": {
+        "x": 208,
+        "y": 300,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 52",
+      "frame": {
+        "x": 416,
+        "y": 300,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 53",
+      "frame": {
+        "x": 624,
+        "y": 300,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 54",
+      "frame": {
+        "x": 832,
+        "y": 300,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 55",
+      "frame": {
+        "x": 1040,
+        "y": 300,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 56",
+      "frame": {
+        "x": 1248,
+        "y": 300,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 57",
+      "frame": {
+        "x": 1456,
+        "y": 300,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 58",
+      "frame": {
+        "x": 1664,
+        "y": 300,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 59",
+      "frame": {
+        "x": 1872,
+        "y": 300,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 60",
+      "frame": {
+        "x": 0,
+        "y": 360,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 61",
+      "frame": {
+        "x": 208,
+        "y": 360,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 62",
+      "frame": {
+        "x": 416,
+        "y": 360,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 63",
+      "frame": {
+        "x": 624,
+        "y": 360,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 64",
+      "frame": {
+        "x": 832,
+        "y": 360,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 65",
+      "frame": {
+        "x": 1040,
+        "y": 360,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 66",
+      "frame": {
+        "x": 1248,
+        "y": 360,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 67",
+      "frame": {
+        "x": 1456,
+        "y": 360,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 68",
+      "frame": {
+        "x": 1664,
+        "y": 360,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 69",
+      "frame": {
+        "x": 1872,
+        "y": 360,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 70",
+      "frame": {
+        "x": 0,
+        "y": 420,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 71",
+      "frame": {
+        "x": 208,
+        "y": 420,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 72",
+      "frame": {
+        "x": 416,
+        "y": 420,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 73",
+      "frame": {
+        "x": 624,
+        "y": 420,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 74",
+      "frame": {
+        "x": 832,
+        "y": 420,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 75",
+      "frame": {
+        "x": 1040,
+        "y": 420,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 76",
+      "frame": {
+        "x": 1248,
+        "y": 420,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 77",
+      "frame": {
+        "x": 1456,
+        "y": 420,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 78",
+      "frame": {
+        "x": 1664,
+        "y": 420,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 79",
+      "frame": {
+        "x": 1872,
+        "y": 420,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 80",
+      "frame": {
+        "x": 0,
+        "y": 480,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 81",
+      "frame": {
+        "x": 208,
+        "y": 480,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 82",
+      "frame": {
+        "x": 416,
+        "y": 480,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 83",
+      "frame": {
+        "x": 624,
+        "y": 480,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 84",
+      "frame": {
+        "x": 832,
+        "y": 480,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 85",
+      "frame": {
+        "x": 1040,
+        "y": 480,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 86",
+      "frame": {
+        "x": 1248,
+        "y": 480,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 87",
+      "frame": {
+        "x": 1456,
+        "y": 480,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 88",
+      "frame": {
+        "x": 1664,
+        "y": 480,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 89",
+      "frame": {
+        "x": 1872,
+        "y": 480,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 90",
+      "frame": {
+        "x": 0,
+        "y": 540,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 91",
+      "frame": {
+        "x": 208,
+        "y": 540,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 92",
+      "frame": {
+        "x": 416,
+        "y": 540,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 93",
+      "frame": {
+        "x": 624,
+        "y": 540,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 94",
+      "frame": {
+        "x": 832,
+        "y": 540,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 95",
+      "frame": {
+        "x": 1040,
+        "y": 540,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 96",
+      "frame": {
+        "x": 1248,
+        "y": 540,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 97",
+      "frame": {
+        "x": 1456,
+        "y": 540,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 98",
+      "frame": {
+        "x": 1664,
+        "y": 540,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 99",
+      "frame": {
+        "x": 1872,
+        "y": 540,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 100",
+      "frame": {
+        "x": 0,
+        "y": 600,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 101",
+      "frame": {
+        "x": 208,
+        "y": 600,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 102",
+      "frame": {
+        "x": 416,
+        "y": 600,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 103",
+      "frame": {
+        "x": 624,
+        "y": 600,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 104",
+      "frame": {
+        "x": 832,
+        "y": 600,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 105",
+      "frame": {
+        "x": 1040,
+        "y": 600,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 106",
+      "frame": {
+        "x": 1248,
+        "y": 600,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 107",
+      "frame": {
+        "x": 1456,
+        "y": 600,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 108",
+      "frame": {
+        "x": 1664,
+        "y": 600,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 109",
+      "frame": {
+        "x": 1872,
+        "y": 600,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 110",
+      "frame": {
+        "x": 0,
+        "y": 660,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 111",
+      "frame": {
+        "x": 208,
+        "y": 660,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 112",
+      "frame": {
+        "x": 416,
+        "y": 660,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 113",
+      "frame": {
+        "x": 624,
+        "y": 660,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 114",
+      "frame": {
+        "x": 832,
+        "y": 660,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 115",
+      "frame": {
+        "x": 1040,
+        "y": 660,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 116",
+      "frame": {
+        "x": 1248,
+        "y": 660,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 117",
+      "frame": {
+        "x": 1456,
+        "y": 660,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 118",
+      "frame": {
+        "x": 1664,
+        "y": 660,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 119",
+      "frame": {
+        "x": 1872,
+        "y": 660,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 120",
+      "frame": {
+        "x": 0,
+        "y": 720,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 121",
+      "frame": {
+        "x": 208,
+        "y": 720,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 122",
+      "frame": {
+        "x": 416,
+        "y": 720,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 123",
+      "frame": {
+        "x": 624,
+        "y": 720,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 124",
+      "frame": {
+        "x": 832,
+        "y": 720,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 125",
+      "frame": {
+        "x": 1040,
+        "y": 720,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 126",
+      "frame": {
+        "x": 1248,
+        "y": 720,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 127",
+      "frame": {
+        "x": 1456,
+        "y": 720,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 128",
+      "frame": {
+        "x": 1664,
+        "y": 720,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 129",
+      "frame": {
+        "x": 1872,
+        "y": 720,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 130",
+      "frame": {
+        "x": 0,
+        "y": 780,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 131",
+      "frame": {
+        "x": 208,
+        "y": 780,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 132",
+      "frame": {
+        "x": 416,
+        "y": 780,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 133",
+      "frame": {
+        "x": 624,
+        "y": 780,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 134",
+      "frame": {
+        "x": 832,
+        "y": 780,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 135",
+      "frame": {
+        "x": 1040,
+        "y": 780,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 136",
+      "frame": {
+        "x": 1248,
+        "y": 780,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 137",
+      "frame": {
+        "x": 1456,
+        "y": 780,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 138",
+      "frame": {
+        "x": 1664,
+        "y": 780,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 139",
+      "frame": {
+        "x": 1872,
+        "y": 780,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 140",
+      "frame": {
+        "x": 0,
+        "y": 840,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 141",
+      "frame": {
+        "x": 208,
+        "y": 840,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 142",
+      "frame": {
+        "x": 416,
+        "y": 840,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 143",
+      "frame": {
+        "x": 624,
+        "y": 840,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 144",
+      "frame": {
+        "x": 832,
+        "y": 840,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 145",
+      "frame": {
+        "x": 1040,
+        "y": 840,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 146",
+      "frame": {
+        "x": 1248,
+        "y": 840,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 147",
+      "frame": {
+        "x": 1456,
+        "y": 840,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 148",
+      "frame": {
+        "x": 1664,
+        "y": 840,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 149",
+      "frame": {
+        "x": 1872,
+        "y": 840,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 150",
+      "frame": {
+        "x": 0,
+        "y": 900,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 151",
+      "frame": {
+        "x": 208,
+        "y": 900,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 152",
+      "frame": {
+        "x": 416,
+        "y": 900,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 153",
+      "frame": {
+        "x": 624,
+        "y": 900,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 154",
+      "frame": {
+        "x": 832,
+        "y": 900,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 155",
+      "frame": {
+        "x": 1040,
+        "y": 900,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 156",
+      "frame": {
+        "x": 1248,
+        "y": 900,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 157",
+      "frame": {
+        "x": 1456,
+        "y": 900,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 158",
+      "frame": {
+        "x": 1664,
+        "y": 900,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 159",
+      "frame": {
+        "x": 1872,
+        "y": 900,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 160",
+      "frame": {
+        "x": 0,
+        "y": 960,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 161",
+      "frame": {
+        "x": 208,
+        "y": 960,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 162",
+      "frame": {
+        "x": 416,
+        "y": 960,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 163",
+      "frame": {
+        "x": 624,
+        "y": 960,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 164",
+      "frame": {
+        "x": 832,
+        "y": 960,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 165",
+      "frame": {
+        "x": 1040,
+        "y": 960,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 166",
+      "frame": {
+        "x": 1248,
+        "y": 960,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 167",
+      "frame": {
+        "x": 1456,
+        "y": 960,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 168",
+      "frame": {
+        "x": 1664,
+        "y": 960,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 169",
+      "frame": {
+        "x": 1872,
+        "y": 960,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 170",
+      "frame": {
+        "x": 0,
+        "y": 1020,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 171",
+      "frame": {
+        "x": 208,
+        "y": 1020,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 172",
+      "frame": {
+        "x": 416,
+        "y": 1020,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 173",
+      "frame": {
+        "x": 624,
+        "y": 1020,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 174",
+      "frame": {
+        "x": 832,
+        "y": 1020,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 175",
+      "frame": {
+        "x": 1040,
+        "y": 1020,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 176",
+      "frame": {
+        "x": 1248,
+        "y": 1020,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 177",
+      "frame": {
+        "x": 1456,
+        "y": 1020,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 178",
+      "frame": {
+        "x": 1664,
+        "y": 1020,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 179",
+      "frame": {
+        "x": 1872,
+        "y": 1020,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 180",
+      "frame": {
+        "x": 0,
+        "y": 1080,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 181",
+      "frame": {
+        "x": 208,
+        "y": 1080,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 182",
+      "frame": {
+        "x": 416,
+        "y": 1080,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 183",
+      "frame": {
+        "x": 624,
+        "y": 1080,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 184",
+      "frame": {
+        "x": 832,
+        "y": 1080,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 185",
+      "frame": {
+        "x": 1040,
+        "y": 1080,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 186",
+      "frame": {
+        "x": 1248,
+        "y": 1080,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 187",
+      "frame": {
+        "x": 1456,
+        "y": 1080,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 188",
+      "frame": {
+        "x": 1664,
+        "y": 1080,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 189",
+      "frame": {
+        "x": 1872,
+        "y": 1080,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 190",
+      "frame": {
+        "x": 0,
+        "y": 1140,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 191",
+      "frame": {
+        "x": 208,
+        "y": 1140,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 192",
+      "frame": {
+        "x": 416,
+        "y": 1140,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 193",
+      "frame": {
+        "x": 624,
+        "y": 1140,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 194",
+      "frame": {
+        "x": 832,
+        "y": 1140,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 195",
+      "frame": {
+        "x": 1040,
+        "y": 1140,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 196",
+      "frame": {
+        "x": 1248,
+        "y": 1140,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 197",
+      "frame": {
+        "x": 1456,
+        "y": 1140,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 198",
+      "frame": {
+        "x": 1664,
+        "y": 1140,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 199",
+      "frame": {
+        "x": 1872,
+        "y": 1140,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 200",
+      "frame": {
+        "x": 0,
+        "y": 1200,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 201",
+      "frame": {
+        "x": 208,
+        "y": 1200,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 202",
+      "frame": {
+        "x": 416,
+        "y": 1200,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 203",
+      "frame": {
+        "x": 624,
+        "y": 1200,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 204",
+      "frame": {
+        "x": 832,
+        "y": 1200,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 205",
+      "frame": {
+        "x": 1040,
+        "y": 1200,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 206",
+      "frame": {
+        "x": 1248,
+        "y": 1200,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 207",
+      "frame": {
+        "x": 1456,
+        "y": 1200,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 208",
+      "frame": {
+        "x": 1664,
+        "y": 1200,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 209",
+      "frame": {
+        "x": 1872,
+        "y": 1200,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 210",
+      "frame": {
+        "x": 0,
+        "y": 1260,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 211",
+      "frame": {
+        "x": 208,
+        "y": 1260,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 212",
+      "frame": {
+        "x": 416,
+        "y": 1260,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 213",
+      "frame": {
+        "x": 624,
+        "y": 1260,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 214",
+      "frame": {
+        "x": 832,
+        "y": 1260,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 215",
+      "frame": {
+        "x": 1040,
+        "y": 1260,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 216",
+      "frame": {
+        "x": 1248,
+        "y": 1260,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 217",
+      "frame": {
+        "x": 1456,
+        "y": 1260,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 218",
+      "frame": {
+        "x": 1664,
+        "y": 1260,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 219",
+      "frame": {
+        "x": 1872,
+        "y": 1260,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 220",
+      "frame": {
+        "x": 0,
+        "y": 1320,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 221",
+      "frame": {
+        "x": 208,
+        "y": 1320,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 222",
+      "frame": {
+        "x": 416,
+        "y": 1320,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 223",
+      "frame": {
+        "x": 624,
+        "y": 1320,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 224",
+      "frame": {
+        "x": 832,
+        "y": 1320,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 225",
+      "frame": {
+        "x": 1040,
+        "y": 1320,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 226",
+      "frame": {
+        "x": 1248,
+        "y": 1320,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 227",
+      "frame": {
+        "x": 1456,
+        "y": 1320,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 228",
+      "frame": {
+        "x": 1664,
+        "y": 1320,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 229",
+      "frame": {
+        "x": 1872,
+        "y": 1320,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 230",
+      "frame": {
+        "x": 0,
+        "y": 1380,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 231",
+      "frame": {
+        "x": 208,
+        "y": 1380,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 232",
+      "frame": {
+        "x": 416,
+        "y": 1380,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 233",
+      "frame": {
+        "x": 624,
+        "y": 1380,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 234",
+      "frame": {
+        "x": 832,
+        "y": 1380,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 235",
+      "frame": {
+        "x": 1040,
+        "y": 1380,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 236",
+      "frame": {
+        "x": 1248,
+        "y": 1380,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 237",
+      "frame": {
+        "x": 1456,
+        "y": 1380,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 238",
+      "frame": {
+        "x": 1664,
+        "y": 1380,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 239",
+      "frame": {
+        "x": 1872,
+        "y": 1380,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 240",
+      "frame": {
+        "x": 0,
+        "y": 1440,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 241",
+      "frame": {
+        "x": 208,
+        "y": 1440,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 242",
+      "frame": {
+        "x": 416,
+        "y": 1440,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 243",
+      "frame": {
+        "x": 624,
+        "y": 1440,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 244",
+      "frame": {
+        "x": 832,
+        "y": 1440,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 245",
+      "frame": {
+        "x": 1040,
+        "y": 1440,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 246",
+      "frame": {
+        "x": 1248,
+        "y": 1440,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 247",
+      "frame": {
+        "x": 1456,
+        "y": 1440,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 248",
+      "frame": {
+        "x": 1664,
+        "y": 1440,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 249",
+      "frame": {
+        "x": 1872,
+        "y": 1440,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 250",
+      "frame": {
+        "x": 0,
+        "y": 1500,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 251",
+      "frame": {
+        "x": 208,
+        "y": 1500,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 252",
+      "frame": {
+        "x": 416,
+        "y": 1500,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 253",
+      "frame": {
+        "x": 624,
+        "y": 1500,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 254",
+      "frame": {
+        "x": 832,
+        "y": 1500,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 255",
+      "frame": {
+        "x": 1040,
+        "y": 1500,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 256",
+      "frame": {
+        "x": 1248,
+        "y": 1500,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 257",
+      "frame": {
+        "x": 1456,
+        "y": 1500,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 258",
+      "frame": {
+        "x": 1664,
+        "y": 1500,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 259",
+      "frame": {
+        "x": 1872,
+        "y": 1500,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 260",
+      "frame": {
+        "x": 0,
+        "y": 1560,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 261",
+      "frame": {
+        "x": 208,
+        "y": 1560,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 262",
+      "frame": {
+        "x": 416,
+        "y": 1560,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 263",
+      "frame": {
+        "x": 624,
+        "y": 1560,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 264",
+      "frame": {
+        "x": 832,
+        "y": 1560,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 265",
+      "frame": {
+        "x": 1040,
+        "y": 1560,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 266",
+      "frame": {
+        "x": 1248,
+        "y": 1560,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 267",
+      "frame": {
+        "x": 1456,
+        "y": 1560,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 268",
+      "frame": {
+        "x": 1664,
+        "y": 1560,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 269",
+      "frame": {
+        "x": 1872,
+        "y": 1560,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 270",
+      "frame": {
+        "x": 0,
+        "y": 1620,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 271",
+      "frame": {
+        "x": 208,
+        "y": 1620,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 272",
+      "frame": {
+        "x": 416,
+        "y": 1620,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 273",
+      "frame": {
+        "x": 624,
+        "y": 1620,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 274",
+      "frame": {
+        "x": 832,
+        "y": 1620,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 275",
+      "frame": {
+        "x": 1040,
+        "y": 1620,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 276",
+      "frame": {
+        "x": 1248,
+        "y": 1620,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 277",
+      "frame": {
+        "x": 1456,
+        "y": 1620,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 278",
+      "frame": {
+        "x": 1664,
+        "y": 1620,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 279",
+      "frame": {
+        "x": 1872,
+        "y": 1620,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 280",
+      "frame": {
+        "x": 0,
+        "y": 1680,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 281",
+      "frame": {
+        "x": 208,
+        "y": 1680,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 282",
+      "frame": {
+        "x": 416,
+        "y": 1680,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 283",
+      "frame": {
+        "x": 624,
+        "y": 1680,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 284",
+      "frame": {
+        "x": 832,
+        "y": 1680,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 285",
+      "frame": {
+        "x": 1040,
+        "y": 1680,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 286",
+      "frame": {
+        "x": 1248,
+        "y": 1680,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 287",
+      "frame": {
+        "x": 1456,
+        "y": 1680,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 288",
+      "frame": {
+        "x": 1664,
+        "y": 1680,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 289",
+      "frame": {
+        "x": 1872,
+        "y": 1680,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 290",
+      "frame": {
+        "x": 0,
+        "y": 1740,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 291",
+      "frame": {
+        "x": 208,
+        "y": 1740,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 292",
+      "frame": {
+        "x": 416,
+        "y": 1740,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 293",
+      "frame": {
+        "x": 624,
+        "y": 1740,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 294",
+      "frame": {
+        "x": 832,
+        "y": 1740,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 295",
+      "frame": {
+        "x": 1040,
+        "y": 1740,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 296",
+      "frame": {
+        "x": 1248,
+        "y": 1740,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 297",
+      "frame": {
+        "x": 1456,
+        "y": 1740,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 298",
+      "frame": {
+        "x": 1664,
+        "y": 1740,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 299",
+      "frame": {
+        "x": 1872,
+        "y": 1740,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 300",
+      "frame": {
+        "x": 0,
+        "y": 1800,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 301",
+      "frame": {
+        "x": 208,
+        "y": 1800,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 302",
+      "frame": {
+        "x": 416,
+        "y": 1800,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 303",
+      "frame": {
+        "x": 624,
+        "y": 1800,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 304",
+      "frame": {
+        "x": 832,
+        "y": 1800,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 305",
+      "frame": {
+        "x": 1040,
+        "y": 1800,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 306",
+      "frame": {
+        "x": 1248,
+        "y": 1800,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 307",
+      "frame": {
+        "x": 1456,
+        "y": 1800,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 308",
+      "frame": {
+        "x": 1664,
+        "y": 1800,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 309",
+      "frame": {
+        "x": 1872,
+        "y": 1800,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 310",
+      "frame": {
+        "x": 0,
+        "y": 1860,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 311",
+      "frame": {
+        "x": 208,
+        "y": 1860,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 312",
+      "frame": {
+        "x": 416,
+        "y": 1860,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 313",
+      "frame": {
+        "x": 624,
+        "y": 1860,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 314",
+      "frame": {
+        "x": 832,
+        "y": 1860,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 315",
+      "frame": {
+        "x": 1040,
+        "y": 1860,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 316",
+      "frame": {
+        "x": 1248,
+        "y": 1860,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 317",
+      "frame": {
+        "x": 1456,
+        "y": 1860,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 318",
+      "frame": {
+        "x": 1664,
+        "y": 1860,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 319",
+      "frame": {
+        "x": 1872,
+        "y": 1860,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 320",
+      "frame": {
+        "x": 0,
+        "y": 1920,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 321",
+      "frame": {
+        "x": 208,
+        "y": 1920,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 322",
+      "frame": {
+        "x": 416,
+        "y": 1920,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 323",
+      "frame": {
+        "x": 624,
+        "y": 1920,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MAL-KAL 324",
+      "frame": {
+        "x": 832,
+        "y": 1920,
+        "w": 208,
+        "h": 60
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 60
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 60
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "MAL-KAL.png",
+    "format": "I8",
+    "size": {
+      "w": 2080,
+      "h": 1980
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "MAL-KAL",
+        "from": 0,
+        "to": 324,
+        "direction": "forward"
+      }
+    ],
+    "columns": 10,
+    "loops": true,
+    "palette": "MAL-KAL.COL"
+  }
+}

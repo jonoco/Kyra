@@ -1,0 +1,1676 @@
+{
+  "frames": [
+    {
+      "filename": "KALLAK 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 1",
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 2",
+      "frame": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 3",
+      "frame": {
+        "x": 960,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 4",
+      "frame": {
+        "x": 1280,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 5",
+      "frame": {
+        "x": 1600,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 6",
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 7",
+      "frame": {
+        "x": 320,
+        "y": 128,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 8",
+      "frame": {
+        "x": 640,
+        "y": 128,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 9",
+      "frame": {
+        "x": 960,
+        "y": 128,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 10",
+      "frame": {
+        "x": 1280,
+        "y": 128,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 11",
+      "frame": {
+        "x": 1600,
+        "y": 128,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 12",
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 13",
+      "frame": {
+        "x": 320,
+        "y": 256,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 14",
+      "frame": {
+        "x": 640,
+        "y": 256,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 15",
+      "frame": {
+        "x": 960,
+        "y": 256,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 16",
+      "frame": {
+        "x": 1280,
+        "y": 256,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 17",
+      "frame": {
+        "x": 1600,
+        "y": 256,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 18",
+      "frame": {
+        "x": 0,
+        "y": 384,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 19",
+      "frame": {
+        "x": 320,
+        "y": 384,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 20",
+      "frame": {
+        "x": 640,
+        "y": 384,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 21",
+      "frame": {
+        "x": 960,
+        "y": 384,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 22",
+      "frame": {
+        "x": 1280,
+        "y": 384,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 23",
+      "frame": {
+        "x": 1600,
+        "y": 384,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 24",
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 25",
+      "frame": {
+        "x": 320,
+        "y": 512,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 26",
+      "frame": {
+        "x": 640,
+        "y": 512,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 27",
+      "frame": {
+        "x": 960,
+        "y": 512,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 28",
+      "frame": {
+        "x": 1280,
+        "y": 512,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 29",
+      "frame": {
+        "x": 1600,
+        "y": 512,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 30",
+      "frame": {
+        "x": 0,
+        "y": 640,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 31",
+      "frame": {
+        "x": 320,
+        "y": 640,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 32",
+      "frame": {
+        "x": 640,
+        "y": 640,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 33",
+      "frame": {
+        "x": 960,
+        "y": 640,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 34",
+      "frame": {
+        "x": 1280,
+        "y": 640,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 35",
+      "frame": {
+        "x": 1600,
+        "y": 640,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 36",
+      "frame": {
+        "x": 0,
+        "y": 768,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 37",
+      "frame": {
+        "x": 320,
+        "y": 768,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 38",
+      "frame": {
+        "x": 640,
+        "y": 768,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 39",
+      "frame": {
+        "x": 960,
+        "y": 768,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 40",
+      "frame": {
+        "x": 1280,
+        "y": 768,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 41",
+      "frame": {
+        "x": 1600,
+        "y": 768,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 42",
+      "frame": {
+        "x": 0,
+        "y": 896,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 43",
+      "frame": {
+        "x": 320,
+        "y": 896,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 44",
+      "frame": {
+        "x": 640,
+        "y": 896,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 45",
+      "frame": {
+        "x": 960,
+        "y": 896,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 46",
+      "frame": {
+        "x": 1280,
+        "y": 896,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 47",
+      "frame": {
+        "x": 1600,
+        "y": 896,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 48",
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 49",
+      "frame": {
+        "x": 320,
+        "y": 1024,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 50",
+      "frame": {
+        "x": 640,
+        "y": 1024,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 51",
+      "frame": {
+        "x": 960,
+        "y": 1024,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 52",
+      "frame": {
+        "x": 1280,
+        "y": 1024,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 53",
+      "frame": {
+        "x": 1600,
+        "y": 1024,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 54",
+      "frame": {
+        "x": 0,
+        "y": 1152,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 55",
+      "frame": {
+        "x": 320,
+        "y": 1152,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 56",
+      "frame": {
+        "x": 640,
+        "y": 1152,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 57",
+      "frame": {
+        "x": 960,
+        "y": 1152,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 58",
+      "frame": {
+        "x": 1280,
+        "y": 1152,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 59",
+      "frame": {
+        "x": 1600,
+        "y": 1152,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 60",
+      "frame": {
+        "x": 0,
+        "y": 1280,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 61",
+      "frame": {
+        "x": 320,
+        "y": 1280,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 62",
+      "frame": {
+        "x": 640,
+        "y": 1280,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 63",
+      "frame": {
+        "x": 960,
+        "y": 1280,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 64",
+      "frame": {
+        "x": 1280,
+        "y": 1280,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 65",
+      "frame": {
+        "x": 1600,
+        "y": 1280,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 66",
+      "frame": {
+        "x": 0,
+        "y": 1408,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 67",
+      "frame": {
+        "x": 320,
+        "y": 1408,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 68",
+      "frame": {
+        "x": 640,
+        "y": 1408,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 69",
+      "frame": {
+        "x": 960,
+        "y": 1408,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 70",
+      "frame": {
+        "x": 1280,
+        "y": 1408,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 71",
+      "frame": {
+        "x": 1600,
+        "y": 1408,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 72",
+      "frame": {
+        "x": 0,
+        "y": 1536,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 73",
+      "frame": {
+        "x": 320,
+        "y": 1536,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "KALLAK 74",
+      "frame": {
+        "x": 640,
+        "y": 1536,
+        "w": 320,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 128
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "KALLAK.png",
+    "format": "I8",
+    "size": {
+      "w": 1920,
+      "h": 1664
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "KALLAK",
+        "from": 0,
+        "to": 74,
+        "direction": "forward"
+      }
+    ],
+    "columns": 6,
+    "loops": true,
+    "palette": "KALLAK.COL"
+  }
+}

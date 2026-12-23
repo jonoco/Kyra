@@ -1,0 +1,1192 @@
+{
+  "frames": [
+    {
+      "filename": "DODGE 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 1",
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 2",
+      "frame": {
+        "x": 384,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 3",
+      "frame": {
+        "x": 576,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 4",
+      "frame": {
+        "x": 768,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 5",
+      "frame": {
+        "x": 0,
+        "y": 62,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 6",
+      "frame": {
+        "x": 192,
+        "y": 62,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 7",
+      "frame": {
+        "x": 384,
+        "y": 62,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 8",
+      "frame": {
+        "x": 576,
+        "y": 62,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 9",
+      "frame": {
+        "x": 768,
+        "y": 62,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 10",
+      "frame": {
+        "x": 0,
+        "y": 124,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 11",
+      "frame": {
+        "x": 192,
+        "y": 124,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 12",
+      "frame": {
+        "x": 384,
+        "y": 124,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 13",
+      "frame": {
+        "x": 576,
+        "y": 124,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 14",
+      "frame": {
+        "x": 768,
+        "y": 124,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 15",
+      "frame": {
+        "x": 0,
+        "y": 186,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 16",
+      "frame": {
+        "x": 192,
+        "y": 186,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 17",
+      "frame": {
+        "x": 384,
+        "y": 186,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 18",
+      "frame": {
+        "x": 576,
+        "y": 186,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 19",
+      "frame": {
+        "x": 768,
+        "y": 186,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 20",
+      "frame": {
+        "x": 0,
+        "y": 248,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 21",
+      "frame": {
+        "x": 192,
+        "y": 248,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 22",
+      "frame": {
+        "x": 384,
+        "y": 248,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 23",
+      "frame": {
+        "x": 576,
+        "y": 248,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 24",
+      "frame": {
+        "x": 768,
+        "y": 248,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 25",
+      "frame": {
+        "x": 0,
+        "y": 310,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 26",
+      "frame": {
+        "x": 192,
+        "y": 310,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 27",
+      "frame": {
+        "x": 384,
+        "y": 310,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 28",
+      "frame": {
+        "x": 576,
+        "y": 310,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 29",
+      "frame": {
+        "x": 768,
+        "y": 310,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 30",
+      "frame": {
+        "x": 0,
+        "y": 372,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 31",
+      "frame": {
+        "x": 192,
+        "y": 372,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 32",
+      "frame": {
+        "x": 384,
+        "y": 372,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 33",
+      "frame": {
+        "x": 576,
+        "y": 372,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 34",
+      "frame": {
+        "x": 768,
+        "y": 372,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 35",
+      "frame": {
+        "x": 0,
+        "y": 434,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 36",
+      "frame": {
+        "x": 192,
+        "y": 434,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 37",
+      "frame": {
+        "x": 384,
+        "y": 434,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 38",
+      "frame": {
+        "x": 576,
+        "y": 434,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 39",
+      "frame": {
+        "x": 768,
+        "y": 434,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 40",
+      "frame": {
+        "x": 0,
+        "y": 496,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 41",
+      "frame": {
+        "x": 192,
+        "y": 496,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 42",
+      "frame": {
+        "x": 384,
+        "y": 496,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 43",
+      "frame": {
+        "x": 576,
+        "y": 496,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 44",
+      "frame": {
+        "x": 768,
+        "y": 496,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 45",
+      "frame": {
+        "x": 0,
+        "y": 558,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 46",
+      "frame": {
+        "x": 192,
+        "y": 558,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 47",
+      "frame": {
+        "x": 384,
+        "y": 558,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 48",
+      "frame": {
+        "x": 576,
+        "y": 558,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 49",
+      "frame": {
+        "x": 768,
+        "y": 558,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 50",
+      "frame": {
+        "x": 0,
+        "y": 620,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 51",
+      "frame": {
+        "x": 192,
+        "y": 620,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    },
+    {
+      "filename": "DODGE 52",
+      "frame": {
+        "x": 384,
+        "y": 620,
+        "w": 192,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 62
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "DODGE.png",
+    "format": "I8",
+    "size": {
+      "w": 960,
+      "h": 682
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "DODGE",
+        "from": 0,
+        "to": 52,
+        "direction": "forward"
+      }
+    ],
+    "columns": 5,
+    "loops": true,
+    "palette": "DRAGON room"
+  }
+}

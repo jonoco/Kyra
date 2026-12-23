@@ -1,0 +1,224 @@
+{
+  "frames": [
+    {
+      "filename": "BRANTALK 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 49
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 49
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 49
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRANTALK 1",
+      "frame": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 49
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 49
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 49
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRANTALK 2",
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 49
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 49
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 49
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRANTALK 3",
+      "frame": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 49
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 49
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 49
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRANTALK 4",
+      "frame": {
+        "x": 0,
+        "y": 49,
+        "w": 32,
+        "h": 49
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 49
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 49
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRANTALK 5",
+      "frame": {
+        "x": 32,
+        "y": 49,
+        "w": 32,
+        "h": 49
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 49
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 49
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRANTALK 6",
+      "frame": {
+        "x": 64,
+        "y": 49,
+        "w": 32,
+        "h": 49
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 49
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 49
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRANTALK 7",
+      "frame": {
+        "x": 96,
+        "y": 49,
+        "w": 32,
+        "h": 49
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 49
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 49
+      },
+      "duration": 100
+    },
+    {
+      "filename": "BRANTALK 8",
+      "frame": {
+        "x": 0,
+        "y": 98,
+        "w": 32,
+        "h": 49
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 49
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 49
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "BRANTALK.png",
+    "format": "I8",
+    "size": {
+      "w": 128,
+      "h": 147
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "BRANTALK",
+        "from": 0,
+        "to": 8,
+        "direction": "forward"
+      }
+    ],
+    "columns": 4,
+    "loops": true,
+    "palette": "DRAGON room"
+  }
+}

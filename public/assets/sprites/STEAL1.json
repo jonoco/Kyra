@@ -1,0 +1,2358 @@
+{
+  "frames": [
+    {
+      "filename": "STEAL1 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 1",
+      "frame": {
+        "x": 304,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 2",
+      "frame": {
+        "x": 608,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 3",
+      "frame": {
+        "x": 912,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 4",
+      "frame": {
+        "x": 1216,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 5",
+      "frame": {
+        "x": 1520,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 6",
+      "frame": {
+        "x": 0,
+        "y": 76,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 7",
+      "frame": {
+        "x": 304,
+        "y": 76,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 8",
+      "frame": {
+        "x": 608,
+        "y": 76,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 9",
+      "frame": {
+        "x": 912,
+        "y": 76,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 10",
+      "frame": {
+        "x": 1216,
+        "y": 76,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 11",
+      "frame": {
+        "x": 1520,
+        "y": 76,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 12",
+      "frame": {
+        "x": 0,
+        "y": 152,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 13",
+      "frame": {
+        "x": 304,
+        "y": 152,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 14",
+      "frame": {
+        "x": 608,
+        "y": 152,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 15",
+      "frame": {
+        "x": 912,
+        "y": 152,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 16",
+      "frame": {
+        "x": 1216,
+        "y": 152,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 17",
+      "frame": {
+        "x": 1520,
+        "y": 152,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 18",
+      "frame": {
+        "x": 0,
+        "y": 228,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 19",
+      "frame": {
+        "x": 304,
+        "y": 228,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 20",
+      "frame": {
+        "x": 608,
+        "y": 228,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 21",
+      "frame": {
+        "x": 912,
+        "y": 228,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 22",
+      "frame": {
+        "x": 1216,
+        "y": 228,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 23",
+      "frame": {
+        "x": 1520,
+        "y": 228,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 24",
+      "frame": {
+        "x": 0,
+        "y": 304,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 25",
+      "frame": {
+        "x": 304,
+        "y": 304,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 26",
+      "frame": {
+        "x": 608,
+        "y": 304,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 27",
+      "frame": {
+        "x": 912,
+        "y": 304,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 28",
+      "frame": {
+        "x": 1216,
+        "y": 304,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 29",
+      "frame": {
+        "x": 1520,
+        "y": 304,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 30",
+      "frame": {
+        "x": 0,
+        "y": 380,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 31",
+      "frame": {
+        "x": 304,
+        "y": 380,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 32",
+      "frame": {
+        "x": 608,
+        "y": 380,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 33",
+      "frame": {
+        "x": 912,
+        "y": 380,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 34",
+      "frame": {
+        "x": 1216,
+        "y": 380,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 35",
+      "frame": {
+        "x": 1520,
+        "y": 380,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 36",
+      "frame": {
+        "x": 0,
+        "y": 456,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 37",
+      "frame": {
+        "x": 304,
+        "y": 456,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 38",
+      "frame": {
+        "x": 608,
+        "y": 456,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 39",
+      "frame": {
+        "x": 912,
+        "y": 456,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 40",
+      "frame": {
+        "x": 1216,
+        "y": 456,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 41",
+      "frame": {
+        "x": 1520,
+        "y": 456,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 42",
+      "frame": {
+        "x": 0,
+        "y": 532,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 43",
+      "frame": {
+        "x": 304,
+        "y": 532,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 44",
+      "frame": {
+        "x": 608,
+        "y": 532,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 45",
+      "frame": {
+        "x": 912,
+        "y": 532,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 46",
+      "frame": {
+        "x": 1216,
+        "y": 532,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 47",
+      "frame": {
+        "x": 1520,
+        "y": 532,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 48",
+      "frame": {
+        "x": 0,
+        "y": 608,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 49",
+      "frame": {
+        "x": 304,
+        "y": 608,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 50",
+      "frame": {
+        "x": 608,
+        "y": 608,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 51",
+      "frame": {
+        "x": 912,
+        "y": 608,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 52",
+      "frame": {
+        "x": 1216,
+        "y": 608,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 53",
+      "frame": {
+        "x": 1520,
+        "y": 608,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 54",
+      "frame": {
+        "x": 0,
+        "y": 684,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 55",
+      "frame": {
+        "x": 304,
+        "y": 684,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 56",
+      "frame": {
+        "x": 608,
+        "y": 684,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 57",
+      "frame": {
+        "x": 912,
+        "y": 684,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 58",
+      "frame": {
+        "x": 1216,
+        "y": 684,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 59",
+      "frame": {
+        "x": 1520,
+        "y": 684,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 60",
+      "frame": {
+        "x": 0,
+        "y": 760,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 61",
+      "frame": {
+        "x": 304,
+        "y": 760,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 62",
+      "frame": {
+        "x": 608,
+        "y": 760,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 63",
+      "frame": {
+        "x": 912,
+        "y": 760,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 64",
+      "frame": {
+        "x": 1216,
+        "y": 760,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 65",
+      "frame": {
+        "x": 1520,
+        "y": 760,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 66",
+      "frame": {
+        "x": 0,
+        "y": 836,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 67",
+      "frame": {
+        "x": 304,
+        "y": 836,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 68",
+      "frame": {
+        "x": 608,
+        "y": 836,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 69",
+      "frame": {
+        "x": 912,
+        "y": 836,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 70",
+      "frame": {
+        "x": 1216,
+        "y": 836,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 71",
+      "frame": {
+        "x": 1520,
+        "y": 836,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 72",
+      "frame": {
+        "x": 0,
+        "y": 912,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 73",
+      "frame": {
+        "x": 304,
+        "y": 912,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 74",
+      "frame": {
+        "x": 608,
+        "y": 912,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 75",
+      "frame": {
+        "x": 912,
+        "y": 912,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 76",
+      "frame": {
+        "x": 1216,
+        "y": 912,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 77",
+      "frame": {
+        "x": 1520,
+        "y": 912,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 78",
+      "frame": {
+        "x": 0,
+        "y": 988,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 79",
+      "frame": {
+        "x": 304,
+        "y": 988,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 80",
+      "frame": {
+        "x": 608,
+        "y": 988,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 81",
+      "frame": {
+        "x": 912,
+        "y": 988,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 82",
+      "frame": {
+        "x": 1216,
+        "y": 988,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 83",
+      "frame": {
+        "x": 1520,
+        "y": 988,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 84",
+      "frame": {
+        "x": 0,
+        "y": 1064,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 85",
+      "frame": {
+        "x": 304,
+        "y": 1064,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 86",
+      "frame": {
+        "x": 608,
+        "y": 1064,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 87",
+      "frame": {
+        "x": 912,
+        "y": 1064,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 88",
+      "frame": {
+        "x": 1216,
+        "y": 1064,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 89",
+      "frame": {
+        "x": 1520,
+        "y": 1064,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 90",
+      "frame": {
+        "x": 0,
+        "y": 1140,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 91",
+      "frame": {
+        "x": 304,
+        "y": 1140,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 92",
+      "frame": {
+        "x": 608,
+        "y": 1140,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 93",
+      "frame": {
+        "x": 912,
+        "y": 1140,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 94",
+      "frame": {
+        "x": 1216,
+        "y": 1140,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 95",
+      "frame": {
+        "x": 1520,
+        "y": 1140,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 96",
+      "frame": {
+        "x": 0,
+        "y": 1216,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 97",
+      "frame": {
+        "x": 304,
+        "y": 1216,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 98",
+      "frame": {
+        "x": 608,
+        "y": 1216,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 99",
+      "frame": {
+        "x": 912,
+        "y": 1216,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 100",
+      "frame": {
+        "x": 1216,
+        "y": 1216,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 101",
+      "frame": {
+        "x": 1520,
+        "y": 1216,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 102",
+      "frame": {
+        "x": 0,
+        "y": 1292,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 103",
+      "frame": {
+        "x": 304,
+        "y": 1292,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 104",
+      "frame": {
+        "x": 608,
+        "y": 1292,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    },
+    {
+      "filename": "STEAL1 105",
+      "frame": {
+        "x": 912,
+        "y": 1292,
+        "w": 304,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 304,
+        "h": 76
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "STEAL1.png",
+    "format": "I8",
+    "size": {
+      "w": 1824,
+      "h": 1368
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "STEAL1",
+        "from": 0,
+        "to": 105,
+        "direction": "forward"
+      }
+    ],
+    "columns": 6,
+    "loops": true,
+    "palette": "FORESTA room"
+  }
+}

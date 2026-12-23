@@ -1,0 +1,1764 @@
+{
+  "frames": [
+    {
+      "filename": "MALENTER 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 1",
+      "frame": {
+        "x": 112,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 2",
+      "frame": {
+        "x": 224,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 3",
+      "frame": {
+        "x": 336,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 4",
+      "frame": {
+        "x": 448,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 5",
+      "frame": {
+        "x": 560,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 6",
+      "frame": {
+        "x": 672,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 7",
+      "frame": {
+        "x": 784,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 8",
+      "frame": {
+        "x": 0,
+        "y": 81,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 9",
+      "frame": {
+        "x": 112,
+        "y": 81,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 10",
+      "frame": {
+        "x": 224,
+        "y": 81,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 11",
+      "frame": {
+        "x": 336,
+        "y": 81,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 12",
+      "frame": {
+        "x": 448,
+        "y": 81,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 13",
+      "frame": {
+        "x": 560,
+        "y": 81,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 14",
+      "frame": {
+        "x": 672,
+        "y": 81,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 15",
+      "frame": {
+        "x": 784,
+        "y": 81,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 16",
+      "frame": {
+        "x": 0,
+        "y": 162,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 17",
+      "frame": {
+        "x": 112,
+        "y": 162,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 18",
+      "frame": {
+        "x": 224,
+        "y": 162,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 19",
+      "frame": {
+        "x": 336,
+        "y": 162,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 20",
+      "frame": {
+        "x": 448,
+        "y": 162,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 21",
+      "frame": {
+        "x": 560,
+        "y": 162,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 22",
+      "frame": {
+        "x": 672,
+        "y": 162,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 23",
+      "frame": {
+        "x": 784,
+        "y": 162,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 24",
+      "frame": {
+        "x": 0,
+        "y": 243,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 25",
+      "frame": {
+        "x": 112,
+        "y": 243,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 26",
+      "frame": {
+        "x": 224,
+        "y": 243,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 27",
+      "frame": {
+        "x": 336,
+        "y": 243,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 28",
+      "frame": {
+        "x": 448,
+        "y": 243,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 29",
+      "frame": {
+        "x": 560,
+        "y": 243,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 30",
+      "frame": {
+        "x": 672,
+        "y": 243,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 31",
+      "frame": {
+        "x": 784,
+        "y": 243,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 32",
+      "frame": {
+        "x": 0,
+        "y": 324,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 33",
+      "frame": {
+        "x": 112,
+        "y": 324,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 34",
+      "frame": {
+        "x": 224,
+        "y": 324,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 35",
+      "frame": {
+        "x": 336,
+        "y": 324,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 36",
+      "frame": {
+        "x": 448,
+        "y": 324,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 37",
+      "frame": {
+        "x": 560,
+        "y": 324,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 38",
+      "frame": {
+        "x": 672,
+        "y": 324,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 39",
+      "frame": {
+        "x": 784,
+        "y": 324,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 40",
+      "frame": {
+        "x": 0,
+        "y": 405,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 41",
+      "frame": {
+        "x": 112,
+        "y": 405,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 42",
+      "frame": {
+        "x": 224,
+        "y": 405,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 43",
+      "frame": {
+        "x": 336,
+        "y": 405,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 44",
+      "frame": {
+        "x": 448,
+        "y": 405,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 45",
+      "frame": {
+        "x": 560,
+        "y": 405,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 46",
+      "frame": {
+        "x": 672,
+        "y": 405,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 47",
+      "frame": {
+        "x": 784,
+        "y": 405,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 48",
+      "frame": {
+        "x": 0,
+        "y": 486,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 49",
+      "frame": {
+        "x": 112,
+        "y": 486,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 50",
+      "frame": {
+        "x": 224,
+        "y": 486,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 51",
+      "frame": {
+        "x": 336,
+        "y": 486,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 52",
+      "frame": {
+        "x": 448,
+        "y": 486,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 53",
+      "frame": {
+        "x": 560,
+        "y": 486,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 54",
+      "frame": {
+        "x": 672,
+        "y": 486,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 55",
+      "frame": {
+        "x": 784,
+        "y": 486,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 56",
+      "frame": {
+        "x": 0,
+        "y": 567,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 57",
+      "frame": {
+        "x": 112,
+        "y": 567,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 58",
+      "frame": {
+        "x": 224,
+        "y": 567,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 59",
+      "frame": {
+        "x": 336,
+        "y": 567,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 60",
+      "frame": {
+        "x": 448,
+        "y": 567,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 61",
+      "frame": {
+        "x": 560,
+        "y": 567,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 62",
+      "frame": {
+        "x": 672,
+        "y": 567,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 63",
+      "frame": {
+        "x": 784,
+        "y": 567,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 64",
+      "frame": {
+        "x": 0,
+        "y": 648,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 65",
+      "frame": {
+        "x": 112,
+        "y": 648,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 66",
+      "frame": {
+        "x": 224,
+        "y": 648,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 67",
+      "frame": {
+        "x": 336,
+        "y": 648,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 68",
+      "frame": {
+        "x": 448,
+        "y": 648,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 69",
+      "frame": {
+        "x": 560,
+        "y": 648,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 70",
+      "frame": {
+        "x": 672,
+        "y": 648,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 71",
+      "frame": {
+        "x": 784,
+        "y": 648,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 72",
+      "frame": {
+        "x": 0,
+        "y": 729,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 73",
+      "frame": {
+        "x": 112,
+        "y": 729,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 74",
+      "frame": {
+        "x": 224,
+        "y": 729,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 75",
+      "frame": {
+        "x": 336,
+        "y": 729,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 76",
+      "frame": {
+        "x": 448,
+        "y": 729,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 77",
+      "frame": {
+        "x": 560,
+        "y": 729,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    },
+    {
+      "filename": "MALENTER 78",
+      "frame": {
+        "x": 672,
+        "y": 729,
+        "w": 112,
+        "h": 81
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 81
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 81
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "kyra-tool",
+    "version": "1.0",
+    "image": "MALENTER.png",
+    "format": "I8",
+    "size": {
+      "w": 896,
+      "h": 810
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "MALENTER",
+        "from": 0,
+        "to": 78,
+        "direction": "forward"
+      }
+    ],
+    "columns": 8,
+    "loops": true,
+    "palette": "DRAGON room"
+  }
+}
